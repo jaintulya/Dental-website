@@ -1,20 +1,26 @@
+import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
-import { DM_Sans, Playfair_Display } from 'next/font/google';
+import {
+  Familjen_Grotesk,
+  Newsreader,
+} from 'next/font/google';
+import { AGENCY_BRAND } from '@/data/ecosystem';
 import { siteConfig } from '@/data/site';
+import { DemoSwitcher } from '@/components/showcase/DemoSwitcher';
 import './globals.css';
 
-const playfairDisplay = Playfair_Display({
+const familjenGrotesk = Familjen_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-serif',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-showcase-sans',
   display: 'swap',
 });
 
-const dmSans = DM_Sans({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-showcase-serif',
   display: 'swap',
 });
 
@@ -22,33 +28,16 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#F6F3ED',
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: siteConfig.seo.title,
-    template: `%s | ${siteConfig.clinic.name}`,
+    default: `${AGENCY_BRAND.studioName} — Explore Live Business Websites`,
+    template: `%s | ${AGENCY_BRAND.studioName}`,
   },
-  description: siteConfig.seo.description,
-  keywords: [...siteConfig.seo.keywords],
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: '/',
-    siteName: siteConfig.clinic.name,
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
-  },
+  description:
+    'See our sample business websites across Dental, Gym, Salon, Restaurant, Real Estate, Interior Design, Hotel & Resort, Coaching, Car Detailing, Spa, Hostel & PG, and Event Planner.',
   robots: {
     index: true,
     follow: true,
@@ -60,58 +49,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Dentist',
-    name: siteConfig.clinic.name,
-    description: siteConfig.seo.description,
-    url: siteConfig.siteUrl,
-    telephone: siteConfig.contact.phoneDisplay,
-    email: siteConfig.contact.email,
-    priceRange: siteConfig.clinic.priceRange,
-    medicalSpecialty: [
-      'CosmeticDentistry',
-      'Orthodontics',
-      'Implantology',
-      'Endodontics',
-      'PediatricDentistry',
-    ],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: siteConfig.clinic.streetAddress,
-      addressLocality: siteConfig.clinic.city,
-      addressRegion: siteConfig.clinic.region,
-      postalCode: siteConfig.clinic.postalCode,
-      addressCountry: siteConfig.clinic.country,
-    },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-        ],
-        opens: '09:00',
-        closes: '20:00',
-      },
-    ],
-  };
-
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${dmSans.variable}`}
+      className={`${familjenGrotesk.variable} ${newsreader.variable}`}
     >
-      <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+      <body className="font-[family-name:var(--font-showcase-sans)]">
         {children}
+        <Suspense fallback={null}>
+          <DemoSwitcher />
+        </Suspense>
       </body>
     </html>
   );

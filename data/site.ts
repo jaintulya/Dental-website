@@ -80,7 +80,7 @@ export interface FaqItem {
 
 export const siteConfig = {
   /** Base URL used for SEO metadata, Open Graph, sitemap.xml and robots.txt */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://eclatdental.example',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://tulya-sample.vercel.app',
 
   clinic: {
     name: 'Éclat Dental Atelier',

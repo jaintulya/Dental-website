@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local outreach and root html files
+outreach.txt
+sent_log.csv
+/*.html
