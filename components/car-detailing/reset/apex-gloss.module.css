@@ -1,19 +1,20 @@
-/* Creative Reset — Apex Gloss Lab (/car-detailing).
- * Palette: Carbon Obsidian #07090D, Hyper Cyan #00E5FF, Racing Amber #FF9500, Titanium #DDE5EE.
+/* Apex Gloss Lab (/car-detailing) — Precision Dark Optical Studio Motion Film
+ * Palette: Carbon #05070B, Hyper Cyan #00E5FF, Laser White #F4F8FB, Racing Amber #FF9500.
  */
 
 .carRoot {
-  --a-bg: #07090d;
-  --a-surface: #10151e;
+  --a-bg: #05070b;
+  --a-surface: #0e131b;
   --a-cyan: #00e5ff;
   --a-amber: #ff9500;
-  --a-ink: #dde5ee;
-  --a-mute: #8a99ad;
-  --a-rule: rgba(221, 229, 238, 0.14);
+  --a-ink: #f4f8fb;
+  --a-mute: #8e9db0;
+  --a-rule: rgba(244, 248, 251, 0.12);
   --a-display: var(--font-ag-display), system-ui, sans-serif;
   --a-body: var(--font-ag-body), system-ui, sans-serif;
   --a-mono: var(--font-ag-mono), monospace;
 
+  position: relative;
   min-height: 100svh;
   background: var(--a-bg);
   color: var(--a-ink);
@@ -21,22 +22,38 @@
   overflow-x: clip;
 }
 
+.progressRail {
+  position: fixed;
+  top: 0; left: 0; right: 0; height: 3px; z-index: 80;
+  background: rgba(244, 248, 251, 0.08);
+  pointer-events: none;
+}
+
+.progressFill {
+  height: 100%; width: 100%;
+  background: var(--a-cyan);
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.7);
+}
+
 .header {
   position: fixed;
   inset: 0 0 auto 0;
-  z-index: 50;
+  z-index: 60;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem clamp(1rem, 4vw, 3rem);
-  background: linear-gradient(180deg, rgba(7, 9, 13, 0.92), rgba(7, 9, 13, 0));
+  padding: 0.95rem clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(180deg, rgba(5, 7, 11, 0.92), rgba(5, 7, 11, 0));
+  backdrop-filter: blur(8px);
 }
 
 .brand {
   font-family: var(--a-display);
   font-size: clamp(0.9rem, 1.7vw, 1.3rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--a-ink);
   text-decoration: none;
@@ -46,29 +63,30 @@
   white-space: nowrap;
 }
 
-.headerNavLink {
+.navLinks {
   display: none;
-  color: var(--a-ink);
-  text-decoration: none;
-  font-size: 0.75rem;
+  gap: 1.6rem;
   font-family: var(--a-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
-@media (min-width: 640px) {
-  .headerNavLink { display: inline-flex; }
-}
+@media (min-width: 820px) { .navLinks { display: flex; } }
+
+.navLinks a { color: rgba(244, 248, 251, 0.82); text-decoration: none; }
+.navLinks a:hover { color: var(--a-cyan); }
 
 .cyanBtn {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 1rem;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 1.2rem;
   background: var(--a-cyan);
-  color: #07090d;
+  color: #05070b;
   font-family: var(--a-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -77,10 +95,6 @@
   flex-shrink: 0;
   border: 0;
   cursor: pointer;
-}
-
-@media (min-width: 640px) {
-  .cyanBtn { min-height: 44px; padding: 0 1.4rem; font-size: 0.72rem; }
 }
 
 .hero {
@@ -92,40 +106,19 @@
   overflow: clip;
 }
 
-.hudRail {
-  display: none;
-  gap: 2rem;
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(0, 229, 255, 0.25);
-  font-family: var(--a-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--a-cyan);
-}
-
-@media (min-width: 780px) {
-  .hudRail { display: flex; }
-}
+.heroMedia { position: absolute; inset: -4% 0; z-index: 0; will-change: transform; }
 
 .heroScrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 65% 55% at var(--lx, 65%) var(--ly, 45%), rgba(0, 229, 255, 0.16), transparent 60%),
-    linear-gradient(90deg, rgba(7, 9, 13, 0.72) 0%, rgba(7, 9, 13, 0.12) 60%),
-    linear-gradient(180deg, rgba(7, 9, 13, 0.58) 0%, rgba(7, 9, 13, 0.18) 40%, rgba(7, 9, 13, 0.94) 100%);
+    radial-gradient(circle 420px at var(--lx, 62%) var(--ly, 48%), rgba(0, 229, 255, 0.24), transparent 72%),
+    linear-gradient(92deg, rgba(5, 7, 11, 0.82) 0%, rgba(5, 7, 11, 0.18) 58%),
+    linear-gradient(180deg, rgba(5, 7, 11, 0.56) 0%, transparent 40%, #05070b 100%);
 }
 
-.heroInner {
-  position: relative;
-  z-index: 2;
-  max-width: 1360px;
-  width: 100%;
-  margin: 0 auto;
-}
+.heroInner { position: relative; z-index: 2; max-width: 1400px; width: 100%; margin: 0 auto; }
 
 .kicker {
   font-family: var(--a-mono);
@@ -139,50 +132,155 @@
 .heroTitle {
   font-family: var(--a-display);
   font-size: clamp(2.8rem, 7.6vw, 6.8rem);
-  line-height: 0.92;
+  line-height: 0.91;
   text-transform: uppercase;
   font-weight: 700;
   margin: 0.5rem 0 0;
 }
 
-.section {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
-}
-
-.pkgGrid {
-  margin-top: 2.5rem;
-  display: grid;
-  gap: 1.5rem;
-}
-
-@media (min-width: 860px) {
-  .pkgGrid { grid-template-columns: repeat(3, 1fr); }
-}
-
-.pkgCard {
-  background: var(--a-surface);
-  border: 1px solid var(--a-rule);
-  padding: 1.8rem;
-}
-
-.pkgPrice {
-  font-family: var(--a-display);
-  font-size: 2.2rem;
+.hudRail {
+  display: none;
+  gap: 2.2rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 229, 255, 0.28);
+  font-family: var(--a-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--a-cyan);
-  margin: 0.6rem 0;
+}
+
+@media (min-width: 780px) { .hudRail { display: flex; } }
+
+/* ---------- Chapter 1: Pinned 5-Layer Paint Depth Peel ---------- */
+.layerPin {
+  position: relative;
+  min-height: 100svh;
+  background: radial-gradient(circle at 50% 45%, #0e1824 0%, #05070b 75%);
+  padding: clamp(5.5rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem) 2.5rem;
+  display: grid;
+  align-items: center;
+  border-top: 1px solid var(--a-rule);
+  border-bottom: 1px solid var(--a-rule);
+}
+
+.layerGrid {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .layerGrid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+
+.stackStage {
+  display: grid;
+  gap: 0.65rem;
+  perspective: 900px;
+}
+
+.coatBar {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--a-rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.coatBarActive {
+  transform: translateX(14px) scale(1.02);
+  border-color: var(--a-cyan);
+  box-shadow: 0 0 28px rgba(0, 229, 255, 0.22);
+}
+
+.gaugeReadout {
+  font-family: var(--a-display);
+  font-size: clamp(3.6rem, 8.2vw, 6.8rem);
+  font-weight: 700;
+  line-height: 0.85;
+  color: var(--a-cyan);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Chapter 2: Live Hydrophobic Water-Beading Canvas ---------- */
+.hydroBand {
+  background: var(--a-surface);
+  border-bottom: 1px solid var(--a-rule);
+  padding: clamp(4rem, 7vw, 6.2rem) clamp(1rem, 4vw, 3rem);
+}
+
+.hydroBox {
+  position: relative;
+  max-width: 1400px;
+  margin: 2rem auto 0;
+  height: clamp(280px, 44vh, 420px);
+  border: 1px solid rgba(0, 229, 255, 0.38);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #15212e 0%, #06090e 82%);
+  cursor: crosshair;
+}
+
+/* ---------- Chapter 3: Optical Before/After + Quote Builder ---------- */
+.section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem);
 }
 
 .compareBox {
   position: relative;
   aspect-ratio: 16 / 9;
+  max-height: 580px;
   overflow: hidden;
   border: 1px solid rgba(0, 229, 255, 0.45);
+  margin-top: 1.8rem;
+}
+
+.quoteGrid {
+  margin-top: 2rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 960px) {
+  .quoteGrid { grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: start; }
+}
+
+.chipRow { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.chipBtn {
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border: 1.5px solid var(--a-rule);
+  background: var(--a-surface);
+  color: var(--a-ink);
+  font-family: var(--a-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.chipActive {
+  background: var(--a-cyan);
+  border-color: var(--a-cyan);
+  color: #05070b;
+}
+
+.quoteCard {
+  background: var(--a-surface);
+  border: 2px solid var(--a-cyan);
+  padding: clamp(1.6rem, 3vw, 2.5rem);
 }
 
 .footer {
-  background: #040508;
+  background: #030407;
   border-top: 1px solid var(--a-rule);
   padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
   font-family: var(--a-mono);
@@ -190,6 +288,4 @@
   color: var(--a-mute);
 }
 
-@media (min-width: 768px) {
-  .footer { padding-bottom: 2.2rem; }
-}
+@media (min-width: 768px) { .footer { padding-bottom: 2.2rem; } }
