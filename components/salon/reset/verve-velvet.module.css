@@ -1,292 +1,117 @@
-/* Creative Reset — Verve & Velvet (/salon).
- * Palette: Hot Vermilion #D92B4B, Warm Silk #FFF2EE, Espresso Plum #260D16, Champagne Gold #E2B96F.
+/* Verve & Velvet (/salon) — Crisp Optical White & Electric Cerise Fashion Motion Film
+ * ZERO dusty blush retro! Palette: Pure White #FFFFFF, Jet Ink #0B0B0D, Electric Cerise #F0185B, Silver #ECEEF2.
  */
 
 .salonRoot {
-  --s-red: #d92b4b;
-  --s-silk: #fff2ee;
-  --s-plum: #260d16;
-  --s-gold: #e2b96f;
-  --s-mute: #6b4651;
-  --s-rule: rgba(38, 13, 22, 0.14);
+  --s-white: #ffffff;
+  --s-silver: #f2f3f6;
+  --s-ink: #0b0b0d;
+  --s-cerise: #f0185b;
+  --s-mute: #525663;
+  --s-rule: rgba(11, 11, 13, 0.12);
   --s-display: var(--font-vv-display), Georgia, serif;
   --s-body: var(--font-vv-body), system-ui, sans-serif;
 
+  position: relative;
   min-height: 100svh;
-  background: var(--s-silk);
-  color: var(--s-plum);
+  background: var(--s-white);
+  color: var(--s-ink);
   font-family: var(--s-body);
   overflow-x: clip;
 }
 
+.progressRail { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 80; background: rgba(11,11,13,0.08); pointer-events: none; }
+.progressFill { height: 100%; width: 100%; background: var(--s-cerise); transform-origin: left center; transform: scaleX(0); }
+
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem clamp(1rem, 4vw, 3rem);
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem clamp(1rem, 4vw, 3rem);
+  background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--s-rule);
-  background: var(--s-silk);
 }
 
-.wordmark {
-  font-family: var(--s-display);
-  font-size: clamp(1.3rem, 2vw, 1.75rem);
-  font-style: italic;
-  font-weight: 700;
-  color: var(--s-red);
-  text-decoration: none;
-}
+.brand { font-family: var(--s-display); font-size: clamp(1.15rem, 2.2vw, 1.55rem); font-style: italic; font-weight: 700; color: var(--s-cerise); text-decoration: none; white-space: nowrap; }
+.navLinks { display: none; gap: 1.6rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+@media (min-width: 820px) { .navLinks { display: flex; } }
+.navLinks a { color: var(--s-ink); text-decoration: none; }
+.navLinks a:hover { color: var(--s-cerise); }
 
-.navLinks {
-  display: none;
-  gap: 1.8rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.inkBtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 42px; padding: 0 1.25rem;
+  background: var(--s-ink); color: #ffffff;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap; flex-shrink: 0; border: 0; cursor: pointer;
 }
+.inkBtn:hover { background: var(--s-cerise); }
 
-@media (min-width: 780px) {
-  .navLinks {
-    display: flex;
-  }
-}
-
-.navLinks a {
-  color: var(--s-plum);
-  text-decoration: none;
-}
-
-.navLinks a:hover {
-  color: var(--s-red);
-}
-
-.bookBtn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1.4rem;
-  background: var(--s-plum);
-  color: var(--s-silk);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 0;
-  cursor: pointer;
-  transition: background-color 200ms ease;
-}
-
-.bookBtn:hover {
-  background: var(--s-red);
-}
-
-/* Dramatic Editorial Masthead Overlapping Portrait */
+/* ---------- Chapter 0: Interactive Mirror Lens Hero ---------- */
 .hero {
-  position: relative;
-  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 6vw, 4.5rem);
-  max-width: 1400px;
-  margin: 0 auto;
+  position: relative; max-width: 1400px; margin: 0 auto;
+  padding: clamp(5.8rem, 7.5vw, 7rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 5vw, 4.5rem);
 }
 
 .masthead {
   font-family: var(--s-display);
-  font-size: clamp(3.4rem, 11.2vw, 10.6rem);
-  line-height: 0.86;
-  font-weight: 700;
-  margin: 0;
-  color: var(--s-red);
-  letter-spacing: -0.03em;
-  position: relative;
-  z-index: 3;
+  font-size: clamp(3rem, 11vw, 9.6rem);
+  line-height: 0.85; font-weight: 700; letter-spacing: -0.03em; margin: 0;
+  position: relative; z-index: 3; pointer-events: none;
+}
+.masthead span { color: var(--s-cerise); }
+.masthead em { font-style: italic; font-weight: 400; }
+
+.mirrorGrid { display: grid; gap: 2rem; align-items: end; margin-top: clamp(-1.2rem, -2vw, -0.5rem); }
+@media (min-width: 900px) { .mirrorGrid { grid-template-columns: 1.4fr 0.6fr; gap: 3rem; } }
+
+.mirrorStage {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  border: 2px solid var(--s-ink); box-shadow: 14px 14px 0 var(--s-cerise); cursor: none;
+}
+@media (pointer: coarse) { .mirrorStage { cursor: auto; } }
+
+.mirrorLens {
+  position: absolute; inset: 0; pointer-events: none;
+  transition: clip-path 120ms linear;
 }
 
-.masthead em {
-  font-style: italic;
-  color: var(--s-plum);
+.mirrorHint {
+  position: absolute; bottom: 0.9rem; left: 0.9rem; z-index: 4;
+  padding: 0.35rem 0.7rem; background: rgba(255,255,255,0.92); color: var(--s-ink);
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
 }
 
-.heroStage {
-  margin-top: clamp(-1.8rem, -3.5vw, -3.8rem);
-  display: grid;
-  gap: 2rem;
-  align-items: end;
+/* ---------- Scissors Rule ---------- */
+.scissorsRule {
+  max-width: 1400px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem);
+  display: flex; align-items: center; gap: 1rem; color: var(--s-cerise);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
 }
+.scissorsRule::after { content: ''; flex: 1; height: 1px; border-top: 2px dashed rgba(11,11,13,0.22); }
 
-@media (min-width: 900px) {
-  .heroStage {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-    gap: 3rem;
-  }
-}
+/* ---------- Chapter 1: Pinned Horizontal Runway Lookbook ---------- */
+.reelSection { background: var(--s-ink); color: #ffffff; padding-top: clamp(3.5rem, 5.5vw, 4.8rem); overflow: clip; }
+.reelHeader { max-width: 1400px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 1.6rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+.reelViewport { width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; }
+@media (min-width: 960px) { .reelViewport { overflow: hidden; } }
+.reelTrack { display: flex; gap: 1.5rem; padding: 0 clamp(1rem, 4vw, 3rem) 3.8rem; width: max-content; will-change: transform; }
 
-.heroPhoto {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 2px solid var(--s-plum);
-  box-shadow: 16px 16px 0 var(--s-red);
-}
+.lookCard { width: min(80vw, 380px); flex-shrink: 0; scroll-snap-align: center; }
+@media (min-width: 960px) { .lookCard { width: min(32vw, 440px); } }
+.lookImg { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.22); }
 
-.heroAside {
-  padding-bottom: 0.5rem;
-}
+/* ---------- Chapter 2: Live Service Menu Cart ---------- */
+.section { max-width: 1400px; margin: 0 auto; padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem); }
+.h2 { font-family: var(--s-display); font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 0.94; font-weight: 700; margin: 0.4rem 0 0; }
+.h2 em { font-style: italic; color: var(--s-cerise); font-weight: 400; }
 
-.heroKicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--s-red);
-  font-weight: 600;
-  margin: 0;
-}
+.menuGrid { margin-top: 2.2rem; display: grid; gap: 2.5rem; }
+@media (min-width: 960px) { .menuGrid { grid-template-columns: 1.25fr 0.75fr; align-items: start; gap: 3.5rem; } }
 
-.heroLead {
-  margin: 0.8rem 0 1.4rem;
-  font-size: 1.04rem;
-  line-height: 1.6;
-  color: var(--s-mute);
-}
+.svcRow { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--s-rule); }
+.pickBtn { min-height: 36px; min-width: 78px; border: 1.5px solid var(--s-ink); background: transparent; color: var(--s-ink); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.pickBtnActive { background: var(--s-cerise); border-color: var(--s-cerise); color: #ffffff; }
 
-/* Vermilion Statement Band */
-.lookbookBand {
-  background: var(--s-plum);
-  color: var(--s-silk);
-  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem);
-}
-
-.lookbookInner {
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.lookGrid {
-  margin-top: 2.5rem;
-  display: grid;
-  gap: 1.4rem;
-}
-
-@media (min-width: 780px) {
-  .lookGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.lookCard {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border: 1px solid rgba(226, 185, 111, 0.4);
-}
-
-.lookCap {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 1rem;
-  background: linear-gradient(180deg, transparent, rgba(38, 13, 22, 0.92));
-  color: var(--s-silk);
-  font-family: var(--s-display);
-  font-size: 1.35rem;
-  font-style: italic;
-}
-
-.section {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
-}
-
-.h2 {
-  font-family: var(--s-display);
-  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-  line-height: 0.95;
-  margin: 0.35rem 0 0;
-  color: var(--s-plum);
-}
-
-.h2 em {
-  color: var(--s-red);
-  font-style: italic;
-}
-
-.menuList {
-  margin-top: 2.2rem;
-  border-top: 1.5px solid var(--s-plum);
-}
-
-.menuItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--s-rule);
-}
-
-.menuName {
-  font-family: var(--s-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-  font-weight: 600;
-}
-
-.menuPrice {
-  font-weight: 600;
-  color: var(--s-red);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.bookingSplit {
-  display: grid;
-  gap: 2.5rem;
-  align-items: start;
-}
-
-@media (min-width: 900px) {
-  .bookingSplit {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 4rem;
-  }
-}
-
-.formBox {
-  background: #ffffff;
-  border: 2px solid var(--s-plum);
-  box-shadow: 10px 10px 0 var(--s-gold);
-  padding: clamp(1.5rem, 3vw, 2.4rem);
-}
-
-.input {
-  width: 100%;
-  min-height: 46px;
-  padding: 0 0.85rem;
-  border: 1px solid rgba(38, 13, 22, 0.25);
-  background: var(--s-silk);
-  color: var(--s-plum);
-  font-family: var(--s-body);
-  font-size: 0.95rem;
-  margin-top: 0.35rem;
-}
-
-.label {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--s-mute);
-  margin-bottom: 1rem;
-}
-
-.footer {
-  background: var(--s-red);
-  color: #fff2ee;
-  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
-  font-size: 0.82rem;
-}
-
-@media (min-width: 768px) {
-  .footer {
-    padding-bottom: 2.2rem;
-  }
-}
+.bagCard { background: var(--s-silver); border: 2px solid var(--s-ink); box-shadow: 10px 10px 0 var(--s-ink); padding: 1.8rem; position: sticky; top: 96px; }
+.footer { background: var(--s-ink); color: rgba(255,255,255,0.74); padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem; font-size: 0.8rem; }
+@media (min-width: 768px) { .footer { padding-bottom: 2.2rem; } }
