@@ -1,0 +1,137 @@
+.parade {
+  --accent: #b00058;
+  --radius: 80px;
+  background: #fff1df;
+  color: #241943;
+}
+.parade h1,
+.parade h2,
+.parade h3,
+.parade .logo {
+  font-family: "Bodoni Moda Variable", Georgia, serif;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+}
+.parade .brandHead {
+  background: #211838;
+  color: #ffca55;
+}
+.parade .logo {
+  font-style: italic;
+}
+.parade .brandHead .btn {
+  background: #ffb839;
+  color: #261338;
+}
+.invite {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: 5vw 0;
+  background: #271340;
+}
+.invite .pic {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -1;
+  filter: brightness(0.86);
+}
+.invite > div {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 3.5vw;
+  background: #ad0052;
+  color: #fff2d2;
+  border-radius: 45% 45% 6px 6px;
+  box-shadow:
+    12px 13px #fcb426,
+    -10px -8px #ef96ab;
+  outline: 1px solid #ffcf6d;
+  outline-offset: -13px;
+  transform: rotate(-4deg);
+}
+.invite h1 {
+  font-size: 7vw;
+  text-align: center;
+  line-height: 0.95;
+}
+.invite h1 i {
+  color: #ffcb68;
+}
+.invite .btn {
+  background: #ffce62;
+  color: #261338;
+}
+.parade #Occasions {
+  text-align: center;
+}
+.parade .three {
+  margin-block: 5vw;
+}
+.parade .three a {
+  display: grid;
+  gap: 14px;
+  padding: 14px 14px 28px;
+  background: white;
+  box-shadow: 0 8px 24px #29173722;
+  transform: rotate(-3deg);
+  transition: 0.4s;
+}
+.parade .three a:nth-child(2) {
+  transform: rotate(4deg) translateY(10%);
+}
+.parade .three a:hover {
+  transform: rotate(0);
+}
+.parade #Planning,
+.parade #Gallery {
+  background: #211838;
+  color: #ffdf99;
+}
+.parade footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffefdb;
+  background: #a40050;
+}
+.parade #Story h1 {
+  font-size: 6vw;
+}
+.parade #Story img {
+  aspect-ratio: 0.9;
+  border-radius: 48% 48% 0 0;
+}
+@media (max-width: 700px) {
+  .invite {
+    padding: 78px 0;
+  }
+  .invite > div {
+    width: 78%;
+    padding: 42px 12px;
+  }
+  .invite h1 {
+    font-size: 14vw;
+  }
+  .invite p {
+    font-size: 14px;
+  }
+  .parade .three {
+    gap: 46px;
+    margin-block: 42px;
+  }
+  .parade .three a:nth-child(2) {
+    transform: rotate(2deg);
+  }
+  .parade .logo {
+    font-size: 18px;
+    gap: 4px;
+  }
+  .parade #Story h1 {
+    font-size: 13vw;
+  }
+}

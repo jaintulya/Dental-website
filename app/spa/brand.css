@@ -1,0 +1,143 @@
+.still {
+  --accent: #45283e;
+  --radius: 70px;
+  --pad: 10vw;
+  background: #faf9f2;
+  color: #45283e;
+}
+.still .logo,
+.still h1,
+.still h2,
+.still h3 {
+  font:
+    500 5vw/1 "Cormorant Garamond Variable",
+    serif;
+  letter-spacing: -0.04em;
+}
+.still .logo {
+  font-size: clamp(24px, 2.2vw, 44px);
+  font-weight: 600;
+}
+.surface {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding: 4vw;
+  background: #c8e4d4;
+}
+.surface .pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.74;
+}
+.surface > div {
+  margin: auto;
+  background: #f9fff2cf;
+  border-radius: 50%;
+  width: min(600px, 86vw);
+  aspect-ratio: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.7vw;
+  backdrop-filter: blur(9px);
+  border: 1px solid #fff;
+}
+.still h1 {
+  font-size: clamp(36px, 5.1vw, 76px);
+}
+.surface .outline {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  min-width: 80px;
+  padding: 4px;
+}
+.surface .row {
+  justify-content: center;
+}
+.still #Rituals p {
+  margin: 14px 0 32px;
+}
+.still #Rituals a {
+  text-decoration: underline;
+}
+.ritual {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 4vw;
+  width: 100%;
+  padding: 24px 0;
+  border-top: 1px solid #45283e50;
+}
+.ritual .pic {
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 100px;
+  transition: 0.5s;
+}
+.ritual:hover img {
+  transform: rotate(8deg) scale(1.05);
+}
+.ritual span {
+  margin-left: auto;
+}
+.still h3 {
+  font-size: clamp(28px, 3vw, 60px);
+}
+.still #Practitioners {
+  background: #d6e6db;
+}
+.still #Practitioners img {
+  border-radius: 45% 45% 0 0;
+  aspect-ratio: 1;
+}
+.still footer {
+  background: #45283e;
+  color: #f2eddd;
+  display: grid;
+  gap: 18px;
+}
+@media (max-width: 700px) {
+  .still {
+    --pad: 6vw;
+  }
+  .still h2 {
+    font-size: 42px;
+  }
+  .surface {
+    padding: 15vw 4vw;
+  }
+  .surface > div {
+    gap: 20px;
+    width: 100%;
+    border-radius: 44vw;
+    padding: 45px 0;
+  }
+  .surface .outline {
+    min-width: 65px;
+    font-size: 14px;
+  }
+  .ritual {
+    display: grid;
+    grid-template-columns: 25% 1fr;
+    gap: 6px 16px;
+  }
+  .ritual img.pic {
+    width: 100%;
+    grid-row: span 2;
+  }
+  .ritual span {
+    margin: 0;
+  }
+}
+.surface > div {
+  max-width: 100%;
+  padding: 30px 10px;
+}
+.surface .row {
+  max-width: 100%;
+}

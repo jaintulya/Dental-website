@@ -1,5 +1,6 @@
-import { BunkDeskHome } from '@/components/hostel-pg/reset/BunkDeskHome';
-
-export default function HostelPgHomePage() {
-  return <BunkDeskHome />;
+import { meta } from "@/studio/meta";
+import Page from "./experience";
+export const metadata = meta("hostel-pg");
+export default function Home() {
+  return <Page />;
 }

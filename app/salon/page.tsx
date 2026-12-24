@@ -1,5 +1,6 @@
-import { VerveVelvetHome } from '@/components/salon/reset/VerveVelvetHome';
-
-export default function SalonHomePage() {
-  return <VerveVelvetHome />;
+import { meta } from "@/studio/meta";
+import Page from "./experience";
+export const metadata = meta("salon");
+export default function Home() {
+  return <Page />;
 }

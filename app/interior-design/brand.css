@@ -1,0 +1,121 @@
+.grain {
+  background: #faf7f0;
+  --pad: 8vw;
+  --accent: #5c201e;
+  --radius: 0;
+  color: #5c201e;
+}
+.grain h1,
+.grain h2,
+.grain .logo,
+.grain footer {
+  font-family: "Cormorant Garamond Variable", Georgia, serif;
+  font-weight: 500;
+  line-height: 0.92;
+}
+.grain .brandHead {
+  border-bottom: 1px solid #60201144;
+}
+.grain .logo {
+  font-weight: 700;
+  font-size: clamp(23px, 2.6vw, 52px);
+}
+.journal {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 4vw 8vw;
+}
+.journal h1 {
+  font-size: 8vw;
+}
+.journal p {
+  text-align: right;
+  font-size: 15px;
+}
+.grain #Projects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 8vw 9vw;
+  gap: 6vw;
+}
+.grain #Projects a {
+  width: 39%;
+  overflow: hidden;
+}
+.grain #Projects a:first-child {
+  width: 100%;
+}
+.grain #Projects a:first-child img {
+  height: 46vw;
+}
+.grain #Projects a:last-child {
+  width: 53%;
+  margin-top: 10vw;
+}
+.grain figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 12px;
+  font-size: 15px;
+}
+.grain figure img {
+  transition: clip-path 0.5s;
+  clip-path: inset(0);
+}
+.grain a:hover img {
+  clip-path: inset(2%);
+}
+.grain #Process,
+.grain #Materials {
+  background: #efe6d7;
+}
+.grain footer {
+  background: #5c201e;
+  color: white;
+  font-size: 4vw;
+}
+.study {
+  max-width: 900px;
+}
+.model .outline {
+  margin-top: 10px;
+}
+.grain #Study p {
+  font-size: 19px;
+}
+@media (max-width: 700px) {
+  .grain {
+    --pad: 5vw;
+  }
+  .journal {
+    display: grid;
+    padding: 40px 5vw 20px;
+    gap: 20px;
+  }
+  .journal p {
+    text-align: left;
+  }
+  .journal h1 {
+    font-size: 17vw;
+  }
+  .grain #Projects {
+    padding: 0 5vw 40px;
+  }
+  .grain #Projects a,
+  .grain #Projects a:last-child {
+    width: 100%;
+    margin: 0;
+  }
+  .grain #Projects a:first-child img {
+    height: 83vw;
+  }
+  .grain figcaption {
+    font-size: 13px;
+  }
+  .grain footer {
+    font-size: 24px;
+  }
+}

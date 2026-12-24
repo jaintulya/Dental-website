@@ -1,5 +1,6 @@
-import { IronVoltageHome } from '@/components/gym/reset/IronVoltageHome';
-
-export default function GymHomePage() {
-  return <IronVoltageHome />;
+import { meta } from "@/studio/meta";
+import Page from "./experience";
+export const metadata = meta("gym");
+export default function Home() {
+  return <Page />;
 }

@@ -1,0 +1,109 @@
+.block {
+  --pad: 4vw;
+  --accent: #153ad5;
+  --radius: 0;
+  font-family: "Space Grotesk Variable", sans-serif;
+  background: #f3f2ee;
+  color: #112774;
+}
+.block .brandHead,
+.block article {
+  border-bottom: 1px solid;
+}
+.finder,
+.block #Map {
+  background: #1235c7;
+  color: white;
+  padding: 4vw;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 32px;
+}
+.filters select {
+  border-radius: 0;
+}
+.filters .btn,
+.block #Map a {
+  color: #112774;
+  background: #e7fcad;
+}
+.block #Homes {
+  padding: 3vw 4vw 5vw;
+}
+.block .row {
+  justify-content: space-between;
+}
+.block h2 {
+  font-size: clamp(27px, 3vw, 46px);
+}
+.block .three {
+  margin-top: 28px;
+  row-gap: 40px;
+}
+.block article {
+  padding-bottom: 18px;
+}
+.block article h3 {
+  margin: 7px 0 16px;
+}
+.block article small {
+  display: block;
+  margin-top: 15px;
+}
+.block article a:hover h3 {
+  text-decoration: underline;
+}
+.block #Compare,
+.block #Plan {
+  background: white;
+}
+.district {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  min-height: 200px;
+  background:
+    repeating-linear-gradient(50deg, #ffffff33 0 2px, transparent 3px 44px),
+    repeating-linear-gradient(-32deg, #ffffff55 0 2px, transparent 3px 75px);
+}
+.district a {
+  padding: 12px 8px;
+  font-weight: 700;
+}
+.district a:nth-child(2) {
+  align-self: center;
+}
+.district a:last-child {
+  align-self: end;
+}
+@media (max-width: 800px) {
+  .finder,
+  .block #Homes {
+    padding: 36px 5vw;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters label:first-child,
+  .filters a {
+    grid-column: 1/-1;
+  }
+  .block .logo {
+    font-size: 18px;
+  }
+  .block .three {
+    grid-template-columns: 1fr;
+  }
+}
+.district {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.district a {
+  display: grid;
+  place-items: center;
+}

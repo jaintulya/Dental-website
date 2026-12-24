@@ -1,5 +1,6 @@
-import { TerraFormHome } from '@/components/interior-design/reset/TerraFormHome';
-
-export default function InteriorDesignHomePage() {
-  return <TerraFormHome />;
+import { meta } from "@/studio/meta";
+import Page from "./experience";
+export const metadata = meta("interior-design");
+export default function Home() {
+  return <Page />;
 }

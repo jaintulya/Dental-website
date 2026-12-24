@@ -1,0 +1,93 @@
+.proof {
+  --accent: #5123c9;
+  --radius: 14px;
+  font-family: "Space Grotesk Variable", sans-serif;
+  background: #faf9ff;
+  color: #321978;
+}
+.proof #Lesson {
+  background:
+    linear-gradient(#684dde19 1px, transparent 1px),
+    linear-gradient(90deg, #684dde19 1px, transparent 1px);
+  background-size: 28px 28px;
+  padding-block: 6vw;
+}
+.proof #Lesson figure {
+  background: white;
+  box-shadow: 7px 8px 0 #361a88;
+  border: 2px solid;
+  border-radius: 14px;
+  transform: rotate(3deg);
+  padding: 20px;
+  max-width: 510px;
+  width: 95%;
+  margin: auto;
+}
+.proof mark {
+  background: #fff15f;
+  color: inherit;
+}
+.proof h1 {
+  font-size: clamp(50px, 6.8vw, 120px);
+}
+.proof #Lesson p {
+  font-size: 19px;
+}
+.proof #Lesson .outline {
+  border: 2px solid;
+  font-size: 18px;
+}
+.proof .tri {
+  stroke-dasharray: 730;
+  animation: trace 1.8s ease-out both;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 730;
+  }
+}
+.proof #Courses,
+.proof footer {
+  background: #5123c9;
+  color: white;
+}
+.proof #Courses .outline[aria-pressed="true"] {
+  background: #ffef53;
+  color: #361a88;
+}
+.proof article {
+  padding: 32px;
+  background: #fff;
+  color: #361a88;
+  border-radius: 10px;
+}
+.proof #Mentors figure {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-weight: bold;
+}
+.proof #Mentors img {
+  width: 36%;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.proof #FAQ {
+  background: #fff15f;
+}
+@media (max-width: 700px) {
+  .proof #Lesson {
+    padding-block: 45px;
+  }
+  .proof #Lesson figure {
+    max-width: 300px;
+    transform: rotate(1deg);
+  }
+  .proof .logo {
+    font-size: 19px;
+  }
+  .proof #Lesson .outline {
+    font-size: 15px;
+    padding: 10px;
+  }
+}

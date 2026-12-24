@@ -1,5 +1,6 @@
-import { RankhausHome } from '@/components/coaching/reset/RankhausHome';
-
-export default function CoachingHomePage() {
-  return <RankhausHome />;
+import { meta } from "@/studio/meta";
+import Page from "./experience";
+export const metadata = meta("coaching");
+export default function Home() {
+  return <Page />;
 }

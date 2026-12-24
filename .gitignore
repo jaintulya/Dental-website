@@ -45,3 +45,7 @@ outreach.txt
 outreach-backup*.txt
 sent_log.csv
 /*.html
+
+!.env.example
+/qa-output/
+/.planning/lab/

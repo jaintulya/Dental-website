@@ -1,0 +1,109 @@
+.paper {
+  background: #dceafb;
+  color: #980629;
+  --accent: #980629;
+  --radius: 50px;
+  --pad: 4vw;
+}
+.paper .logo,
+.paper h1,
+.paper h2,
+.looks span {
+  font-family: "Bodoni Moda Variable", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+}
+.paper .logo {
+  font-style: italic;
+  font-weight: 800;
+}
+.paper h1 {
+  font-size: 11.8vw;
+  text-align: center;
+  line-height: 1.15;
+  text-wrap: unset;
+}
+.edition {
+  border-block: 1px solid;
+  margin: 18px 4vw;
+  padding: 9px 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.looks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 0 4vw 6vw;
+}
+.looks button {
+  text-align: left;
+  font-size: 15px;
+}
+.looks .pic {
+  height: 33vw;
+  object-position: 52% 50%;
+  transition: border-radius 0.5s;
+}
+.looks button:hover .pic {
+  border-radius: 48% 48% 0 0;
+}
+.looks button:nth-child(2) {
+  margin-top: 4vw;
+}
+.looks button:first-child {
+  align-self: start;
+}
+.looks span {
+  display: block;
+  font-size: 2.7vw;
+  letter-spacing: -0.055em;
+  margin-top: 10px;
+}
+.paper #Stylists {
+  background: #980629;
+  color: #ffefec;
+}
+.paper #Stylists .pic {
+  border: 10px solid;
+  border-image: linear-gradient(120deg, #7f8083, white, #949497, white) 1;
+  transform: rotate(-3deg);
+}
+.paper #Stylists button {
+  text-decoration: underline;
+  padding: 0;
+}
+.paper footer {
+  background: linear-gradient(115deg, #bec0c6, #fff, #c8cace);
+  font-weight: bold;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .edition {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .looks {
+    display: block;
+  }
+  .looks button {
+    margin: 0 0 26px !important;
+    width: 100%;
+  }
+  .looks .pic {
+    height: 92vw;
+  }
+  .looks span {
+    font-size: 8vw;
+  }
+  .paper h1 {
+    padding-top: 15px;
+  }
+  .paper #Stylists .pic {
+    width: 95%;
+    margin: auto;
+  }
+}

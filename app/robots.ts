@@ -1,16 +1,8 @@
-import type { MetadataRoute } from 'next';
-import { siteConfig } from '@/data/site';
-
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = siteConfig.siteUrl.replace(/\/+$/, '');
+import { contact } from "@/studio/registry";
+export const dynamic = "force-static";
+export default function robots() {
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/'],
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: contact.origin ? contact.origin + "/sitemap.xml" : undefined,
   };
 }

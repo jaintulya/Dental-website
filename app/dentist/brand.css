@@ -1,0 +1,116 @@
+.mint {
+  --accent: #004e47;
+  --radius: 40px;
+  color: #004e47;
+  background: #fffdf6;
+  font-family: "Manrope Variable", sans-serif;
+}
+.mint .brandHead,
+.tooth {
+  background: #d7f6ed;
+}
+.tooth {
+  padding: 1vw 5vw 3vw 7vw;
+  gap: 0;
+}
+.tooth .pic {
+  mask-image: radial-gradient(ellipse, black 59%, transparent 72%);
+}
+.tooth h1 {
+  font-weight: 650;
+  font-size: clamp(42px, 6.5vw, 120px);
+  letter-spacing: -0.075em;
+}
+.tooth em {
+  font-style: normal;
+  color: #08766a;
+}
+.tooth p {
+  font-size: clamp(16px, 1.36vw, 23px);
+  max-width: 38ch;
+}
+.tooth small i {
+  display: inline-block;
+  background: #ff762e;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.tooth .btn {
+  background: #ff843d;
+  color: #142f2b;
+  padding: 16px 24px;
+}
+.mint .strip,
+.mint footer {
+  background: #004e47;
+  color: white;
+}
+.mint .strip {
+  justify-content: space-evenly;
+  padding: 20px;
+}
+.mint .phase,
+.mint .service {
+  width: 100%;
+  text-align: left;
+  padding: 22px;
+  border-radius: 22px;
+  background: #d7f6ed;
+  font-size: 20px;
+}
+.mint .phase[aria-pressed="true"] {
+  background: #004e47;
+  color: white;
+}
+.phase span {
+  display: block;
+  font-size: 16px;
+  margin-top: 8px;
+}
+.mint #Treatments {
+  background: #ffebda;
+}
+.mint .service {
+  background: #fffdf6;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-weight: 700;
+}
+.mint .service span {
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 16px;
+}
+.mint .service:hover {
+  background: #ffcfaa;
+}
+@media (max-width: 700px) {
+  .tooth {
+    padding: 36px 6vw 0;
+    gap: 0;
+  }
+  .tooth .pic {
+    max-width: 340px;
+    margin: auto;
+  }
+  .mint .strip {
+    font-size: 14px;
+  }
+  .mint .logo {
+    font-size: 18px;
+    gap: 4px;
+  }
+  .mint .logo svg {
+    width: 24px;
+  }
+  .mint .service span {
+    margin: 0;
+  }
+  .mint .service svg {
+    margin-left: auto;
+  }
+}

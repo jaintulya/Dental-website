@@ -1,5 +1,6 @@
-import { VelvetMarigoldHome } from '@/components/event-planner/reset/VelvetMarigoldHome';
-
-export default function EventPlannerHomePage() {
-  return <VelvetMarigoldHome />;
+import { meta } from "@/studio/meta";
+import Page from "./experience";
+export const metadata = meta("event-planner");
+export default function Home() {
+  return <Page />;
 }

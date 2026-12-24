@@ -1,0 +1,131 @@
+.coat {
+  background: #141517;
+  color: #fafafa;
+  --accent: #ff4e3d;
+  --on: #100c0a;
+  --radius: 0;
+  font-family: "Space Grotesk Variable", sans-serif;
+}
+.coat .logo,
+.coat h1,
+.coat h2 {
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.075em;
+}
+.coat .logo,
+.coat h1 span {
+  color: #ff4e3d;
+}
+.hood {
+  position: relative;
+  isolation: isolate;
+  min-height: 48vw;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  padding: 5vw 6vw;
+  background: #06080a;
+}
+.hood .pic {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -2;
+  filter: brightness(0.76);
+  mask-image: linear-gradient(black 50%, #0003);
+}
+.beam {
+  position: absolute;
+  top: -30%;
+  height: 160%;
+  width: 18%;
+  transform: skew(-24deg);
+  background: linear-gradient(90deg, transparent, #fff6, transparent);
+  mix-blend-mode: overlay;
+  z-index: -1;
+}
+.hood h1 {
+  font-size: 8.3vw;
+  line-height: 0.89;
+  margin-top: 20px;
+}
+.coat input[type="range"] {
+  accent-color: #ff4e3d;
+  padding: 0;
+}
+.hood label {
+  width: 23%;
+}
+.wipe {
+  position: relative;
+}
+.wipe div {
+  position: absolute;
+  inset: 0 auto 0 0;
+  backdrop-filter: contrast(0.55) saturate(0.45) blur(1px);
+  background: repeating-radial-gradient(
+    ellipse at 20% 70%,
+    #fff2 0 0.6px,
+    transparent 1px 7px
+  );
+  border-right: 2px solid white;
+}
+.coat .model button {
+  margin: 12px 0;
+}
+.coat #Services {
+  background: linear-gradient(110deg, #888e95, #f7f7f8, #aaafb4);
+  color: #101214;
+}
+.coat #Services button {
+  font-size: clamp(23px, 2.6vw, 50px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 22px 0;
+  border-bottom: 1px solid;
+  width: 100%;
+}
+.coat #Services span {
+  font-size: 16px;
+}
+.coat #Services button:hover {
+  color: #87150a;
+}
+.coat footer {
+  border-top: 4px solid #ff4e3d;
+}
+@media (max-width: 700px) {
+  .hood {
+    display: grid;
+    padding: 50vw 6vw 5vw;
+    gap: 18px;
+  }
+  .hood h1 {
+    font-size: 13vw;
+  }
+  .hood label {
+    width: 100%;
+  }
+  .hood .pic {
+    object-position: 30% 50%;
+  }
+  .coat #Finish {
+    gap: 20px;
+  }
+}
+.hood:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #000b, transparent 65%);
+}
+.hood small {
+  text-shadow: 0 1px 5px #000;
+}

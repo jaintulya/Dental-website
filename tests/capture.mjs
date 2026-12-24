@@ -1,0 +1,49 @@
+import { chromium } from "playwright-core";
+import sharp from "sharp";
+import { slugs } from "../studio/registry.ts";
+import { mkdirSync } from "node:fs";
+mkdirSync("public/preview", { recursive: true });
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  const p = await browser.newPage({
+    viewport: { width: 1440, height: 960 },
+    reducedMotion: "reduce",
+  });
+  for (const key of [...slugs, "index"]) {
+    await p.goto(
+      (process.env.QA_BASE_URL || "http://localhost:3000") +
+        "/" +
+        (key === "index" ? "" : key),
+    );
+    await p.waitForTimeout(450);
+    await p.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(
+        [...document.images]
+          .filter((i) => i.getBoundingClientRect().top < 960)
+          .map((i) =>
+            i.decode().catch(() => {
+              throw new Error(i.currentSrc || i.src);
+            }),
+          ),
+      );
+    });
+    await p.waitForTimeout(350);
+    const y = key === "index" ? 0 : 44;
+    const file = "public/preview/" + key;
+    const buf = await p.screenshot({
+      clip: { x: 0, y, width: 1440, height: 900 },
+    });
+    await sharp(buf)
+      .resize(880)
+      .webp({ quality: 88 })
+      .toFile(file + ".webp");
+    await sharp(buf)
+      .resize(1200, 630, { position: "top" })
+      .jpeg({ quality: 86 })
+      .toFile(file + ".jpg");
+    console.log(key);
+  }
+} finally {
+  await browser.close();
+}

@@ -1,0 +1,120 @@
+.common {
+  --accent: #d83012;
+  --pad: 5vw;
+  --radius: 0;
+  color: #111f35;
+  background: #fffef6;
+}
+.common .brandHead {
+  border-bottom: 3px solid;
+}
+.station {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  background: #98dcff;
+  padding: 4vw 5vw;
+  gap: 24px;
+}
+.station h1 {
+  font-size: 8vw;
+  font-weight: 950;
+  line-height: 0.91;
+  letter-spacing: -0.085em;
+}
+.station div {
+  font-size: 1.55vw;
+  font-weight: 750;
+}
+.availability {
+  display: flex;
+  border-block: 3px solid;
+}
+.availability button {
+  flex: 1;
+  display: grid;
+  text-align: left;
+  padding: 2vw 5vw;
+  gap: 10px;
+  font-weight: bold;
+}
+.availability button + button {
+  border-left: 3px solid #111f35;
+}
+.availability button[aria-pressed="true"] {
+  background: #d23012;
+  color: white;
+}
+.availability b {
+  font-size: 3.4vw;
+  letter-spacing: -0.06em;
+}
+.availability small {
+  letter-spacing: 0;
+}
+.common #Room-tour {
+  padding: 4vw 5vw;
+  align-items: start;
+}
+.common #Room-tour h2 {
+  font-weight: 900;
+}
+.common #Room-tour h3 {
+  background: #98dcff;
+  padding: 12px;
+}
+.common #House-rules {
+  background: #111f35;
+  color: white;
+}
+.common footer {
+  background: #98dcff;
+  font-weight: 750;
+}
+@media (max-width: 700px) {
+  .station {
+    display: grid;
+    padding: 32px 5vw;
+  }
+  .station h1 {
+    font-size: 12vw;
+  }
+  .station div {
+    font-size: 16px;
+  }
+  .availability {
+    display: grid;
+  }
+  .availability button {
+    padding: 16px 4vw;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .availability button + button {
+    border: 0;
+    border-top: 2px solid #111f35;
+  }
+  .availability span:last-child {
+    text-align: right;
+  }
+  .availability b {
+    font-size: 16px;
+  }
+  .availability small {
+    font-size: 11px;
+  }
+  .common #Room-tour {
+    padding: 32px 5vw;
+  }
+  .common .logo {
+    font-size: 18px;
+  }
+}
+.availability {
+  flex-wrap: wrap;
+}
+.availability button {
+  min-width: min(200px, 100%);
+}
