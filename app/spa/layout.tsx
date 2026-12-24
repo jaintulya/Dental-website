@@ -1,37 +1,26 @@
-import type { Metadata } from 'next';
-import { Lato, Tenor_Sans } from 'next/font/google';
-import { SpaShell } from '@/components/spa/SpaShell';
+import type { Metadata, Viewport } from 'next';
+import { Italiana, Tenor_Sans } from 'next/font/google';
+import { buildNicheSocialMeta } from '@/lib/seo';
 
-const tenorSans = Tenor_Sans({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-spa-serif',
-  display: 'swap',
-});
-
-const lato = Lato({
-  subsets: ['latin'],
-  weight: ['300', '400', '700'],
-  variable: '--font-spa-sans',
-  display: 'swap',
-});
+const italiana = Italiana({ subsets: ['latin'], weight: ['400'], variable: '--font-lm-display', display: 'swap' });
+const tenor = Tenor_Sans({ subsets: ['latin'], weight: ['400'], variable: '--font-lm-body', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Aura Wellness — Ayurvedic Spa & Bodywork Sanctuary, Ahmedabad',
-  description:
-    'Warm sesame abhyanga, myofascial screen release, bronze kansa facials, and quiet couples courtyard suites off Science City Road, Ahmedabad.',
+  title: { default: 'Lotus Mist — Ayurvedic Bathhouse & Wellness', template: '%s — Lotus Mist' },
+  description: 'Botanical jade & lotus-pink spa sanctuary featuring dawn stone basin courtyard and curated bodywork rituals.',
+  icons: { icon: [{ url: '/favicons/spa.svg', type: 'image/svg+xml' }] },
+  ...buildNicheSocialMeta({
+    route: '/spa',
+    siteName: 'Lotus Mist',
+    title: 'Lotus Mist — Ayurvedic Bathhouse & Wellness',
+    description: 'Calm botanical therapies and quiet session booking.',
+    image: '/assets/spa/hero-reset.jpg',
+    imageAlt: 'Lotus Mist stone water basin at dawn',
+  }),
 };
 
-export default function SpaLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <div
-      className={`${tenorSans.variable} ${lato.variable} font-[family-name:var(--font-spa-sans)]`}
-    >
-      <SpaShell>{children}</SpaShell>
-    </div>
-  );
+export const viewport: Viewport = { themeColor: '#1E4D3B' };
+
+export default function SpaLayout({ children }: { children: React.ReactNode }) {
+  return <div className={`${italiana.variable} ${tenor.variable}`}>{children}</div>;
 }

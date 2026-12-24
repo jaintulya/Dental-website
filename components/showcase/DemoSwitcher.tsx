@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -40,13 +40,46 @@ const BUSINESS_ICONS: Record<string, typeof LayoutGrid> = {
   'event-planner': PartyPopper,
 };
 
+const SWITCHER_STORAGE_KEY = 'demo_switcher_minimized';
+const SWITCHER_STORAGE_EVENT = 'demo_switcher_minimized_change';
+
+function subscribeMinimized(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener(SWITCHER_STORAGE_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener(SWITCHER_STORAGE_EVENT, callback);
+  };
+}
+
+function getMinimizedSnapshot(): boolean {
+  try {
+    return window.sessionStorage.getItem(SWITCHER_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function DemoSwitcher() {
   const pathname = usePathname() || '/';
   const [openPathname, setOpenPathname] = useState<string | null>(null);
-  const [isMinimized, setIsMinimized] = useState(false);
+  const isMinimized = useSyncExternalStore(
+    subscribeMinimized,
+    getMinimizedSnapshot,
+    () => false,
+  );
   const [discussOpen, setDiscussOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const setMinimizedPersisted = (value: boolean) => {
+    try {
+      window.sessionStorage.setItem(SWITCHER_STORAGE_KEY, value ? '1' : '0');
+      window.dispatchEvent(new Event(SWITCHER_STORAGE_EVENT));
+    } catch {
+      // ignore storage quota / privacy mode errors
+    }
+  };
 
   const isOpen = openPathname === pathname;
   const closeMenu = () => setOpenPathname(null);
@@ -87,9 +120,7 @@ export function DemoSwitcher() {
     };
   }, [isOpen]);
 
-  const positionClasses = activeBusiness
-    ? 'fixed left-3.5 bottom-[74px] md:bottom-4 z-[95]'
-    : 'fixed left-3.5 bottom-4 z-[95]';
+  const positionClasses = 'fixed right-3 bottom-3 md:right-4 md:bottom-4 z-[95]';
 
   if (isMinimized) {
     return (
@@ -99,11 +130,11 @@ export function DemoSwitcher() {
         >
           <button
             type="button"
-            onClick={() => setIsMinimized(false)}
+            onClick={() => setMinimizedPersisted(false)}
             aria-label="Open website switcher"
             className="flex h-10 items-center gap-2 rounded-full border border-zinc-300 bg-white/95 px-3.5 text-xs font-semibold text-zinc-900 shadow-lg backdrop-blur-md transition hover:border-zinc-900 hover:bg-white cursor-pointer"
           >
-            <LayoutGrid size={14} className="text-[#9A6B42]" aria-hidden="true" />
+            <LayoutGrid size={14} className="text-[#7A512E]" aria-hidden="true" />
             <span>Samples</span>
           </button>
         </div>
@@ -120,7 +151,7 @@ export function DemoSwitcher() {
     <>
       <div
         ref={containerRef}
-        className={`${positionClasses} flex flex-col items-start gap-2 font-sans`}
+        className={`${positionClasses} flex flex-col items-end gap-2 font-sans`}
       >
         {isOpen ? (
           <div
@@ -131,7 +162,7 @@ export function DemoSwitcher() {
           >
             <div className="flex items-center justify-between border-b border-zinc-200 px-3.5 py-2.5">
               <div className="flex items-center gap-2">
-                <LayoutGrid size={15} className="text-[#9A6B42]" aria-hidden="true" />
+                <LayoutGrid size={15} className="text-[#7A512E]" aria-hidden="true" />
                 <span className="text-xs font-semibold tracking-wide text-zinc-800">
                   Switch Website
                 </span>
@@ -141,7 +172,7 @@ export function DemoSwitcher() {
                   type="button"
                   onClick={() => {
                     closeMenu();
-                    setIsMinimized(true);
+                    setMinimizedPersisted(true);
                   }}
                   aria-label="Minimize switcher"
                   title="Minimize switcher"
@@ -202,7 +233,7 @@ export function DemoSwitcher() {
                           >
                             <Icon size={12} />
                           </span>
-                          <span className="tabular-nums text-[10px] font-semibold text-zinc-400">
+                          <span className="tabular-nums text-[10px] font-semibold text-zinc-500">
                             {biz.number}
                           </span>
                           <span className="truncate">{biz.simpleTitle}</span>
@@ -225,7 +256,7 @@ export function DemoSwitcher() {
                     closeMenu();
                     setDiscussOpen(true);
                   }}
-                  className="flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#9A6B42] cursor-pointer"
+                  className="flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#7A512E] cursor-pointer"
                 >
                   <MessageCircle size={13} aria-hidden="true" />
                   <span>Discuss About Website</span>
@@ -256,7 +287,7 @@ export function DemoSwitcher() {
             >
               <ActiveIcon size={12} />
             </span>
-            <span className="max-w-[118px] truncate sm:max-w-[165px]">
+            <span className="hidden max-w-[165px] truncate sm:inline">
               {activeBusiness
                 ? `${activeBusiness.number} · ${activeBusiness.simpleTitle}`
                 : 'Website Samples'}

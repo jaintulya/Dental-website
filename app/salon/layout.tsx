@@ -1,37 +1,41 @@
-import type { Metadata } from 'next';
-import { Cormorant_Garamond, Jost } from 'next/font/google';
-import { SalonShell } from '@/components/salon/SalonShell';
+import type { Metadata, Viewport } from 'next';
+import { Jost, Playfair_Display } from 'next/font/google';
+import { buildNicheSocialMeta } from '@/lib/seo';
 
-const cormorant = Cormorant_Garamond({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['500', '600', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-salon-serif',
+  variable: '--font-vv-display',
   display: 'swap',
 });
 
 const jost = Jost({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  variable: '--font-salon-body',
+  variable: '--font-vv-body',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title:
-    'Aura Beauty Atelier — Hair Couture, Bridal Artistry & Skin Rituals in Ahmedabad',
-  description:
-    'French balayage colour work, bespoke bridal drapes, and lymphatic sculpting facials at our sunlit Sindhu Bhavan Road atelier in Ahmedabad.',
+  title: {
+    default: 'Verve & Velvet — Hair, Colour & Bridal Studio',
+    template: '%s — Verve & Velvet',
+  },
+  description: 'Editorial vermilion-and-silk hair studio offering dry cuts, dimensional gloss, and bridal hair trials.',
+  icons: { icon: [{ url: '/favicons/salon.svg', type: 'image/svg+xml' }] },
+  ...buildNicheSocialMeta({
+    route: '/salon',
+    siteName: 'Verve & Velvet',
+    title: 'Verve & Velvet — Hair, Colour & Bridal Studio',
+    description: 'Private sunlit chairs, bridal lookbook, and direct chair booking.',
+    image: '/assets/salon/hero.jpg',
+    imageAlt: 'Verve & Velvet hair studio',
+  }),
 };
 
-export default function SalonLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <div className={`${cormorant.variable} ${jost.variable}`}>
-      <SalonShell>{children}</SalonShell>
-    </div>
-  );
+export const viewport: Viewport = { themeColor: '#D92B4B' };
+
+export default function SalonLayout({ children }: { children: React.ReactNode }) {
+  return <div className={`${playfair.variable} ${jost.variable}`}>{children}</div>;
 }

@@ -1,0 +1,371 @@
+/* Strictly scoped CSS Module for Kamra 22 (/hostel-pg).
+ * Loud, playful sticker/stamp world — distinct from /coaching's crisp navy matrix.
+ */
+
+.pgRoot {
+  --p-cream: #fbf6ec;
+  --p-white: #ffffff;
+  --p-ink: #141414;
+  --p-muted: #514c44;
+  --p-yellow: #ffd43b;
+  --p-mint: #65d9a8;
+  --p-coral: #ff6b57;
+  --p-display: var(--font-pg-display), system-ui, sans-serif;
+  --p-body: var(--font-pg-body), system-ui, sans-serif;
+  --p-mono: var(--font-pg-mono), ui-monospace, monospace;
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--p-cream);
+  color: var(--p-ink);
+  font-family: var(--p-body);
+  overflow-x: clip;
+}
+
+.pgRoot :global(::selection) {
+  background: var(--p-yellow);
+  color: var(--p-ink);
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 90;
+  padding: 0.65rem 1rem;
+  background: var(--p-ink);
+  color: var(--p-yellow);
+  font-family: var(--p-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- Chunky Sticker Top Bar ---------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem clamp(1rem, 4vw, 3rem);
+  background: rgba(251, 246, 236, 0.94);
+  border-bottom: 2px solid var(--p-ink);
+}
+
+.brandSticker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  background: var(--p-yellow);
+  color: var(--p-ink);
+  border: 2px solid var(--p-ink);
+  box-shadow: 3px 3px 0 var(--p-ink);
+  font-family: var(--p-display);
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  font-weight: 800;
+  text-decoration: none;
+  transform: rotate(-1.5deg);
+}
+
+.navRow {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.25rem);
+}
+
+.navLink {
+  display: none;
+  font-family: var(--p-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--p-ink);
+  text-decoration: none;
+  min-height: 44px;
+  align-items: center;
+}
+
+@media (min-width: 680px) {
+  .navLink {
+    display: inline-flex;
+  }
+}
+
+.navStamp {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 0.95rem;
+  background: var(--p-coral);
+  color: #141414;
+  border: 2px solid var(--p-ink);
+  box-shadow: 3px 3px 0 var(--p-ink);
+  font-family: var(--p-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ---------- Campus-Map Hero ---------- */
+.heroSection {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 6.2rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.heroGrid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .heroGrid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 3.5rem;
+  }
+}
+
+.stickerTag {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid var(--p-ink);
+  box-shadow: 3px 3px 0 var(--p-ink);
+  font-family: var(--p-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.h1 {
+  font-family: var(--p-display);
+  font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+  font-weight: 800;
+  line-height: 0.96;
+  margin: 0.85rem 0 0;
+  color: var(--p-ink);
+}
+
+.h2 {
+  font-family: var(--p-display);
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  margin: 0.5rem 0 0;
+}
+
+.lead {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--p-muted);
+  margin: 1rem 0 0;
+  max-width: 44ch;
+}
+
+.mapCard {
+  background: var(--p-white);
+  border: 2.5px solid var(--p-ink);
+  box-shadow: 7px 7px 0 var(--p-ink);
+  padding: clamp(0.85rem, 2vw, 1.35rem);
+}
+
+.pinBtnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.pinBtn {
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: 2px solid var(--p-ink);
+  background: var(--p-cream);
+  color: var(--p-ink);
+  font-family: var(--p-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pinBtnActive {
+  background: var(--p-yellow);
+  box-shadow: 2px 2px 0 var(--p-ink);
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  background: var(--p-ink);
+  color: var(--p-yellow);
+  border: 2px solid var(--p-ink);
+  box-shadow: 4px 4px 0 var(--p-coral);
+  font-family: var(--p-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ---------- ID-Card Room Deck ---------- */
+.section {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.deckSection {
+  background: var(--p-yellow);
+  border-top: 2.5px solid var(--p-ink);
+  border-bottom: 2.5px solid var(--p-ink);
+}
+
+.deckGrid {
+  margin-top: 2.2rem;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .deckGrid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4rem;
+  }
+}
+
+.idCard {
+  background: var(--p-white);
+  border: 3px solid var(--p-ink);
+  box-shadow: 9px 9px 0 var(--p-ink);
+  padding: 1.25rem;
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.punchHole {
+  width: 52px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--p-ink);
+  background: var(--p-cream);
+  margin: 0 auto 1rem;
+}
+
+.idPhoto {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 2px solid var(--p-ink);
+}
+
+/* ---------- Rent Receipt & Day Timeline ---------- */
+.receiptGrid {
+  margin-top: 2.2rem;
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .receiptGrid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.5rem;
+  }
+}
+
+.receiptCard {
+  background: var(--p-white);
+  border: 2.5px solid var(--p-ink);
+  box-shadow: 7px 7px 0 var(--p-ink);
+  padding: clamp(1.3rem, 3vw, 2rem);
+  font-family: var(--p-mono);
+}
+
+.receiptRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1.5px dashed rgba(20, 20, 20, 0.28);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timelineStrip {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.timeChip {
+  background: var(--p-white);
+  border: 2px solid var(--p-ink);
+  box-shadow: 4px 4px 0 var(--p-ink);
+  padding: 1rem;
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  background: var(--p-cream);
+  border: 2px solid var(--p-ink);
+  color: var(--p-ink);
+  font-family: var(--p-body);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.label {
+  display: block;
+  font-family: var(--p-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--p-muted);
+  margin: 0.85rem 0 1.2rem;
+  cursor: pointer;
+}
+
+.consent input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--p-ink);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.footer {
+  background: var(--p-ink);
+  color: var(--p-cream);
+  padding: 3.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
+  font-size: 0.88rem;
+}
+
+.footerLink {
+  color: var(--p-yellow);
+  text-decoration: none;
+}

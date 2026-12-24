@@ -50,6 +50,7 @@ export const enquirySchema = z.object({
       },
       { message: 'Please enter a valid preferred date.' },
     ),
+  website: z.string().max(200).optional(),
 });
 
 export type EnquiryFormInput = z.input<typeof enquirySchema>;

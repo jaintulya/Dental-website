@@ -1,80 +1,108 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { AUTO_DATA } from '@/data/car-detailing';
+import { Clock, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { TARMAC_BRAND } from '@/data/car-detailing';
 import { buildWhatsAppLink } from '@/lib/demo-whatsapp';
-import { ShowcaseEnquiryForm } from '@/components/shared/ShowcaseEnquiryForm';
+import { BayBookingForm } from '@/components/car-detailing/BayBookingForm';
 
 export const metadata: Metadata = {
-  title: 'Book Studio Bay | Aura Auto Studio',
+  title: 'Book Bay 04',
   description:
-    'Reserve a multi-day bay for optical PPF, 9H ceramic coating, or paint correction in Ahmedabad.',
+    'Reserve a paint inspection, 2-Stage Paint Correction, 9H Ceramic Shield, or 200 µm PPF slot at Micron Lab, Gomti Nagar Extension, Sample District.',
 };
 
-export default function AutoBookingPage() {
+function BookingFormFallback() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs tracking-[0.2em] text-[#E12D39] uppercase">
-            04 / Bay Scheduling
+    <div className="rounded-2xl border border-white/15 bg-[#13161C] p-8 font-[family-name:var(--font-auto-mono)] text-xs text-[#9DA4B0]">
+      Initializing Bay 04 intake ledger...
+    </div>
+  );
+}
+
+export default function CarDetailingBookingPage() {
+  const directWhatsApp = buildWhatsAppLink(
+    TARMAC_BRAND.whatsappNumber,
+    'Hi Micron Lab, I want to check Bay 04 availability for a paint inspection (Sample Demo).'
+  );
+
+  return (
+    <div className="bg-[#090A0D] pt-10 pb-20 md:pt-28 md:pb-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div className="max-w-3xl">
+          <p className="font-[family-name:var(--font-auto-mono)] text-xs font-medium tracking-[0.22em] uppercase text-[#F05252]">
+            Bay 04 Scheduling Desk
           </p>
-          <h1 className="mt-2 font-[family-name:var(--font-auto-display)] text-4xl font-bold text-white uppercase sm:text-5xl">
-            Schedule Studio Drop-Off
+          <h1
+            className="mt-3 font-[family-name:var(--font-auto-display)] font-bold tracking-[-0.02em] uppercase text-[#F4F5F7]"
+            style={{ fontSize: 'clamp(2.25rem, 5vw, 3.85rem)', lineHeight: 0.98 }}
+          >
+            Reserve Your Enclosed Bay Slot
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-neutral-300">
-            Let us know your vehicle model, delivery condition, and target film
-            or ceramic protection scope.
+          <p className="mt-4 text-base leading-relaxed text-[#9DA4B0]">
+            Complete the intake form below to generate an instant Bay 04 job card and pre-filled
+            WhatsApp confirmation with Bay Operations Manager Pratik Srivastava.
           </p>
-
-          <div className="mt-8 space-y-4 border-t border-white/15 pt-6 text-sm text-neutral-300">
-            <div className="flex items-start gap-3">
-              <MapPin size={17} className="mt-0.5 shrink-0 text-[#E12D39]" />
-              <span>{AUTO_DATA.address}</span>
-            </div>
-            <div className="flex items-start gap-3">
-              <Clock size={17} className="mt-0.5 shrink-0 text-[#E12D39]" />
-              <span>{AUTO_DATA.hours}</span>
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={AUTO_DATA.phoneHref}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-5 py-2.5 text-xs font-bold text-white uppercase"
-            >
-              <Phone size={14} />
-              <span>{AUTO_DATA.phoneDisplay}</span>
-            </a>
-            <a
-              href={buildWhatsAppLink(
-                AUTO_DATA.whatsappNumber,
-                'Hello Aura Auto Studio, please share PPF/Ceramic slots for my vehicle.',
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[#E12D39] px-5 py-2.5 text-xs font-bold text-white uppercase hover:bg-white hover:text-[#07080B]"
-            >
-              <MessageCircle size={14} />
-              <span>WhatsApp Bay Lead</span>
-            </a>
-          </div>
         </div>
 
-        <div className="rounded-xl border border-white/15 bg-[#12141B] p-6 sm:p-8 lg:col-span-7">
-          <ShowcaseEnquiryForm
-            businessName={AUTO_DATA.brand}
-            whatsappNumber={AUTO_DATA.whatsappNumber}
-            submitLabel="Confirm Bay Request"
-            selectLabel="Select Protection Tier"
-            options={AUTO_DATA.packages.map((p) => ({
-              label: p.name,
-              value: p.name,
-            }))}
-            secondaryFieldLabel="Vehicle Model & Delivery Week"
-            secondaryFieldPlaceholder="e.g. Dark Grey SUV · New showroom delivery Friday"
-            theme="dark"
-            buttonClassName="bg-[#E12D39] text-white hover:bg-white hover:text-[#07080B] font-bold uppercase tracking-wider text-xs"
-          />
+        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <Suspense fallback={<BookingFormFallback />}>
+              <BayBookingForm />
+            </Suspense>
+          </div>
+
+          <aside className="space-y-5 lg:col-span-4">
+            <div className="rounded-2xl border border-white/12 bg-[#13161C] p-6">
+              <p className="font-[family-name:var(--font-auto-mono)] text-[11px] font-medium tracking-[0.2em] uppercase text-[#F05252]">
+                Bay Coordinates
+              </p>
+              <h2 className="mt-2 font-[family-name:var(--font-auto-display)] text-lg font-bold uppercase text-[#F4F5F7]">
+                {TARMAC_BRAND.name}
+              </h2>
+
+              <div className="mt-4 space-y-3.5 text-sm text-[#9DA4B0]">
+                <p className="flex items-start gap-2.5">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F05252]" />
+                  <span>{TARMAC_BRAND.address}</span>
+                </p>
+                <p className="flex items-start gap-2.5">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F05252]" />
+                  <span>{TARMAC_BRAND.hours}</span>
+                </p>
+                <p className="flex items-start gap-2.5">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F05252]" />
+                  <a
+                    href={TARMAC_BRAND.phoneHref}
+                    className="font-[family-name:var(--font-auto-mono)] text-[#F4F5F7] hover:text-[#F05252]"
+                  >
+                    {TARMAC_BRAND.phoneDisplay}
+                  </a>
+                </p>
+              </div>
+
+              <a
+                href={directWhatsApp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-[#090A0D] px-5 py-3 font-[family-name:var(--font-auto-display)] text-xs font-semibold tracking-[0.14em] uppercase text-[#F4F5F7] transition-colors hover:border-[#F05252]/60"
+              >
+                <MessageCircle className="h-4 w-4 text-[#F05252]" />
+                <span>Direct WhatsApp Desk</span>
+              </a>
+            </div>
+
+            <div className="rounded-2xl border border-white/12 bg-[#13161C] p-6">
+              <p className="flex items-center gap-2 font-[family-name:var(--font-auto-mono)] text-[11px] font-medium tracking-[0.18em] uppercase text-[#F05252]">
+                <ShieldCheck className="h-4 w-4" />
+                <span>What Happens at Intake</span>
+              </p>
+              <ul className="mt-3.5 space-y-2.5 text-sm text-[#9DA4B0]">
+                <li>1. 20-minute ultrasonic paint thickness audit (42 points).</li>
+                <li>2. Scangrip CRI+ LED defect walkaround with Armaan Siddiqui.</li>
+                <li>3. Written bay schedule &amp; fixed ₹ quote before work begins.</li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </div>
     </div>

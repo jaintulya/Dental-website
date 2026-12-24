@@ -1,0 +1,205 @@
+/* Creative Reset — Rankhaus (/coaching).
+ * Palette: Electric Indigo #1A237E, Chalk Paper #F7F9FF, Vermilion #FF4F2B, Ink #0C1026.
+ */
+
+.cRoot {
+  --c-indigo: #1a237e;
+  --c-paper: #f7f9ff;
+  --c-red: #ff4f2b;
+  --c-ink: #0c1026;
+  --c-mute: #475073;
+  --c-rule: rgba(12, 16, 38, 0.14);
+  --c-display: var(--font-rh-display), Impact, sans-serif;
+  --c-body: var(--font-rh-body), system-ui, sans-serif;
+  --c-mono: var(--font-rh-mono), monospace;
+
+  min-height: 100svh;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--c-body);
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem clamp(1rem, 4vw, 3rem);
+  background: var(--c-indigo);
+  color: #ffffff;
+}
+
+.brand {
+  font-family: var(--c-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.redBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  background: var(--c-red);
+  color: #ffffff;
+  font-family: var(--c-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.heroWrap {
+  position: relative;
+  background-color: var(--c-paper);
+  background-image: radial-gradient(rgba(26, 35, 126, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  overflow: clip;
+}
+
+.heroWatermark {
+  position: absolute;
+  top: -1rem;
+  right: 2vw;
+  font-family: var(--c-display);
+  font-size: clamp(7rem, 18vw, 15rem);
+  line-height: 0.85;
+  color: rgba(26, 35, 126, 0.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+.photoBadge {
+  position: absolute;
+  bottom: -0.9rem;
+  left: 1rem;
+  z-index: 4;
+  background: var(--c-indigo);
+  color: #ffffff;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--c-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 2px solid var(--c-ink);
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; }
+}
+
+.heroTitle {
+  font-family: var(--c-display);
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+  margin: 0.5rem 0 0;
+  color: var(--c-indigo);
+}
+
+.heroPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 3px solid var(--c-indigo);
+  box-shadow: 14px 14px 0 var(--c-red);
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.bandIndigo {
+  background: var(--c-indigo);
+  color: #ffffff;
+  padding: clamp(4rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
+}
+
+.tabRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.8rem;
+}
+
+.tabBtn {
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--c-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tabActive {
+  background: var(--c-red);
+  border-color: var(--c-red);
+}
+
+.trackBox {
+  margin-top: 2rem;
+  background: #ffffff;
+  color: var(--c-ink);
+  border: 3px solid #0c1026;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 780px) {
+  .trackBox { grid-template-columns: repeat(3, 1fr); }
+}
+
+.photoRow {
+  margin-top: 2.2rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .photoRow { grid-template-columns: repeat(3, 1fr); }
+}
+
+.photoCard {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 2px solid var(--c-indigo);
+  overflow: hidden;
+}
+
+.footer {
+  background: var(--c-ink);
+  color: rgba(255, 255, 255, 0.72);
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  font-family: var(--c-mono);
+  font-size: 0.72rem;
+}
+
+@media (min-width: 768px) {
+  .footer { padding-bottom: 2.2rem; }
+}

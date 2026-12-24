@@ -1,0 +1,399 @@
+/* Strictly scoped CSS Module for Kothi 11 (/hotel-resort).
+ * Palette: Deep Teal #0E3236, Night Teal #071B1E, Sandstone #F3E7D3,
+ * Lantern Gold #E0A347, Stone Muted #B8C7C4.
+ */
+
+.hotelRoot {
+  --h-teal: #0e3236;
+  --h-night: #071b1e;
+  --h-sand: #f3e7d3;
+  --h-gold: #e0a347;
+  --h-stone: #b8c7c4;
+  --h-rule: rgba(243, 231, 211, 0.2);
+  --h-display: var(--font-hotel-display), Georgia, serif;
+  --h-serif: var(--font-hotel-body), Georgia, serif;
+  --h-ui: var(--font-hotel-ui), system-ui, sans-serif;
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--h-teal);
+  color: var(--h-sand);
+  font-family: var(--h-ui);
+  overflow-x: clip;
+}
+
+.hotelRoot :global(::selection) {
+  background: var(--h-gold);
+  color: #071b1e;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 90;
+  padding: 0.65rem 1rem;
+  background: var(--h-gold);
+  color: #071b1e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- Minimal Compass Top Bar ---------- */
+.compassHeader {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(180deg, rgba(7, 27, 30, 0.88), rgba(7, 27, 30, 0));
+}
+
+.brandMark {
+  font-family: var(--h-display);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  letter-spacing: 0.16em;
+  color: var(--h-sand);
+  text-decoration: none;
+}
+
+.navRow {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1.4rem);
+}
+
+.navLink {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--h-sand);
+  text-decoration: none;
+  min-height: 44px;
+  display: none;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .navLink {
+    display: inline-flex;
+  }
+}
+
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 1rem;
+  border: 1px solid var(--h-gold);
+  color: var(--h-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.navCta:hover {
+  background: var(--h-gold);
+  color: #071b1e;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 92svh;
+  display: grid;
+  align-items: end;
+  padding: 6rem clamp(1rem, 4vw, 3rem) 4rem;
+  overflow: clip;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 22% 72%, rgba(7, 27, 30, 0.78) 0%, rgba(7, 27, 30, 0) 75%),
+    linear-gradient(180deg, rgba(7, 27, 30, 0.58) 0%, rgba(14, 50, 54, 0.34) 40%, rgba(7, 27, 30, 0.92) 100%);
+  z-index: 1;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--h-gold);
+  text-shadow: 0 1px 10px rgba(7, 27, 30, 0.9);
+  margin: 0;
+}
+
+.heroTitle {
+  font-family: var(--h-display);
+  font-size: clamp(2.8rem, 7.6vw, 6.2rem);
+  font-weight: 400;
+  line-height: 0.98;
+  margin: 0.45rem 0 0;
+  color: var(--h-sand);
+}
+
+.heroLead {
+  font-family: var(--h-serif);
+  font-size: clamp(1.1rem, 2vw, 1.38rem);
+  line-height: 1.55;
+  max-width: 48ch;
+  color: #ece0cc;
+  margin: 1rem 0 0;
+}
+
+/* ---------- Horizontal Day-to-Night Drift Band ---------- */
+.driftSection {
+  transition: background-color 650ms ease, color 650ms ease;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--h-rule);
+}
+
+.wrap {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.driftTrack {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1.25rem;
+}
+
+.driftCard {
+  flex: 0 0 min(320px, 82vw);
+  scroll-snap-align: start;
+  padding: 1.8rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.driftCardActive {
+  opacity: 1;
+  border-color: var(--h-gold);
+  box-shadow: inset 0 3px 0 var(--h-gold);
+}
+
+.driftTime {
+  font-family: var(--h-display);
+  font-size: 2rem;
+  margin: 0;
+}
+
+.driftTitle {
+  font-family: var(--h-serif);
+  font-size: 1.45rem;
+  margin: 0.6rem 0 0;
+}
+
+/* ---------- Arched Doors ---------- */
+.doorsSection {
+  background: var(--h-teal);
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--h-rule);
+}
+
+.doorsGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .doorsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.doorArch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 220px 220px 4px 4px;
+  overflow: hidden;
+  border: 2px solid var(--h-gold);
+  background: #081e21;
+}
+
+.shutterLeft,
+.shutterRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(180deg, #3c2c1f 0%, #241911 100%);
+  border-bottom: 1px solid rgba(224, 163, 71, 0.35);
+  z-index: 3;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.shutterLeft {
+  left: 0;
+  border-right: 1px solid rgba(224, 163, 71, 0.65);
+  transform-origin: left center;
+}
+
+.shutterRight {
+  right: 0;
+  border-left: 1px solid rgba(224, 163, 71, 0.65);
+  transform-origin: right center;
+}
+
+.doorOpenBtn {
+  width: 100%;
+  margin-top: 0.9rem;
+  min-height: 46px;
+  padding: 0 1rem;
+  background: transparent;
+  border: 1px solid var(--h-gold);
+  color: var(--h-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.doorOpenBtn:hover {
+  background: var(--h-gold);
+  color: #071b1e;
+}
+
+.doorSlider {
+  width: 100%;
+  accent-color: var(--h-gold);
+  margin-top: 0.45rem;
+  cursor: pointer;
+}
+
+/* ---------- Stay Picker ---------- */
+.staySection {
+  background: var(--h-night);
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--h-rule);
+}
+
+.stayGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .stayGrid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+  }
+}
+
+.stayCard {
+  background: var(--h-teal);
+  border: 1px solid rgba(224, 163, 71, 0.45);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  background: var(--h-night);
+  border: 1px solid var(--h-rule);
+  color: var(--h-sand);
+  font-family: var(--h-ui);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--h-stone);
+  margin-bottom: 1rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  background: var(--h-gold);
+  color: #071b1e;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--h-stone);
+  margin: 0.85rem 0 1.2rem;
+  cursor: pointer;
+}
+
+.consent input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--h-gold);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.footer {
+  background: #051315;
+  border-top: 1px solid var(--h-rule);
+  padding: 3.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
+  color: var(--h-stone);
+  font-size: 0.88rem;
+}
+
+.footerLink {
+  color: var(--h-sand);
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: var(--h-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .driftSection,
+  .shutterLeft,
+  .shutterRight {
+    transition: none;
+  }
+}

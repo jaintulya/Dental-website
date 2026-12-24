@@ -1,0 +1,164 @@
+/* Creative Reset — Lotus Mist (/spa).
+ * Palette: Botanical Jade #1E4D3B, Warm Lotus Pink #F4DDE0, Sandstone #EFE5D8, Copper #B97447.
+ */
+
+.spaRoot {
+  --sp-jade: #1e4d3b;
+  --sp-lotus: #f4dde0;
+  --sp-sand: #efe5d8;
+  --sp-copper: #b97447;
+  --sp-mute: #4f665c;
+  --sp-rule: rgba(30, 77, 59, 0.16);
+  --sp-display: var(--font-lm-display), Georgia, serif;
+  --sp-body: var(--font-lm-body), system-ui, sans-serif;
+
+  min-height: 100svh;
+  background: var(--sp-sand);
+  color: var(--sp-jade);
+  font-family: var(--sp-body);
+  overflow-x: clip;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(180deg, rgba(16, 36, 28, 0.8), rgba(16, 36, 28, 0));
+  color: #f9f3eb;
+}
+
+.brand {
+  font-family: var(--sp-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  letter-spacing: 0.14em;
+  color: #f9f3eb;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.headerNavLink {
+  display: none;
+  color: #f9f3eb;
+  text-decoration: none;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .headerNavLink { display: inline-flex; }
+}
+
+.copperBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  background: var(--sp-copper);
+  color: #ffffff;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .copperBtn { min-height: 44px; padding: 0 1.5rem; font-size: 0.74rem; }
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  text-align: center;
+  padding: 7rem clamp(1rem, 4vw, 3rem) clamp(4.5rem, 7vw, 5.2rem);
+  overflow: clip;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(16, 36, 28, 0.36) 0%, rgba(16, 36, 28, 0.08) 38%, rgba(16, 36, 28, 0.88) 100%);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  color: #f9f3eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroTitle {
+  font-family: var(--sp-display);
+  font-size: clamp(2.85rem, 8.6vw, 7.6rem);
+  font-weight: 400;
+  line-height: 0.92;
+  margin: 0.45rem 0 0;
+  text-shadow: 0 4px 28px rgba(10, 24, 18, 0.55);
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.lotusBand {
+  background: var(--sp-lotus);
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.ritualGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .ritualGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.archImg {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 180px 180px 12px 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--sp-jade);
+}
+
+.menuRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--sp-rule);
+}
+
+.footer {
+  background: var(--sp-jade);
+  color: rgba(249, 243, 235, 0.8);
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  font-size: 0.8rem;
+}
+
+@media (min-width: 768px) {
+  .footer { padding-bottom: 2.2rem; }
+}

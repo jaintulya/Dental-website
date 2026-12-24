@@ -1,0 +1,399 @@
+/* Strictly scoped CSS Module for Mitti & Line (/interior-design).
+ * Palette shifts live with selected material swatch (clay / olive / sand).
+ */
+
+.intRoot {
+  --i-bg: #f2ece1;
+  --i-surface: #faf6ee;
+  --i-ink: #2b3327;
+  --i-muted: #5c5349;
+  --i-accent: #9c5138;
+  --i-rule: rgba(43, 51, 39, 0.16);
+  --i-display: var(--font-int-display), Georgia, serif;
+  --i-body: var(--font-int-body), system-ui, sans-serif;
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--i-bg);
+  color: var(--i-ink);
+  font-family: var(--i-body);
+  overflow-x: clip;
+  transition: background-color 480ms ease;
+}
+
+.intRoot :global(::selection) {
+  background: var(--i-ink);
+  color: var(--i-surface);
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 90;
+  padding: 0.65rem 1rem;
+  background: var(--i-ink);
+  color: var(--i-surface);
+  font-size: 0.75rem;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- Architectural Drafting Bar ---------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem clamp(1rem, 4vw, 3.2rem);
+  background: rgba(242, 236, 225, 0.9);
+  border-bottom: 1px solid var(--i-rule);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  font-family: var(--i-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--i-ink);
+  text-decoration: none;
+}
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.6rem);
+}
+
+.navLink {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--i-ink);
+  text-decoration: none;
+  min-height: 44px;
+  display: none;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+}
+
+@media (min-width: 640px) {
+  .navLink {
+    display: inline-flex;
+  }
+}
+
+.navLink:hover {
+  border-bottom-color: var(--i-accent);
+}
+
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 0.95rem;
+  background: var(--i-ink);
+  color: var(--i-surface);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ---------- Top-Down Room Plan Hero ---------- */
+.section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1rem, 4vw, 3.2rem);
+}
+
+.heroSection {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 6.2rem clamp(1rem, 4vw, 3.2rem) 4rem;
+}
+
+.heroGrid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .heroGrid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 4rem;
+  }
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--i-accent);
+  margin: 0;
+}
+
+.h1 {
+  font-family: var(--i-display);
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  font-weight: 500;
+  line-height: 0.94;
+  margin: 0.45rem 0 0;
+  color: var(--i-ink);
+}
+
+.h1 i {
+  font-style: italic;
+  color: var(--i-accent);
+}
+
+.h2 {
+  font-family: var(--i-display);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 0.98;
+  margin: 0.4rem 0 0;
+}
+
+.lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--i-muted);
+  max-width: 44ch;
+  margin: 1rem 0 0;
+}
+
+.planCard {
+  background: var(--i-surface);
+  border: 1px solid var(--i-rule);
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+}
+
+.swatchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.swatchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--i-rule);
+  background: var(--i-surface);
+  color: var(--i-ink);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.swatchBtnActive {
+  border-color: var(--i-ink);
+  box-shadow: inset 0 -2px 0 var(--i-ink);
+  font-weight: 600;
+}
+
+.swatchDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(43, 51, 39, 0.25);
+}
+
+.pieceToggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.pieceBtn {
+  min-height: 38px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--i-rule);
+  background: transparent;
+  color: var(--i-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.pieceBtnOn {
+  background: var(--i-ink);
+  border-color: var(--i-ink);
+  color: var(--i-surface);
+}
+
+.furnitureDrop {
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 360ms ease;
+}
+
+/* ---------- Empty vs Styled Swipe Slider ---------- */
+.compareSection {
+  background: var(--i-surface);
+  border-top: 1px solid var(--i-rule);
+  border-bottom: 1px solid var(--i-rule);
+}
+
+.compareBox {
+  margin-top: 2.2rem;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--i-rule);
+  background: #e8e0d2;
+}
+
+@media (max-width: 639px) {
+  .compareBox {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.compareStyled {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.compareDivider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--i-surface);
+  box-shadow: 0 0 0 1px rgba(43, 51, 39, 0.4);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.compareTag {
+  position: absolute;
+  bottom: 0.9rem;
+  z-index: 5;
+  padding: 0.3rem 0.7rem;
+  background: rgba(43, 51, 39, 0.86);
+  color: #faf6ee;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.compareRange {
+  width: 100%;
+  accent-color: var(--i-accent);
+  min-height: 40px;
+  margin-top: 0.85rem;
+  cursor: pointer;
+}
+
+/* ---------- Estimator & Footer ---------- */
+.estGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .estGrid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+  }
+}
+
+.estCard {
+  background: var(--i-surface);
+  border: 1px solid var(--i-rule);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  background: #ffffff;
+  border: 1px solid var(--i-rule);
+  color: var(--i-ink);
+  font-family: var(--i-body);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--i-muted);
+  margin-bottom: 1rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  background: var(--i-ink);
+  color: var(--i-surface);
+  border: 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--i-muted);
+  margin: 0.85rem 0 1.2rem;
+  cursor: pointer;
+}
+
+.consent input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--i-ink);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.footer {
+  border-top: 1px solid var(--i-rule);
+  background: #e6dfd2;
+  padding: 3.5rem clamp(1rem, 4vw, 3.2rem) 2.5rem;
+  font-size: 0.88rem;
+  color: var(--i-muted);
+}
+
+.footerLink {
+  color: var(--i-ink);
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: var(--i-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intRoot,
+  .furnitureDrop {
+    transition: none;
+  }
+}

@@ -1,88 +1,115 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { GYM_DATA } from '@/data/gym';
+import { ContactFormClient } from '@/components/gym/ContactFormClient';
 import { buildWhatsAppLink } from '@/lib/demo-whatsapp';
-import { ShowcaseEnquiryForm } from '@/components/shared/ShowcaseEnquiryForm';
 
 export const metadata: Metadata = {
-  title: 'Claim Trial Pass | Aura Iron Club',
+  title: 'Contact & Free Assessment',
   description:
-    'Book a guided movement assessment and trial strength session at Aura Iron Club in Prahlad Nagar, Ahmedabad.',
+    'Book your free 45-minute 1-on-1 strength assessment at Loha 14 Barbell Club, Foundry Lane, Sector C (Sample).',
 };
 
 export default function GymContactPage() {
+  const whatsappUrl = buildWhatsAppLink(
+    GYM_DATA.whatsappNumber,
+    'Hi Loha 14 Barbell Club, I would like to book a Free Strength Assessment at Foundry Lane, Sector C (Sample).'
+  );
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs tracking-[0.22em] text-[#C8F135] uppercase">
-            05 / Trial & Club Desk
-          </p>
-          <h1 className="mt-3 font-[family-name:var(--font-gym-display)] text-5xl text-white sm:text-7xl">
-            BOOK A DAY PASS OR WALKTHROUGH
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-neutral-300">
-            Come tour the strength floor, meet your coach, and try one coached
-            barbell or turf session before signing up for anything.
-          </p>
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+      <header className="border-b border-[#F4F3EE]/14 pb-10">
+        <p className="font-[family-name:var(--font-gym-mono)] text-xs font-semibold tracking-[0.16em] text-[#FF521B] uppercase">
+          {'06 // BAY 14 FLOOR DESK'}
+        </p>
+        <h1 className="mt-3 font-[family-name:var(--font-gym-display)] text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.92] tracking-[0.02em] text-[#F4F3EE] uppercase">
+          CLAIM YOUR FREE ASSESSMENT
+        </h1>
+        <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-[#9EA3AE] sm:text-[16px]">
+          Walk the calibrated floor, test the racks, and review your training goals with our coaches
+          before committing to any membership tier.
+        </p>
+      </header>
 
-          <div className="mt-8 space-y-5 border-t border-white/15 pt-7 text-sm text-neutral-300">
+      <div className="mt-12 grid gap-10 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-5">
+          <div className="space-y-5 border border-[#F4F3EE]/14 bg-[#141518] p-6">
             <div className="flex items-start gap-3">
-              <MapPin size={18} className="mt-0.5 shrink-0 text-[#C8F135]" />
+              <MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#FF521B]" />
               <div>
-                <p className="font-semibold text-white">Club Address</p>
-                <p className="mt-0.5 text-neutral-400">{GYM_DATA.address}</p>
+                <p className="font-[family-name:var(--font-gym-mono)] text-[10px] tracking-[0.16em] text-[#9EA3AE] uppercase">
+                  WAREHOUSE ADDRESS
+                </p>
+                <p className="mt-1 text-sm font-medium text-[#F4F3EE]">{GYM_DATA.address}</p>
+                <p className="mt-0.5 font-[family-name:var(--font-gym-mono)] text-xs text-[#9EA3AE]">
+                  {GYM_DATA.landmark}
+                </p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Clock size={18} className="mt-0.5 shrink-0 text-[#C8F135]" />
+
+            <div className="flex items-start gap-3 border-t border-[#F4F3EE]/10 pt-4">
+              <Clock size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#FF521B]" />
               <div>
-                <p className="font-semibold text-white">Floor Hours</p>
-                <p className="mt-0.5 text-neutral-400">{GYM_DATA.hours}</p>
+                <p className="font-[family-name:var(--font-gym-mono)] text-[10px] tracking-[0.16em] text-[#9EA3AE] uppercase">
+                  OPERATING HOURS
+                </p>
+                <p className="mt-1 text-sm text-[#F4F3EE]">{GYM_DATA.hoursShort}</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 border-t border-[#F4F3EE]/10 pt-4">
+              <Phone size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#FF521B]" />
+              <div>
+                <p className="font-[family-name:var(--font-gym-mono)] text-[10px] tracking-[0.16em] text-[#9EA3AE] uppercase">
+                  FLOOR DESK PHONE
+                </p>
+                <a
+                  href={GYM_DATA.phoneHref}
+                  className="mt-1 block font-[family-name:var(--font-gym-mono)] text-sm text-[#F4F3EE] hover:text-[#FF521B]"
+                >
+                  {GYM_DATA.phoneDisplay}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 border-t border-[#F4F3EE]/10 pt-4">
+              <Mail size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#FF521B]" />
+              <div>
+                <p className="font-[family-name:var(--font-gym-mono)] text-[10px] tracking-[0.16em] text-[#9EA3AE] uppercase">
+                  EMAIL
+                </p>
+                <a
+                  href={`mailto:${GYM_DATA.email}`}
+                  className="mt-1 block font-[family-name:var(--font-gym-mono)] text-xs text-[#F4F3EE] hover:text-[#FF521B]"
+                >
+                  {GYM_DATA.email}
+                </a>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={GYM_DATA.phoneHref}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-white/25 px-5 py-2.5 text-xs font-bold tracking-wider text-white uppercase hover:border-[#C8F135]"
-            >
-              <Phone size={14} />
-              <span>{GYM_DATA.phoneDisplay}</span>
-            </a>
-            <a
-              href={buildWhatsAppLink(
-                GYM_DATA.whatsappNumber,
-                'Hello Aura Iron Club, I want to book a trial pass at Prahlad Nagar.',
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 bg-[#C8F135] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#09090B] uppercase hover:bg-white"
-            >
-              <MessageCircle size={14} />
-              <span>Chat on WhatsApp</span>
-            </a>
-          </div>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-[50px] w-full items-center justify-center gap-2 border border-[#FF521B] bg-[#09090B] px-5 py-3 font-[family-name:var(--font-gym-mono)] text-xs font-semibold tracking-[0.14em] text-[#FF521B] uppercase transition-colors hover:bg-[#FF521B] hover:text-[#09090B]"
+          >
+            <span>Direct WhatsApp Floor Desk</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
         </div>
 
-        <div className="border border-white/15 bg-[#141417] p-6 sm:p-8 lg:col-span-7">
-          <ShowcaseEnquiryForm
-            businessName={GYM_DATA.brand}
-            whatsappNumber={GYM_DATA.whatsappNumber}
-            submitLabel="Request Trial Session"
-            selectLabel="What would you like to book?"
-            options={[
-              { label: 'Free Trial Strength Assessment', value: 'Free Trial Assessment' },
-              { label: 'Open Iron Access Plan', value: 'Open Iron Access' },
-              { label: 'Performance All-Access Plan', value: 'Performance All-Access' },
-              { label: '1-on-1 Executive Coaching', value: 'Executive Coaching' },
-            ]}
-            secondaryFieldLabel="Preferred Day & Time"
-            secondaryFieldPlaceholder="e.g. Tomorrow 7:00 AM"
-            theme="dark"
-            buttonClassName="bg-[#C8F135] text-[#09090B] hover:bg-white font-extrabold uppercase tracking-wider text-xs"
-          />
+        <div className="lg:col-span-7">
+          <Suspense
+            fallback={
+              <div className="border border-[#F4F3EE]/14 bg-[#141518] p-8 font-[family-name:var(--font-gym-mono)] text-xs text-[#9EA3AE] uppercase">
+                Loading assessment desk...
+              </div>
+            }
+          >
+            <ContactFormClient />
+          </Suspense>
         </div>
       </div>
     </div>

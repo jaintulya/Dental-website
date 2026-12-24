@@ -1,5 +1,5 @@
-import { HotelHomeClient } from '@/components/hotel/HotelHomeClient';
+import { SuryaCourtyardHome } from '@/components/hotel-resort/reset/SuryaCourtyardHome';
 
-export default function HotelResortPage() {
-  return <HotelHomeClient />;
+export default function HotelResortHomePage() {
+  return <SuryaCourtyardHome />;
 }

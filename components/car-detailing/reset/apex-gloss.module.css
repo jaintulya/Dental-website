@@ -1,0 +1,195 @@
+/* Creative Reset — Apex Gloss Lab (/car-detailing).
+ * Palette: Carbon Obsidian #07090D, Hyper Cyan #00E5FF, Racing Amber #FF9500, Titanium #DDE5EE.
+ */
+
+.carRoot {
+  --a-bg: #07090d;
+  --a-surface: #10151e;
+  --a-cyan: #00e5ff;
+  --a-amber: #ff9500;
+  --a-ink: #dde5ee;
+  --a-mute: #8a99ad;
+  --a-rule: rgba(221, 229, 238, 0.14);
+  --a-display: var(--font-ag-display), system-ui, sans-serif;
+  --a-body: var(--font-ag-body), system-ui, sans-serif;
+  --a-mono: var(--font-ag-mono), monospace;
+
+  min-height: 100svh;
+  background: var(--a-bg);
+  color: var(--a-ink);
+  font-family: var(--a-body);
+  overflow-x: clip;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(180deg, rgba(7, 9, 13, 0.92), rgba(7, 9, 13, 0));
+}
+
+.brand {
+  font-family: var(--a-display);
+  font-size: clamp(0.9rem, 1.7vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--a-ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.headerNavLink {
+  display: none;
+  color: var(--a-ink);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-family: var(--a-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .headerNavLink { display: inline-flex; }
+}
+
+.cyanBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 1rem;
+  background: var(--a-cyan);
+  color: #07090d;
+  font-family: var(--a-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .cyanBtn { min-height: 44px; padding: 0 1.4rem; font-size: 0.72rem; }
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding: 7rem clamp(1rem, 4vw, 3rem) clamp(4.5rem, 6vw, 4.2rem);
+  overflow: clip;
+}
+
+.hudRail {
+  display: none;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 229, 255, 0.25);
+  font-family: var(--a-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--a-cyan);
+}
+
+@media (min-width: 780px) {
+  .hudRail { display: flex; }
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 65% 55% at var(--lx, 65%) var(--ly, 45%), rgba(0, 229, 255, 0.16), transparent 60%),
+    linear-gradient(90deg, rgba(7, 9, 13, 0.72) 0%, rgba(7, 9, 13, 0.12) 60%),
+    linear-gradient(180deg, rgba(7, 9, 13, 0.58) 0%, rgba(7, 9, 13, 0.18) 40%, rgba(7, 9, 13, 0.94) 100%);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.kicker {
+  font-family: var(--a-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--a-cyan);
+  margin: 0;
+}
+
+.heroTitle {
+  font-family: var(--a-display);
+  font-size: clamp(2.8rem, 7.6vw, 6.8rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0.5rem 0 0;
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.pkgGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .pkgGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.pkgCard {
+  background: var(--a-surface);
+  border: 1px solid var(--a-rule);
+  padding: 1.8rem;
+}
+
+.pkgPrice {
+  font-family: var(--a-display);
+  font-size: 2.2rem;
+  color: var(--a-cyan);
+  margin: 0.6rem 0;
+}
+
+.compareBox {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(0, 229, 255, 0.45);
+}
+
+.footer {
+  background: #040508;
+  border-top: 1px solid var(--a-rule);
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  font-family: var(--a-mono);
+  font-size: 0.72rem;
+  color: var(--a-mute);
+}
+
+@media (min-width: 768px) {
+  .footer { padding-bottom: 2.2rem; }
+}

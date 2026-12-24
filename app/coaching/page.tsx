@@ -1,5 +1,5 @@
-import { CoachingHomeClient } from '@/components/coaching/CoachingHomeClient';
+import { RankhausHome } from '@/components/coaching/reset/RankhausHome';
 
-export default function CoachingPage() {
-  return <CoachingHomeClient />;
+export default function CoachingHomePage() {
+  return <RankhausHome />;
 }

@@ -1,0 +1,546 @@
+/* Strictly scoped CSS Module for Plinth 08 (/real-estate).
+ * Palette: Night Navy #0D1522, Structural Slate #162235,
+ * Concrete #ECEAE4, Warm Window Yellow #F2C15A, Haze #9FB0C4.
+ */
+
+.reRoot {
+  --re-navy: #0d1522;
+  --re-slate: #162235;
+  --re-concrete: #eceae4;
+  --re-concrete-ink: #141923;
+  --re-yellow: #f2c15a;
+  --re-haze: #a4b5c9;
+  --re-rule-dark: rgba(236, 234, 228, 0.16);
+  --re-rule-light: rgba(20, 25, 35, 0.16);
+  --re-display: var(--font-re-display), system-ui, sans-serif;
+  --re-body: var(--font-re-body), system-ui, sans-serif;
+  --re-mono: var(--font-re-mono), ui-monospace, monospace;
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--re-navy);
+  color: var(--re-concrete);
+  font-family: var(--re-body);
+  overflow-x: clip;
+}
+
+.reRoot :global(::selection) {
+  background: var(--re-yellow);
+  color: #0d1522;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 90;
+  padding: 0.65rem 1rem;
+  background: var(--re-yellow);
+  color: #0d1522;
+  font-family: var(--re-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- Minimal Wordmark + Right-Edge Elevation Rail (distinct nav!) ---------- */
+.topWordmark {
+  position: fixed;
+  top: 1rem;
+  left: clamp(1rem, 3vw, 2.5rem);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  background: rgba(13, 21, 34, 0.86);
+  border: 1px solid rgba(242, 193, 90, 0.45);
+  color: var(--re-concrete);
+  font-family: var(--re-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.topWordmark i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--re-yellow);
+}
+
+.elevationRail {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.55rem;
+  background: rgba(13, 21, 34, 0.88);
+  border: 1px solid var(--re-rule-dark);
+}
+
+@media (min-width: 900px) {
+  .elevationRail {
+    display: flex;
+  }
+}
+
+.railLink {
+  font-family: var(--re-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--re-haze);
+  text-decoration: none;
+  padding: 0.35rem 0.45rem;
+  border-right: 2px solid transparent;
+  text-align: right;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.railLink:hover {
+  color: var(--re-yellow);
+  border-right-color: var(--re-yellow);
+}
+
+.mobileBar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 45;
+  display: flex;
+  gap: 0.4rem;
+}
+
+@media (min-width: 900px) {
+  .mobileBar {
+    display: none;
+  }
+}
+
+.mobileVisitBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  background: var(--re-yellow);
+  color: #0d1522;
+  font-family: var(--re-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+/* ---------- Continuous Camera Zoom Hero (Skyline -> Tower -> Window -> Flat) ---------- */
+.zoomTrack {
+  position: relative;
+  height: 390svh;
+  background: var(--re-navy);
+}
+
+.zoomTrackStatic {
+  padding: 5.5rem clamp(1rem, 3vw, 2.5rem) 4rem;
+  background: var(--re-navy);
+}
+
+.zoomSticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  background: var(--re-navy);
+}
+
+.skylineBg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: 50% 48%;
+  will-change: transform;
+  background: linear-gradient(180deg, #090f19 0%, #101b2d 62%, #1b283c 100%);
+}
+
+.interiorReveal {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(30% 34% 26% 34%);
+  will-change: clip-path;
+  background: #101826;
+}
+
+.interiorScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 21, 34, 0.88) 0%, rgba(13, 21, 34, 0.42) 52%, rgba(13, 21, 34, 0.16) 100%);
+  z-index: 2;
+}
+
+.windowFrame {
+  position: absolute;
+  inset: 30% 34% 26% 34%;
+  border: 2px solid var(--re-yellow);
+  box-shadow: 0 0 60px rgba(242, 193, 90, 0.25);
+  pointer-events: none;
+  z-index: 4;
+  will-change: inset, opacity;
+}
+
+@media (max-width: 767px) {
+  .interiorReveal {
+    clip-path: inset(35% 12% 33% 12%);
+  }
+  .windowFrame {
+    inset: 35% 12% 33% 12%;
+  }
+}
+
+.zoomOverlay {
+  position: relative;
+  z-index: 6;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 5.25rem clamp(1rem, 4vw, 3.5rem) 5.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .zoomOverlay {
+    padding-bottom: 8.5rem;
+  }
+}
+
+.kicker {
+  font-family: var(--re-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--re-yellow);
+  margin: 0;
+}
+
+.heroTitle {
+  font-family: var(--re-display);
+  font-size: clamp(2.1rem, 5.4vw, 4.6rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin: 0.5rem 0 0;
+  max-width: 16ch;
+  color: var(--re-concrete);
+  text-shadow: 0 4px 28px rgba(9, 15, 25, 0.85);
+}
+
+.heroLead {
+  margin: 1rem 0 0;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #dce4ee;
+  text-shadow: 0 2px 16px rgba(9, 15, 25, 0.9);
+}
+
+.zoomControls {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.9rem 1.25rem;
+}
+
+.zoomBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.zoomBtn {
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border: 1px solid rgba(236, 234, 228, 0.3);
+  background: rgba(13, 21, 34, 0.82);
+  color: var(--re-haze);
+  font-family: var(--re-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.zoomBtnActive {
+  border-color: var(--re-yellow);
+  background: var(--re-yellow);
+  color: #0d1522;
+  font-weight: 700;
+}
+
+.primaryBtn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.35rem;
+  background: var(--re-yellow);
+  color: #0d1522;
+  font-family: var(--re-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.primaryBtn:focus-visible {
+  outline: 2px solid var(--re-concrete);
+  outline-offset: 2px;
+}
+
+/* ---------- Concrete Band: Floor Plan & EMI Matcher ---------- */
+.concreteSection {
+  background: var(--re-concrete);
+  color: var(--re-concrete-ink);
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.wrap {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.kickerDark {
+  font-family: var(--re-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c5610;
+  margin: 0;
+}
+
+.h2Dark {
+  font-family: var(--re-display);
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 0;
+  color: var(--re-concrete-ink);
+}
+
+.planGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .planGrid {
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 3.5rem;
+  }
+}
+
+.planFrame {
+  background: #ffffff;
+  border: 1px solid var(--re-rule-light);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.roomBtnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+}
+
+.roomChip {
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--re-rule-light);
+  background: #f5f3ee;
+  color: var(--re-concrete-ink);
+  font-family: var(--re-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.roomChipActive {
+  background: #0d1522;
+  border-color: #0d1522;
+  color: var(--re-yellow);
+  font-weight: 700;
+}
+
+.roomInfoBox {
+  background: #0d1522;
+  color: var(--re-concrete);
+  padding: 1.8rem;
+  border-top: 3px solid var(--re-yellow);
+}
+
+/* ---------- EMI & Budget Matcher ---------- */
+.emiSection {
+  background: var(--re-slate);
+  color: var(--re-concrete);
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--re-rule-dark);
+}
+
+.emiGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .emiGrid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.5rem;
+  }
+}
+
+.unitList {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--re-rule-dark);
+}
+
+.unitRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1.2rem;
+  padding: 1.15rem 0.5rem;
+  border-bottom: 1px solid var(--re-rule-dark);
+  align-items: center;
+  cursor: pointer;
+}
+
+.unitRowActive {
+  background: rgba(242, 193, 90, 0.1);
+  border-left: 3px solid var(--re-yellow);
+  padding-left: 1rem;
+}
+
+.sliderLabel {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--re-mono);
+  font-size: 0.74rem;
+  color: var(--re-haze);
+  margin-bottom: 0.3rem;
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--re-yellow);
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.emiCard {
+  background: var(--re-navy);
+  border: 1px solid rgba(242, 193, 90, 0.45);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.emiBig {
+  font-family: var(--re-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+  font-weight: 600;
+  color: var(--re-yellow);
+  margin: 0.35rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Visit & Footer ---------- */
+.visitSection {
+  background: var(--re-navy);
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--re-rule-dark);
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  background: var(--re-slate);
+  border: 1px solid var(--re-rule-dark);
+  color: var(--re-concrete);
+  font-family: var(--re-body);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.fieldLabel {
+  display: block;
+  font-family: var(--re-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--re-haze);
+  margin-bottom: 1rem;
+}
+
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--re-haze);
+  margin: 0.85rem 0 1.2rem;
+  cursor: pointer;
+}
+
+.consent input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--re-yellow);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.footer {
+  background: #080d16;
+  border-top: 1px solid var(--re-rule-dark);
+  padding: 3.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
+  color: var(--re-haze);
+  font-size: 0.88rem;
+}
+
+.footerLink {
+  color: var(--re-concrete);
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: var(--re-yellow);
+}

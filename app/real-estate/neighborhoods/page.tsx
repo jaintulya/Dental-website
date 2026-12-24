@@ -1,146 +1,121 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Compass, MapPin } from 'lucide-react';
-import { REALTY_DATA } from '@/data/real-estate';
+import { ArrowUpRight } from 'lucide-react';
+import { NEIGHBORHOODS, PROPERTIES } from '@/data/real-estate';
 
 export const metadata: Metadata = {
-  title: 'Ahmedabad Neighborhoods | Aura Realty',
+  title: 'Sample District Neighborhood Index',
   description:
-    'Micro-market guide to Ambli–Bopal, Sindhu Bhavan Road, Thaltej, and Science City corridors.',
+    'Micro-market residential intelligence for Napier Town, Civil Lines, Vijay Nagar, and Tilhari — average ₹/sq.ft. pricing, typologies, green cover, and livability specs.',
 };
-
-const CORRIDOR_COMPARISON = [
-  {
-    zone: 'Ambli–Bopal',
-    connectivity: 'Direct S.P. Ring Road & S.G. Highway spur',
-    educationHealthcare: 'Zydus Hospital · Udgam / Ahmedabad International',
-    density: 'Ultra-low density plots & landscaped gated villas',
-    buyerFit: 'Business families wanting private grounds & pools',
-  },
-  {
-    zone: 'Sindhu Bhavan Road',
-    connectivity: 'Walkable retail spine · 10 min to Corporate Offices',
-    educationHealthcare: 'KD Hospital · Boutique IB prep campuses',
-    density: 'Signature sky decks & private-lift duplex towers',
-    buyerFit: 'NRIs, founders & lock-and-leave luxury apartments',
-  },
-  {
-    zone: 'Thaltej & Shilaj',
-    connectivity: 'Metro Blue Line Corridor + Zydus Cross Roads',
-    educationHealthcare: 'DPS Bopal · SAL & CIMS Cardiac Center',
-    density: 'All-corner 4/5 BHK family residential gardens',
-    buyerFit: 'Joint families prioritizing walkability & parks',
-  },
-  {
-    zone: 'Science City Enclave',
-    connectivity: 'Wide T.P. avenues linking Sola Overbridge & Vaishnodevi',
-    educationHealthcare: 'HCG Cancer Centre · CBSE & Engineering Campuses',
-    density: 'Contemporary courtyard twin bungalows',
-    buyerFit: 'End-users wanting independent sunlight + appreciation',
-  },
-];
 
 export default function RealEstateNeighborhoodsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="grid gap-10 border-b border-[#181D1C]/12 pb-12 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
-          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#B08D57] uppercase">
-            <Compass size={14} aria-hidden="true" />
-            <span>02 / Corridor Briefings</span>
+    <div className="bg-[#FFFFFF] text-[#111615]">
+      <section className="border-b border-[#D9D9D4]">
+        <div className="mx-auto max-w-[1440px] border-x border-[#D9D9D4] px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#183A2C]">
+            Micro-Market Dossier · Sample District
           </p>
-          <h1 className="mt-3 font-[family-name:var(--font-realty-serif)] text-[clamp(2.2rem,4.5vw,3.5rem)] leading-tight text-[#181D1C]">
-            West Ahmedabad Corridors
+          <h1
+            className="mt-3 max-w-[20ch] text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-[#111615] sm:text-5xl"
+            style={{ fontFamily: 'var(--font-realty-display), Georgia, serif' }}
+          >
+            Neighborhood Index
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#5A6360]">
-            Micro-market comparisons across plot density, carpet pricing bands,
-            school proximity, and long-term livability before shortlisting a
-            home.
+          <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[#505957]">
+            A factual comparative index of Sample District’s four established residential enclaves —
+            covering prevailing ₹/sq.ft. transaction bands, prevailing architecture, and
+            everyday livability.
           </p>
         </div>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#181D1C]/12 lg:col-span-6">
-          <Image
-            src="/assets/real-estate/hero.jpg"
-            alt="Residential architecture and twilight sky residences in West Ahmedabad"
-            fill
-            sizes="(max-width: 1024px) 92vw, 48vw"
-            className="object-cover"
-          />
-        </div>
-      </div>
+      </section>
 
-      {/* Micro-Market Cards */}
-      <div className="mt-12 grid gap-8 md:grid-cols-2">
-        {REALTY_DATA.neighborhoods.map((n) => (
-          <div
-            key={n.name}
-            className="rounded-xl border border-[#181D1C]/12 bg-white p-7"
-          >
-            <p className="text-xs font-bold tracking-wider text-[#B08D57] uppercase">
-              {n.profile}
-            </p>
-            <h2 className="mt-2 flex items-center gap-2 font-[family-name:var(--font-realty-serif)] text-3xl text-[#181D1C]">
-              <MapPin size={20} className="shrink-0 text-[#1B4332]" aria-hidden="true" />
-              <span>{n.name}</span>
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#5A6360]">
-              {n.note}
-            </p>
-            <div className="mt-6 flex items-center justify-between border-t border-[#181D1C]/10 pt-4 text-xs">
-              <span className="font-bold text-[#1B4332] tabular-nums">
-                {n.avgBand}
-              </span>
-              <Link
-                href="/real-estate/properties"
-                className="font-bold text-[#181D1C] hover:text-[#1B4332]"
+      <section className="py-12 lg:py-16">
+        <div className="mx-auto max-w-[1440px] space-y-8 px-4 sm:px-6 lg:px-10">
+          {NEIGHBORHOODS.map((n, index) => {
+            const count = PROPERTIES.filter((p) => p.neighborhood === n.name).length;
+            return (
+              <article
+                key={n.slug}
+                className="border border-[#D9D9D4] bg-[#FFFFFF]"
               >
-                See Homes Here →
-              </Link>
-            </div>
-          </div>
-        ))}
-      </div>
+                <div className="grid grid-cols-1 divide-y divide-[#D9D9D4] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+                  {/* Left Identity Column */}
+                  <div className="bg-[#F3F3F0] p-6 sm:p-8 lg:col-span-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183A2C]">
+                      0{index + 1} · {n.zone}
+                    </p>
+                    <h2
+                      className="mt-2 text-3xl font-normal text-[#111615]"
+                      style={{ fontFamily: 'var(--font-realty-display), Georgia, serif' }}
+                    >
+                      {n.name}
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-[#505957]">
+                      {n.overview}
+                    </p>
+                    <Link
+                      href={`/real-estate/properties?neighborhood=${encodeURIComponent(n.name)}`}
+                      className="mt-6 inline-flex items-center gap-2 border border-[#111615] bg-[#FFFFFF] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#111615] transition-colors hover:border-[#183A2C] hover:bg-[#183A2C] hover:text-[#FFFFFF]"
+                    >
+                      View {count} Active {count === 1 ? 'Mandate' : 'Mandates'}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
 
-      {/* Buyer Corridor Comparison Matrix */}
-      <section className="mt-16 border-t border-[#181D1C]/12 pt-14">
-        <h2 className="font-[family-name:var(--font-realty-serif)] text-3xl text-[#181D1C]">
-          Buyer Livability Comparison Matrix
-        </h2>
-        <div className="mt-6 overflow-x-auto rounded-xl border border-[#181D1C]/12 bg-white">
-          <table className="w-full min-w-[700px] text-left text-xs">
-            <thead className="bg-[#1B4332] text-[11px] font-bold tracking-wider text-white uppercase">
-              <tr>
-                <th className="p-4">Corridor</th>
-                <th className="p-4">Road &amp; Metro Links</th>
-                <th className="p-4">Schools &amp; Hospitals</th>
-                <th className="p-4">Housing Typology</th>
-                <th className="p-4">Ideal For</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#181D1C]/10 text-[#5A6360]">
-              {CORRIDOR_COMPARISON.map((row) => (
-                <tr key={row.zone}>
-                  <td className="p-4 font-bold text-[#181D1C]">{row.zone}</td>
-                  <td className="p-4">{row.connectivity}</td>
-                  <td className="p-4">{row.educationHealthcare}</td>
-                  <td className="p-4">{row.density}</td>
-                  <td className="p-4 font-semibold text-[#181D1C]">
-                    {row.buyerFit}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                  {/* Right Structured Metrics Grid */}
+                  <div className="grid grid-cols-1 divide-y divide-[#D9D9D4] sm:grid-cols-2 sm:divide-y-0 lg:col-span-8">
+                    <div className="border-b border-[#D9D9D4] p-6 sm:border-r">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#505957]">
+                        Average Transaction Band
+                      </p>
+                      <p className="mt-1.5 text-xl font-semibold tabular-nums text-[#111615]">
+                        {n.avgPricePerSqFt} <span className="text-xs font-normal text-[#505957]">/ sq.ft.</span>
+                      </p>
+                      <p className="mt-1 text-xs font-semibold tabular-nums text-[#183A2C]">
+                        Annualized Trend: {n.priceTrend}
+                      </p>
+                    </div>
 
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link
-            href="/real-estate/contact"
-            className="inline-flex min-h-[46px] items-center rounded bg-[#1B4332] px-7 py-3 text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[#143326]"
-          >
-            Request Corridor Orientation Tour →
-          </Link>
+                    <div className="border-b border-[#D9D9D4] p-6">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#505957]">
+                        Livability &amp; Canopy Index
+                      </p>
+                      <p className="mt-1.5 text-xl font-semibold tabular-nums text-[#111615]">
+                        {n.livabilityIndex}
+                      </p>
+                      <p className="mt-1 text-xs text-[#505957]">{n.greenCover}</p>
+                    </div>
+
+                    <div className="p-6 sm:border-r sm:border-[#D9D9D4]">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#505957]">
+                        Primary Typologies &amp; Connectivity
+                      </p>
+                      <p className="mt-1.5 text-sm font-medium text-[#111615]">
+                        {n.typologies}
+                      </p>
+                      <p className="mt-1 text-xs text-[#505957]">{n.connectivity}</p>
+                    </div>
+
+                    <div className="p-6">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#505957]">
+                        Key Civic &amp; Social Anchors
+                      </p>
+                      <ul className="mt-2 space-y-1 text-sm text-[#111615]">
+                        {n.landmarks.map((landmark) => (
+                          <li key={landmark} className="flex items-center gap-2">
+                            <span className="h-1 w-1 bg-[#183A2C]" aria-hidden="true" />
+                            <span>{landmark}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>

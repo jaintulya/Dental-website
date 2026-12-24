@@ -1,0 +1,241 @@
+/* Creative Reset — Skyline Atelier (/real-estate).
+ * Palette: Midnight Ink #0B1220, Terracotta #D95F38, Sky Blueprint #4C82F7, Limestone #EFECE6.
+ */
+
+.reRoot {
+  --re-bg: #0b1220;
+  --re-surface: #131d30;
+  --re-terra: #d95f38;
+  --re-blue: #4c82f7;
+  --re-stone: #efece6;
+  --re-mute: #9fb0c9;
+  --re-rule: rgba(239, 236, 230, 0.14);
+  --re-display: var(--font-sa-display), system-ui, sans-serif;
+  --re-body: var(--font-sa-body), system-ui, sans-serif;
+  --re-mono: var(--font-sa-mono), monospace;
+
+  min-height: 100svh;
+  background: var(--re-bg);
+  color: var(--re-stone);
+  font-family: var(--re-body);
+  overflow-x: clip;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.9), rgba(11, 18, 32, 0));
+}
+
+.brand {
+  font-family: var(--re-display);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--re-stone);
+  text-decoration: none;
+}
+
+.navLinks {
+  display: none;
+  gap: 1.5rem;
+  font-family: var(--re-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 780px) {
+  .navLinks { display: flex; }
+}
+
+.navLinks a { color: var(--re-stone); text-decoration: none; }
+
+.terraBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  background: var(--re-terra);
+  color: #ffffff;
+  font-family: var(--re-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding: 7rem clamp(1rem, 4vw, 3rem) clamp(4.5rem, 6vw, 4.2rem);
+  overflow: clip;
+}
+
+.specRail {
+  display: none;
+  grid-template-columns: repeat(3, auto);
+  gap: 2.2rem;
+  border-top: 1px solid rgba(239, 236, 230, 0.22);
+  padding-top: 1.1rem;
+  margin-top: 2.2rem;
+  font-family: var(--re-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(239, 236, 230, 0.85);
+}
+
+@media (min-width: 780px) {
+  .specRail { display: grid; justify-content: start; }
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(120deg, rgba(11, 18, 32, 0.9) 0%, rgba(11, 18, 32, 0.38) 58%, rgba(76, 130, 247, 0.18) 100%),
+    linear-gradient(180deg, rgba(11, 18, 32, 0.55), transparent 40%, rgba(11, 18, 32, 0.94));
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.kicker {
+  font-family: var(--re-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--re-terra);
+  margin: 0;
+}
+
+.heroTitle {
+  font-family: var(--re-display);
+  font-size: clamp(2.4rem, 6.2vw, 5.4rem);
+  line-height: 0.98;
+  font-weight: 700;
+  margin: 0.55rem 0 0;
+  max-width: 14ch;
+}
+
+.heroLead {
+  margin: 1.2rem 0 1.8rem;
+  max-width: 46ch;
+  line-height: 1.65;
+  color: rgba(239, 236, 230, 0.88);
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.h2 {
+  font-family: var(--re-display);
+  font-size: clamp(1.9rem, 4vw, 3.3rem);
+  line-height: 1.04;
+  margin: 0.45rem 0 0;
+}
+
+.propGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.6rem;
+}
+
+@media (min-width: 860px) {
+  .propGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.propCard {
+  background: var(--re-surface);
+  border: 1px solid var(--re-rule);
+  overflow: hidden;
+}
+
+.propImg {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.emiBand {
+  background: var(--re-stone);
+  color: #0b1220;
+  padding: clamp(4rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
+}
+
+.emiGrid {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .emiGrid { grid-template-columns: 1fr 1fr; }
+}
+
+.emiNumber {
+  font-family: var(--re-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  color: var(--re-terra);
+  font-variant-numeric: tabular-nums;
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  background: var(--re-surface);
+  border: 1px solid var(--re-rule);
+  color: var(--re-stone);
+  font-family: var(--re-body);
+  margin-top: 0.35rem;
+}
+
+.label {
+  display: block;
+  font-family: var(--re-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--re-mute);
+  margin-bottom: 1rem;
+}
+
+.footer {
+  background: #070b14;
+  border-top: 1px solid var(--re-rule);
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  font-family: var(--re-mono);
+  font-size: 0.72rem;
+  color: var(--re-mute);
+}
+
+@media (min-width: 768px) {
+  .footer { padding-bottom: 2.2rem; }
+}

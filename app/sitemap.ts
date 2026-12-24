@@ -1,14 +1,13 @@
 import type { MetadataRoute } from 'next';
-import { SHOWCASE_BUSINESSES } from '@/data/ecosystem';
 import { siteConfig } from '@/data/site';
 
-const STATIC_LAST_MODIFIED = new Date('2026-12-14T00:00:00.000Z');
+const STATIC_LAST_MODIFIED = new Date('2026-12-22T00:00:00.000Z');
 
+// Fictional sample websites are marked `noindex` in their layouts and intentionally
+// excluded from the public sitemap. Only the indexable portfolio hub is listed here.
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl.replace(/\/+$/, '');
-  const seen = new Set<string>(['/']);
-
-  const entries: MetadataRoute.Sitemap = [
+  return [
     {
       url: `${baseUrl}/`,
       lastModified: STATIC_LAST_MODIFIED,
@@ -16,30 +15,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
   ];
-
-  for (const biz of SHOWCASE_BUSINESSES) {
-    if (!seen.has(biz.route)) {
-      seen.add(biz.route);
-      entries.push({
-        url: `${baseUrl}${biz.route}`,
-        lastModified: STATIC_LAST_MODIFIED,
-        changeFrequency: 'monthly',
-        priority: 0.9,
-      });
-    }
-    for (const sub of biz.pages) {
-      const cleanPath = sub.href.split('#')[0];
-      if (!seen.has(cleanPath)) {
-        seen.add(cleanPath);
-        entries.push({
-          url: `${baseUrl}${cleanPath}`,
-          lastModified: STATIC_LAST_MODIFIED,
-          changeFrequency: 'monthly',
-          priority: 0.75,
-        });
-      }
-    }
-  }
-
-  return entries;
 }

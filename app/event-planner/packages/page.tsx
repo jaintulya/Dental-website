@@ -1,160 +1,143 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CheckCircle2, MessageCircle } from 'lucide-react';
-import { EVENT_PLANNER_DATA } from '@/data/event-planner';
-import { buildWhatsAppLink } from '@/lib/demo-whatsapp';
+import { ArrowRight, Check } from 'lucide-react';
+import { BudgetEstimator } from '@/components/event-planner/BudgetEstimator';
+import {
+  INVESTMENT_TIERS,
+  STUDIO_FAQS,
+  ZAROKAAR_BRAND,
+} from '@/data/event-planner';
 
 export const metadata: Metadata = {
-  title: 'Wedding & Event Packages | Utsav Events & Weddings, Bhopal',
+  title: 'Investment Tiers & Budget Estimator',
   description:
-    'Transparent starting packages for Haldi & Mehendi, 2-day wedding decor & production, and destination palace weddings in MP.',
+    'Transparent starting ₹ investment brackets, interactive celebration scope estimator, and private commission FAQs for Zarokaar Celebrations, Bhopal.',
 };
 
-export default function EventPackagesPage() {
+export default function PackagesPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-      <div className="border-b border-[#C59B43]/35 pb-8">
-        <p className="text-[11px] font-semibold tracking-[0.22em] text-[#8C2332] uppercase">
-          03 / Investment &amp; Pricing Guide
-        </p>
-        <h1 className="mt-2 font-[family-name:var(--font-events-display)] text-[clamp(2rem,4vw,3.25rem)] leading-tight text-[#231B17]">
-          Transparent Starting Packages
-        </h1>
-        <p className="mt-3 max-w-[62ch] text-base text-[#73645A]">
-          Every package is itemised line-by-line before signing — with zero
-          hidden vendor commissions or surprise day-of charges.
-        </p>
-      </div>
+    <div className="bg-[#FBF7F0]">
+      {/* Royal Burgundy Header */}
+      <section className="border-b border-[#D4A84F]/25 bg-[#220C10] py-16 text-[#FAF3E8] sm:py-22">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <p className="text-[11px] font-semibold tracking-[0.26em] text-[#D4A84F] uppercase">
+            {ZAROKAAR_BRAND.seasonDocket}
+          </p>
+          <h1 className="mt-4 font-[family-name:var(--font-events-display)] text-[clamp(2.25rem,4.5vw,3.8rem)] leading-[1.06] text-[#FAF3E8]">
+            Transparent Production Investment
+          </h1>
+          <p className="mt-4 max-w-[60ch] text-[15px] leading-[1.78] text-[#D7C3C6]">
+            Every celebration is quoted on a single open-book production ledger—covering
+            architectural design, in-house carpentry, cold-chain floristry, lighting,
+            and director-led show-calling.
+          </p>
+        </div>
+      </section>
 
-      <div className="mt-12 grid gap-7 lg:grid-cols-3">
-        {EVENT_PLANNER_DATA.packages.map((pkg) => (
-          <div
-            key={pkg.id}
-            className={`flex flex-col justify-between border p-7 ${
-              pkg.popular
-                ? 'border-[#8C2332] bg-[#231B17] text-[#FCF9F4]'
-                : 'border-[#C59B43]/40 bg-white text-[#231B17]'
-            }`}
-          >
-            <div>
-              <p
-                className={`text-[10px] font-semibold tracking-[0.2em] uppercase ${
-                  pkg.popular ? 'text-[#E6C97E]' : 'text-[#8C2332]'
+      {/* Three Curated Investment Tiers */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-10">
+        <div className="grid gap-8 lg:grid-cols-3">
+          {INVESTMENT_TIERS.map((tier) => {
+            const isFeatured = Boolean(tier.featured);
+            return (
+              <div
+                key={tier.id}
+                className={`flex flex-col justify-between border p-7 sm:p-8 ${
+                  isFeatured
+                    ? 'border-[#D4A84F] bg-[#220C10] text-[#FAF3E8]'
+                    : 'border-[#7A2032]/20 bg-[#F2EAE0] text-[#1F1315]'
                 }`}
               >
-                {pkg.tier}
-              </p>
-              <h2 className="mt-3 font-[family-name:var(--font-events-display)] text-2xl">
-                {pkg.name}
-              </h2>
-              <div className="mt-4 border-y border-[#C59B43]/30 py-4">
-                <p
-                  className={`text-[11px] font-semibold tracking-wider uppercase ${
-                    pkg.popular ? 'text-[#F3ECE1]/70' : 'text-[#73645A]'
-                  }`}
-                >
-                  Starting from
-                </p>
-                <p
-                  className={`mt-1 font-[family-name:var(--font-events-display)] text-3xl tabular-nums ${
-                    pkg.popular ? 'text-[#E6C97E]' : 'text-[#8C2332]'
-                  }`}
-                >
-                  ₹{pkg.startingPriceInr.toLocaleString('en-IN')}
-                </p>
-                <p
-                  className={`mt-1.5 text-xs ${
-                    pkg.popular ? 'text-[#F3ECE1]/75' : 'text-[#73645A]'
-                  }`}
-                >
-                  {pkg.idealFor}
-                </p>
+                <div>
+                  <p
+                    className={`text-[10px] font-semibold tracking-[0.22em] uppercase ${
+                      isFeatured ? 'text-[#D4A84F]' : 'text-[#7A2032]'
+                    }`}
+                  >
+                    {tier.guestBand} · {tier.duration}
+                  </p>
+                  <h2 className="mt-3 font-[family-name:var(--font-events-display)] text-2xl">
+                    {tier.name}
+                  </h2>
+                  <p
+                    className={`mt-2 text-sm leading-relaxed ${
+                      isFeatured ? 'text-[#D7C3C6]' : 'text-[#5E4A4E]'
+                    }`}
+                  >
+                    {tier.tagline}
+                  </p>
+
+                  <p
+                    className={`mt-6 border-y py-4 font-[family-name:var(--font-events-display)] text-3xl tabular-nums ${
+                      isFeatured
+                        ? 'border-[#D4A84F]/25 text-[#D4A84F]'
+                        : 'border-[#7A2032]/15 text-[#1F1315]'
+                    }`}
+                  >
+                    {tier.startingFigure}
+                  </p>
+
+                  <ul className="mt-6 space-y-3 text-sm leading-[1.6]">
+                    {tier.highlights.map((highlight) => (
+                      <li key={highlight} className="flex items-start gap-2.5">
+                        <Check
+                          size={15}
+                          className={`mt-1 shrink-0 ${
+                            isFeatured ? 'text-[#D4A84F]' : 'text-[#7A2032]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8">
+                  <Link
+                    href={`/event-planner/contact?scope=${encodeURIComponent(
+                      tier.name
+                    )}&estimate=${encodeURIComponent(tier.startingFigure)}`}
+                    className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.2em] uppercase transition ${
+                      isFeatured
+                        ? 'bg-[#D4A84F] text-[#220C10] hover:bg-[#FAF3E8]'
+                        : 'bg-[#7A2032] text-[#FAF3E8] hover:bg-[#220C10]'
+                    }`}
+                  >
+                    <span>Inquire for Dates</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
+            );
+          })}
+        </div>
+      </section>
 
-              <ul className="mt-5 space-y-2.5 text-sm">
-                {pkg.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      size={15}
-                      className={`mt-0.5 shrink-0 ${
-                        pkg.popular ? 'text-[#C59B43]' : 'text-[#8C2332]'
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <span
-                      className={
-                        pkg.popular ? 'text-[#F3ECE1]/90' : 'text-[#231B17]/85'
-                      }
-                    >
-                      {h}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      {/* Interactive Scope & Guest-Count Budget Estimator */}
+      <BudgetEstimator />
 
-            <a
-              href={buildWhatsAppLink(
-                EVENT_PLANNER_DATA.whatsappNumber,
-                `Hello Utsav Events, I would like an itemised quote for ${pkg.name}.`,
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`mt-7 flex min-h-[46px] items-center justify-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase transition ${
-                pkg.popular
-                  ? 'bg-[#C59B43] text-[#231B17] hover:bg-[#FCF9F4]'
-                  : 'bg-[#8C2332] text-[#FCF9F4] hover:bg-[#231B17]'
-              }`}
-            >
-              <MessageCircle size={14} aria-hidden="true" />
-              <span>Request Itemised Quote</span>
-            </a>
-          </div>
-        ))}
-      </div>
-
-      {/* Frequently Asked Questions */}
-      <section className="mt-16 border-t border-[#C59B43]/35 pt-14">
-        <p className="text-[11px] font-semibold tracking-[0.22em] text-[#8C2332] uppercase">
-          Planning Clarity
+      {/* Studio FAQs */}
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-22 lg:px-10">
+        <p className="text-[11px] font-semibold tracking-[0.24em] text-[#7A2032] uppercase">
+          Commission Protocol
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-events-display)] text-3xl text-[#231B17]">
+        <h2 className="mt-3 font-[family-name:var(--font-events-display)] text-3xl text-[#1F1315]">
           Frequently Asked Questions
         </h2>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {EVENT_PLANNER_DATA.faqs.map((faq) => (
-            <div
-              key={faq.question}
-              className="border border-[#C59B43]/35 bg-white p-6"
-            >
-              <h3 className="font-[family-name:var(--font-events-display)] text-lg text-[#231B17]">
+        <dl className="mt-10 divide-y divide-[#7A2032]/20 border-y border-[#7A2032]/20">
+          {STUDIO_FAQS.map((faq) => (
+            <div key={faq.question} className="py-6">
+              <dt className="font-[family-name:var(--font-events-display)] text-xl text-[#1F1315]">
                 {faq.question}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#73645A]">
+              </dt>
+              <dd className="mt-3 max-w-[66ch] text-[15px] leading-[1.78] text-[#5E4A4E]">
                 {faq.answer}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
-
-        <div className="mt-10 border border-[#C59B43]/40 bg-[#F3ECE1] p-7 sm:flex sm:items-center sm:justify-between">
-          <div>
-            <h3 className="font-[family-name:var(--font-events-display)] text-2xl text-[#231B17]">
-              Need a decor-only or custom corporate proposal?
-            </h3>
-            <p className="mt-1 text-sm text-[#73645A]">
-              Share your venue name and guest count for a tailored 48-hour
-              estimate.
-            </p>
-          </div>
-          <Link
-            href="/event-planner/contact"
-            className="mt-4 inline-flex min-h-[46px] items-center bg-[#8C2332] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#FCF9F4] uppercase transition hover:bg-[#231B17] sm:mt-0"
-          >
-            Book Studio Consultation
-          </Link>
-        </div>
+        </dl>
       </section>
     </div>
   );

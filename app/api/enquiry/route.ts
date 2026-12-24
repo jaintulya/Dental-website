@@ -6,11 +6,103 @@ import {
   type EnquiryPayload,
 } from '@/lib/enquiry-schema';
 
-export async function POST(request: Request) {
-  let rawBody: unknown;
+const MAX_BODY_BYTES = 8 * 1024;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
 
+// Best-effort single-instance limiter. On multi-region serverless deployments,
+// replace with Upstash Redis (@upstash/ratelimit) or Vercel Firewall WAF rules.
+const ipHits = new Map<string, number[]>();
+
+function isRateLimited(ip: string, now: number): boolean {
+  const recent = (ipHits.get(ip) ?? []).filter(
+    (timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS,
+  );
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    ipHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  ipHits.set(ip, recent);
+
+  // Opportunistic pruning to keep memory bounded
+  if (ipHits.size > 1_000) {
+    for (const [key, timestamps] of ipHits) {
+      if (timestamps.every((t) => now - t >= RATE_LIMIT_WINDOW_MS)) {
+        ipHits.delete(key);
+      }
+    }
+  }
+  return false;
+}
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get('x-forwarded-for');
+  if (forwarded) return forwarded.split(',')[0]?.trim() || 'unknown';
+  return request.headers.get('x-real-ip')?.trim() || 'unknown';
+}
+
+function isAllowedOrigin(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  if (!origin) return true;
   try {
-    rawBody = await request.json();
+    const originHost = new URL(origin).host;
+    const requestHost = new URL(request.url).host;
+    const configuredHost = new URL(siteConfig.siteUrl).host;
+    return originHost === requestHost || originHost === configuredHost;
+  } catch {
+    return false;
+  }
+}
+
+function maskPhone(digits10: string): string {
+  return `******${digits10.slice(-4)}`;
+}
+
+export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json(
+      { ok: false, error: 'Cross-origin enquiry request rejected.' },
+      { status: 403 },
+    );
+  }
+
+  const contentType = request.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return NextResponse.json(
+      { ok: false, error: 'Content-Type must be application/json.' },
+      { status: 415 },
+    );
+  }
+
+  const now = Date.now();
+  if (isRateLimited(getClientIp(request), now)) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many requests. Please wait a minute and try again.' },
+      { status: 429, headers: { 'Retry-After': '60' } },
+    );
+  }
+
+  let rawText: string;
+  try {
+    rawText = await request.text();
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: 'Unable to read request body.' },
+      { status: 400 },
+    );
+  }
+
+  if (Buffer.byteLength(rawText, 'utf8') > MAX_BODY_BYTES) {
+    return NextResponse.json(
+      { ok: false, error: 'Request payload is too large.' },
+      { status: 413 },
+    );
+  }
+
+  let rawBody: unknown;
+  try {
+    rawBody = JSON.parse(rawText);
   } catch {
     return NextResponse.json(
       { ok: false, error: 'Invalid request body. Expected JSON.' },
@@ -46,27 +138,37 @@ export async function POST(request: Request) {
   }
 
   const payload = parsed.data;
-  const enquiryId = `ENQ-${Date.now().toString(36).toUpperCase()}`;
+  const enquiryId = `ENQ-${now.toString(36).toUpperCase()}`;
+
+  // Silent honeypot: bots that fill the hidden `website` field receive a benign 201
+  if (payload.website && payload.website.trim().length > 0) {
+    return NextResponse.json(
+      {
+        ok: true,
+        id: enquiryId,
+        message: 'Enquiry received.',
+      },
+      { status: 201 },
+    );
+  }
+
   const phoneDisplay = formatIndianPhoneDisplay(payload.phone);
   const firstName = payload.name.trim().split(/\s+/)[0] || payload.name;
 
-  const record = {
+  // Data minimization (DPDP Act 2023): never write raw full names or phone numbers to logs.
+  console.info('[api/enquiry] Validated enquiry received:', {
     id: enquiryId,
-    clinic: siteConfig.clinic.name,
-    receivedAt: new Date().toISOString(),
-    name: payload.name,
-    phone: payload.phone,
-    phoneDisplay,
+    source: siteConfig.clinic.name,
+    receivedAt: new Date(now).toISOString(),
+    phoneMasked: maskPhone(payload.phone),
     service: payload.service,
-    preferredDate: payload.preferredDate ?? null,
-  };
+    hasPreferredDate: Boolean(payload.preferredDate),
+  });
 
-  console.info('[api/enquiry] New appointment enquiry received:', record);
-
-  // TODO: Connect production notification delivery here before going live:
-  //   1. Email notification (e.g. Resend, Postmark, or Nodemailer SMTP) to `siteConfig.contact.email`
-  //   2. WhatsApp alert via WhatsApp Cloud API / Interakt / Twilio to `siteConfig.contact.whatsappNumber`
-  //   3. Optional CRM / Google Sheets / Supabase persistence
+  // Production delivery hook (configure env vars before live intake):
+  //   - Email notification via Resend / Postmark using RESEND_API_KEY + ENQUIRY_TO_EMAIL
+  //   - WhatsApp Cloud API notification if business automation is enabled
+  //   - Durable storage in Postgres / Supabase with retention policy
 
   return NextResponse.json(
     {

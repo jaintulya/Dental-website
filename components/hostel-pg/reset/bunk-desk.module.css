@@ -1,0 +1,193 @@
+/* Creative Reset — Bunk & Desk (/hostel-pg).
+ * Palette: Sunny Marigold #FFC928, Cobalt #1D4ED8, Off-White #FAF8F2, Mint #22C58B, Ink #111318.
+ */
+
+.pgRoot {
+  --pg-sun: #ffc928;
+  --pg-cobalt: #1d4ed8;
+  --pg-bg: #faf8f2;
+  --pg-mint: #22c58b;
+  --pg-ink: #111318;
+  --pg-mute: #4c5263;
+  --pg-display: var(--font-bd-display), system-ui, sans-serif;
+  --pg-body: var(--font-bd-body), system-ui, sans-serif;
+  --pg-mono: var(--font-bd-mono), monospace;
+
+  min-height: 100svh;
+  background: var(--pg-bg);
+  color: var(--pg-ink);
+  font-family: var(--pg-body);
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 2.5px solid var(--pg-ink);
+  background: var(--pg-sun);
+}
+
+.brand {
+  font-family: var(--pg-display);
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-weight: 800;
+  color: var(--pg-ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.headerNavLink {
+  display: none;
+  color: var(--pg-ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .headerNavLink { display: inline-flex; }
+}
+
+.cobaltBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 1.05rem;
+  background: var(--pg-cobalt);
+  color: #ffffff;
+  border: 2px solid var(--pg-ink);
+  box-shadow: 4px 4px 0 var(--pg-ink);
+  font-family: var(--pg-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .cobaltBtn { min-height: 44px; padding: 0 1.4rem; font-size: 0.72rem; }
+}
+
+.hero {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(2.4rem, 5vw, 4.2rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero { grid-template-columns: 1.12fr 0.98fr; gap: 3.5rem; }
+}
+
+.heroTitle {
+  font-family: var(--pg-display);
+  font-size: clamp(2.15rem, 3.8vw, 3.65rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0.75rem 0 0;
+}
+
+.heroTitleLine {
+  display: block;
+}
+
+.photoStage {
+  position: relative;
+  padding: 0.6rem 0.6rem 0.9rem 0;
+}
+
+.stickerTop {
+  position: absolute;
+  top: -0.4rem;
+  right: 0;
+  z-index: 4;
+  background: var(--pg-sun);
+  color: var(--pg-ink);
+  border: 2.5px solid var(--pg-ink);
+  box-shadow: 4px 4px 0 var(--pg-ink);
+  padding: 0.35rem 0.7rem;
+  font-family: var(--pg-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  transform: rotate(3deg);
+}
+
+.stickerBottom {
+  position: absolute;
+  bottom: 0.2rem;
+  left: -0.4rem;
+  z-index: 4;
+  background: var(--pg-mint);
+  color: var(--pg-ink);
+  border: 2.5px solid var(--pg-ink);
+  box-shadow: 4px 4px 0 var(--pg-ink);
+  padding: 0.35rem 0.7rem;
+  font-family: var(--pg-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.heroPhoto {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 3px solid var(--pg-ink);
+  box-shadow: 12px 12px 0 var(--pg-cobalt);
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.roomGrid {
+  margin-top: 2.2rem;
+  display: grid;
+  gap: 1.6rem;
+}
+
+@media (min-width: 820px) {
+  .roomGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.roomCard {
+  background: #ffffff;
+  border: 2.5px solid var(--pg-ink);
+  box-shadow: 7px 7px 0 var(--pg-ink);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.rentBand {
+  background: var(--pg-cobalt);
+  color: #ffffff;
+  border-top: 3px solid var(--pg-ink);
+  border-bottom: 3px solid var(--pg-ink);
+  padding: clamp(4rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
+}
+
+.footer {
+  background: var(--pg-ink);
+  color: rgba(250, 248, 242, 0.78);
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  font-family: var(--pg-mono);
+  font-size: 0.72rem;
+}
+
+@media (min-width: 768px) {
+  .footer { padding-bottom: 2.2rem; }
+}

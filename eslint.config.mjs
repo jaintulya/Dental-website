@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Read-only reference showcase (not part of the Next.js app):
+    "showcase/**",
   ]),
 ]);
 

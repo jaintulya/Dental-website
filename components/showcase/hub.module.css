@@ -1,0 +1,626 @@
+/* Strictly scoped CSS Module for the Central Showcase Dashboard (/).
+ * Creative Reset: Electric Cobalt Exhibition Hall.
+ * Palette: Cobalt #102CF5, Gallery Paper #F5F3EC, Acid Lime #D4FF2A, Ink #0B0D14.
+ */
+
+.hubRoot {
+  --h-cobalt: #102cf5;
+  --h-cobalt-deep: #091aa6;
+  --h-paper: #f5f3ec;
+  --h-lime: #d4ff2a;
+  --h-ink: #0b0d14;
+  --h-mute: #4e5363;
+  --h-rule: rgba(11, 13, 20, 0.14);
+  --h-display: var(--font-hub-display), system-ui, sans-serif;
+  --h-body: var(--font-hub-body), system-ui, sans-serif;
+  --h-mono: var(--font-hub-mono), monospace;
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--h-paper);
+  color: var(--h-ink);
+  font-family: var(--h-body);
+  overflow-x: clip;
+}
+
+.hubRoot :global(::selection) {
+  background: var(--h-lime);
+  color: var(--h-ink);
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 120;
+  padding: 0.65rem 1rem;
+  background: var(--h-lime);
+  color: var(--h-ink);
+  font-family: var(--h-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- Top Exhibition Header ---------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 4vw, 3rem);
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.headerScrolled {
+  background: rgba(11, 13, 20, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(212, 255, 42, 0.28);
+}
+
+.brandWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.brandDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--h-lime);
+  box-shadow: 0 0 0 4px rgba(212, 255, 42, 0.24);
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-family: var(--h-display);
+  font-size: clamp(0.8rem, 1.5vw, 1.15rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.headerLink {
+  display: none;
+  font-family: var(--h-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  min-height: 40px;
+  align-items: center;
+  padding-inline: 0.5rem;
+}
+
+@media (min-width: 720px) {
+  .headerLink {
+    display: inline-flex;
+  }
+}
+
+.headerLink:hover {
+  color: var(--h-lime);
+}
+
+.limeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  background: var(--h-lime);
+  color: var(--h-ink);
+  border: 0;
+  font-family: var(--h-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.limeBtn:hover {
+  background: #e4ff70;
+  transform: translateY(-2px);
+}
+
+/* ---------- 3D Cobalt Hero Stage ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 68% 65% at 72% 45%, #2b48ff 0%, #102cf5 46%, #071482 100%);
+  color: #ffffff;
+  display: grid;
+  align-items: end;
+  padding: 6rem clamp(1rem, 4vw, 3rem) 0;
+  overflow: clip;
+}
+
+.stageCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.heroVignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 20, 130, 0.35) 0%, rgba(16, 44, 245, 0) 35%, rgba(7, 13, 56, 0.8) 100%),
+    radial-gradient(circle at 18% 72%, rgba(7, 13, 56, 0.55), transparent 55%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  max-width: 1420px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding-bottom: clamp(5.2rem, 8vw, 4.5rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .heroContent {
+    padding-bottom: 4.5rem;
+    gap: 2rem;
+  }
+}
+
+.heroKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--h-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--h-lime);
+  margin: 0;
+}
+
+.heroTitle {
+  font-family: var(--h-display);
+  font-size: clamp(2.15rem, 8.2vw, 9.2rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin: 0.5rem 0 0;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.heroTitleOutline {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--h-lime);
+}
+
+@media (min-width: 768px) {
+  .heroTitleOutline {
+    -webkit-text-stroke: 2px var(--h-lime);
+  }
+}
+
+.heroBottomRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 2.5rem;
+}
+
+.heroLead {
+  margin: 0;
+  max-width: min(44ch, 100%);
+  min-width: 0;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.heroCtaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.outlineHeroBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--h-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 220ms ease, color 220ms ease;
+}
+
+.outlineHeroBtn:hover {
+  border-color: var(--h-lime);
+  color: var(--h-lime);
+}
+
+/* ---------- Acid Lime Ticker ---------- */
+.ticker {
+  position: relative;
+  z-index: 4;
+  background: var(--h-lime);
+  color: var(--h-ink);
+  overflow: hidden;
+  padding: 0.85rem 0;
+  border-top: 2px solid var(--h-ink);
+  border-bottom: 2px solid var(--h-ink);
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  animation: hubMarquee 32s linear infinite;
+  font-family: var(--h-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  gap: 2.2rem;
+}
+
+@keyframes hubMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Gallery Section ---------- */
+.gallerySection {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem) clamp(4.5rem, 8vw, 7rem);
+  scroll-margin-top: 84px;
+}
+
+.galleryTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--h-ink);
+}
+
+.galleryHeading {
+  font-family: var(--h-display);
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  margin: 0.45rem 0 0;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filterBtn {
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border: 1.5px solid var(--h-ink);
+  background: transparent;
+  color: var(--h-ink);
+  font-family: var(--h-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.filterBtn:hover {
+  background: rgba(16, 44, 245, 0.08);
+}
+
+.filterBtnActive {
+  background: var(--h-cobalt);
+  border-color: var(--h-cobalt);
+  color: #ffffff;
+}
+
+/* Asymmetric 12-Col Exhibition Grid */
+.grid {
+  margin-top: 2.8rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.2rem);
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem 2.2rem;
+  }
+}
+
+.spanFull {
+  grid-column: 1 / -1;
+}
+
+.spanWide {
+  grid-column: 1 / -1;
+}
+
+.spanNarrow {
+  grid-column: 1 / -1;
+}
+
+.spanHalf {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 900px) {
+  .spanWide {
+    grid-column: span 7;
+  }
+  .spanNarrow {
+    grid-column: span 5;
+  }
+  .spanHalf {
+    grid-column: span 6;
+  }
+}
+
+/* 3D Perspective Exhibition Card */
+.cardLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.tiltOuter {
+  perspective: 1100px;
+}
+
+.tiltCard {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+  will-change: transform;
+}
+
+.cardMedia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 2px solid var(--h-ink);
+  background: #141722;
+}
+
+.cardMediaTall {
+  aspect-ratio: 4 / 3;
+}
+
+.cardMediaWide {
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 900px) {
+  .cardMediaWide {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.cardSheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, 0.24), transparent 55%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.cardLink:hover .cardSheen {
+  opacity: 1;
+}
+
+.cardNumberBadge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 3;
+  padding: 0.35rem 0.65rem;
+  font-family: var(--h-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border: 1.5px solid var(--h-ink);
+  background: var(--h-lime);
+  color: var(--h-ink);
+}
+
+.cardAccentStrip {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(11, 13, 20, 0.88) 100%);
+  color: #ffffff;
+}
+
+.swatchPair {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.swatchDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+}
+
+.cardMeta {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1.5px solid var(--h-rule);
+}
+
+.cardCategory {
+  margin: 0;
+  font-family: var(--h-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--h-cobalt);
+}
+
+.cardTitle {
+  margin: 0.2rem 0 0;
+  font-family: var(--h-display);
+  font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--h-ink);
+}
+
+.cardDesc {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: var(--h-mute);
+  max-width: 52ch;
+}
+
+.cardArrow {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--h-ink);
+  font-size: 1.2rem;
+  color: var(--h-ink);
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.cardLink:hover .cardArrow {
+  background: var(--h-cobalt);
+  border-color: var(--h-cobalt);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Commission Banner ---------- */
+.commissionBand {
+  background: var(--h-ink);
+  color: var(--h-paper);
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem);
+  border-top: 2px solid var(--h-lime);
+}
+
+.commissionInner {
+  max-width: 1420px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.commissionTitle {
+  font-family: var(--h-display);
+  font-size: clamp(2.4rem, 5.8vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  margin: 0.5rem 0 0;
+  max-width: 14ch;
+}
+
+.footer {
+  background: #07080d;
+  color: rgba(245, 243, 236, 0.72);
+  padding: 2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--h-mono);
+  font-size: 0.7rem;
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding-bottom: 2.2rem;
+  }
+}
+
+.footerInner {
+  max-width: 1420px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack {
+    animation: none;
+  }
+  .tiltCard {
+    transform: none !important;
+  }
+}

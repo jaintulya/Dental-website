@@ -1,5 +1,5 @@
-import { SpaHomeClient } from '@/components/spa/SpaHomeClient';
+import { LotusMistHome } from '@/components/spa/reset/LotusMistHome';
 
-export default function SpaPage() {
-  return <SpaHomeClient />;
+export default function SpaHomePage() {
+  return <LotusMistHome />;
 }

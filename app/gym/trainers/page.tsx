@@ -1,182 +1,143 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Award, ArrowRight, CheckCircle2, Dumbbell, Flame } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { GYM_DATA } from '@/data/gym';
 
 export const metadata: Metadata = {
-  title: 'Coaching Team | Aura Iron Club',
+  title: 'Coaching Roster',
   description:
-    'Meet the strength, hypertrophy, and metabolic conditioning coaches leading Aura Iron Club in Prahlad Nagar, Ahmedabad.',
+    'Meet Loha 14 Barbell Club Head Coach Vikramaditya Tomar (CSCS, National Strength Official), Megha Solanki, and Kabir Chauhan (Sample Demo).',
 };
 
-const ONBOARDING_STEPS = [
-  {
-    num: '01',
-    title: 'Ankle, Hip & Shoulder Mobility Check',
-    detail:
-      'Before loading a barbell on Day 1, your assigned floor lead evaluates squat depth, overhead lockout, and hinge mechanics.',
-  },
-  {
-    num: '02',
-    title: 'Baseline Strength & Conditioning Audit',
-    detail:
-      'Sub-maximal RPE testing establishes safe starting working weights and Zone-2 turf/erg pacing tailored to your work schedule.',
-  },
-  {
-    num: '03',
-    title: 'Quarterly Progress & Form Check-Ins',
-    detail:
-      'Every 12 weeks your training logbook, bar velocity notes, and body-composition metrics are reviewed 1-on-1 with your lead coach.',
-  },
-];
-
 export default function GymTrainersPage() {
+  const leadCoach = GYM_DATA.coaches[0];
+  const otherCoaches = GYM_DATA.coaches.slice(1);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid gap-8 border-b border-white/10 pb-12 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <p className="font-mono text-xs tracking-[0.22em] text-[#C8F135] uppercase">
-            03 / Coaching Floor
-          </p>
-          <h1 className="mt-3 font-[family-name:var(--font-gym-display)] text-5xl text-white sm:text-7xl">
-            SENIOR PERFORMANCE COACHES
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-300">
-            Unlike commercial gyms where trainers work on supplement commissions,
-            our salaried coaching staff cap floor capacity so your bracing,
-            tempo, and joint alignment stay actively coached on every rep.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-4 border border-white/15 bg-[#141417] p-5 lg:col-span-4">
-          <div>
-            <p className="font-[family-name:var(--font-gym-display)] text-4xl text-[#C8F135]">
-              1 : 10
-            </p>
-            <p className="font-mono text-[10px] text-neutral-400 uppercase">
-              Max Floor Coach Ratio
-            </p>
-          </div>
-          <div>
-            <p className="font-[family-name:var(--font-gym-display)] text-4xl text-white">
-              8+ YRS
-            </p>
-            <p className="font-mono text-[10px] text-neutral-400 uppercase">
-              Avg Coaching Tenure
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+      <header className="border-b border-[#F4F3EE]/14 pb-10">
+        <p className="font-[family-name:var(--font-gym-mono)] text-xs font-semibold tracking-[0.16em] text-[#FF521B] uppercase">
+          {'05 // COACHING ROSTER'}
+        </p>
+        <h1 className="mt-3 font-[family-name:var(--font-gym-display)] text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.92] tracking-[0.02em] text-[#F4F3EE] uppercase">
+          LED BY STRENGTH SPECIALISTS
+        </h1>
+        <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-[#9EA3AE] sm:text-[16px]">
+          No weekend-certified sales trainers. Every coach on the Bay 14 floor holds accredited
+          strength, rehab, or athletic conditioning credentials and coaches live bays daily.
+        </p>
+      </header>
 
-      {/* Coaches Grid */}
-      <div className="mt-12 grid gap-8 md:grid-cols-3">
-        {GYM_DATA.coaches.map((coach) => (
-          <article
-            key={coach.id}
-            className="flex flex-col overflow-hidden border border-white/15 bg-[#141417]"
-          >
-            <div className="relative aspect-[4/4.4] bg-neutral-900">
-              <Image
-                src={coach.image}
-                alt={coach.imageAlt}
-                fill
-                sizes="(max-width: 768px) 94vw, 31vw"
-                className="object-cover object-top"
-              />
-            </div>
+      {/* Head Coach Feature */}
+      <section aria-label="Head Coach" className="mt-12 grid border border-[#F4F3EE]/14 bg-[#141518] lg:grid-cols-12">
+        <div className="relative aspect-[4/5] lg:col-span-5 lg:aspect-auto">
+          <Image
+            src={leadCoach.image}
+            alt={leadCoach.imageAlt}
+            fill
+            preload
+            sizes="(max-width: 1024px) 94vw, 40vw"
+            className="object-cover object-top"
+          />
+        </div>
+        <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-7">
+          <div>
+            <p className="font-[family-name:var(--font-gym-mono)] text-xs font-semibold tracking-[0.16em] text-[#FF521B] uppercase">
+              COACH {leadCoach.index} · {leadCoach.experience}
+            </p>
+            <h2 className="mt-2 font-[family-name:var(--font-gym-display)] text-4xl tracking-[0.03em] text-[#F4F3EE] uppercase sm:text-5xl">
+              {leadCoach.name}
+            </h2>
+            <p className="mt-1 text-sm font-medium text-[#9EA3AE]">{leadCoach.role}</p>
 
-            <div className="flex flex-1 flex-col justify-between p-6">
+            <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-[#F4F3EE]/85">
+              {leadCoach.bio}
+            </p>
+
+            <div className="mt-6 grid gap-4 border-y border-[#F4F3EE]/12 py-5 sm:grid-cols-2">
               <div>
-                <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-wider text-[#C8F135] uppercase">
-                  <Award size={13} />
-                  <span>{coach.role}</span>
+                <p className="font-[family-name:var(--font-gym-mono)] text-[10px] tracking-[0.16em] text-[#9EA3AE] uppercase">
+                  SPECIALIZATION
                 </p>
-                <h2 className="mt-2 font-[family-name:var(--font-gym-display)] text-3xl text-white">
-                  {coach.name}
-                </h2>
-                <p className="mt-1 font-mono text-xs text-neutral-400">
-                  {coach.specialization} · {coach.experience}
+                <p className="mt-1 text-sm text-[#F4F3EE]">{leadCoach.specialization}</p>
+              </div>
+              <div>
+                <p className="font-[family-name:var(--font-gym-mono)] text-[10px] tracking-[0.16em] text-[#9EA3AE] uppercase">
+                  FLOOR HOURS
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-neutral-300">
-                  {coach.bio}
+                <p className="mt-1 font-[family-name:var(--font-gym-mono)] text-xs text-[#FF521B]">
+                  {leadCoach.floorHours}
                 </p>
               </div>
+            </div>
 
-              <Link
-                href="/gym/contact"
-                className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 border border-white/20 px-4 py-2 text-xs font-bold tracking-wider text-white uppercase hover:border-[#C8F135] hover:text-[#C8F135]"
-              >
-                <span>Book Assessment With {coach.name.split(' ')[0]}</span>
-                <ArrowRight size={14} />
-              </Link>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {leadCoach.credentials.split(' · ').map((cred) => (
+                <span
+                  key={cred}
+                  className="border border-[#FF521B]/40 bg-[#09090B] px-3 py-1 font-[family-name:var(--font-gym-mono)] text-[11px] text-[#FF521B] uppercase"
+                >
+                  {cred}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8">
+            <Link
+              href="/gym/contact?plan=1-on-1%20Personal%20Training"
+              className="inline-flex min-h-[48px] items-center gap-2 bg-[#FF521B] px-5 py-3 font-[family-name:var(--font-gym-mono)] text-xs font-semibold tracking-[0.14em] text-[#09090B] uppercase transition-colors hover:bg-[#ff6938]"
+            >
+              <span>Book Assessment with Vikramaditya</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Supporting Coaches */}
+      <section aria-label="Floor Coaches" className="mt-8 grid gap-6 md:grid-cols-2">
+        {otherCoaches.map((coach) => (
+          <article
+            key={coach.id}
+            className="flex flex-col justify-between border border-[#F4F3EE]/14 bg-[#09090B] p-6 sm:p-8"
+          >
+            <div>
+              <p className="font-[family-name:var(--font-gym-mono)] text-xs font-semibold tracking-[0.16em] text-[#FF521B] uppercase">
+                COACH {coach.index} · {coach.experience}
+              </p>
+              <h2 className="mt-2 font-[family-name:var(--font-gym-display)] text-3xl tracking-[0.03em] text-[#F4F3EE] uppercase">
+                {coach.name}
+              </h2>
+              <p className="mt-1 text-sm text-[#9EA3AE]">{coach.role}</p>
+              <p className="mt-4 text-sm leading-relaxed text-[#F4F3EE]/85">{coach.bio}</p>
+
+              <div className="mt-5 space-y-2 border-t border-[#F4F3EE]/12 pt-4 text-xs">
+                <p className="text-[#9EA3AE]">
+                  <span className="font-[family-name:var(--font-gym-mono)] text-[#F4F3EE] uppercase">
+                    FOCUS:{' '}
+                  </span>
+                  {coach.specialization}
+                </p>
+                <p className="font-[family-name:var(--font-gym-mono)] text-[#FF521B]">
+                  {coach.floorHours}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              {coach.credentials.split(' · ').map((cred) => (
+                <span
+                  key={cred}
+                  className="border border-[#F4F3EE]/16 bg-[#141518] px-2.5 py-1 font-[family-name:var(--font-gym-mono)] text-[10px] text-[#F4F3EE] uppercase"
+                >
+                  {cred}
+                </span>
+              ))}
             </div>
           </article>
         ))}
-      </div>
-
-      {/* Day-1 Assessment & Floor Environment */}
-      <section className="mt-20 grid gap-10 border-t border-white/10 pt-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <div className="relative aspect-[16/11] overflow-hidden border border-white/15 bg-neutral-900">
-            <Image
-              src="/assets/gym/facility.jpg"
-              alt="Calibrated racks and cold plunge recovery suite at Aura Iron Club"
-              fill
-              sizes="(max-width: 1024px) 94vw, 40vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="mt-5 border border-white/15 bg-[#121215] p-6">
-            <p className="flex items-center gap-2 font-mono text-xs font-bold text-[#C8F135] uppercase">
-              <Flame size={14} />
-              <span>Training Floor Specifications</span>
-            </p>
-            <ul className="mt-4 space-y-2.5 text-xs text-neutral-300">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#C8F135]" />
-                <span>12 Power racks with calibrated steel competition plates</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#C8F135]" />
-                <span>45-meter indoor Sprint Turf lane + Assault AirBikes</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#C8F135]" />
-                <span>Private 8°C cold contrast plunge & cedar infrared sauna</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="lg:col-span-7">
-          <p className="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-[#C8F135] uppercase">
-            <Dumbbell size={14} />
-            <span>How Your Coaching Starts</span>
-          </p>
-          <h2 className="mt-2 font-[family-name:var(--font-gym-display)] text-4xl text-white sm:text-5xl">
-            DAY-1 ASSESSMENT &amp; ONBOARDING PROTOCOL
-          </h2>
-          <div className="mt-8 space-y-4">
-            {ONBOARDING_STEPS.map((st) => (
-              <div
-                key={st.num}
-                className="flex gap-5 border border-white/12 bg-[#141417] p-6"
-              >
-                <span className="font-[family-name:var(--font-gym-display)] text-4xl text-[#C8F135]">
-                  {st.num}
-                </span>
-                <div>
-                  <h3 className="font-[family-name:var(--font-gym-display)] text-2xl text-white">
-                    {st.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
-                    {st.detail}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
     </div>
   );

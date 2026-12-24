@@ -1,112 +1,134 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircle2, MessageCircle } from 'lucide-react';
-import { EVENT_PLANNER_DATA } from '@/data/event-planner';
-import { buildWhatsAppLink } from '@/lib/demo-whatsapp';
+import { ArrowRight } from 'lucide-react';
+import { CurtainRevealFrame } from '@/components/event-planner/CurtainRevealFrame';
+import { SERVICE_DISCIPLINES, ZAROKAAR_BRAND } from '@/data/event-planner';
 
 export const metadata: Metadata = {
-  title: 'Event & Wedding Services | Utsav Events & Weddings, Bhopal',
+  title: 'Production Disciplines & Services',
   description:
-    'Haldi & Mehendi styling, Sangeet production, architectural wedding mandaps, destination weddings, and corporate galas across Bhopal & Madhya Pradesh.',
+    'Architectural mandaps, concert-grade Sangeet production, cold-chain floristry, multi-day guest hospitality, and executive corporate galas by Zarokaar Celebrations.',
 };
 
-export default function EventServicesPage() {
+export default function ServicesPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-      <div className="border-b border-[#C59B43]/35 pb-8">
-        <p className="text-[11px] font-semibold tracking-[0.22em] text-[#8C2332] uppercase">
-          01 / Celebration Verticals
-        </p>
-        <h1 className="mt-2 font-[family-name:var(--font-events-display)] text-[clamp(2rem,4vw,3.25rem)] leading-tight text-[#231B17]">
-          Wedding Decor, Planning &amp; Corporate Production
-        </h1>
-        <p className="mt-3 max-w-[62ch] text-base text-[#73645A]">
-          Every vertical is produced in-house by our Bhopal carpentry, floral,
-          and lighting crew with transparent starting prices and itemised
-          proposals.
-        </p>
-      </div>
+    <div className="bg-[#FBF7F0]">
+      {/* Royal Burgundy Header */}
+      <section className="border-b border-[#D4A84F]/25 bg-[#220C10] py-16 text-[#FAF3E8] sm:py-22">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <p className="text-[11px] font-semibold tracking-[0.26em] text-[#D4A84F] uppercase">
+            Six In-House Production Disciplines
+          </p>
+          <h1 className="mt-4 font-[family-name:var(--font-events-display)] text-[clamp(2.25rem,4.5vw,3.8rem)] leading-[1.06] text-[#FAF3E8]">
+            Architecture, Floristry &amp; Precision Show-Calling
+          </h1>
+          <p className="mt-4 max-w-[60ch] text-[15px] leading-[1.78] text-[#D7C3C6]">
+            Backed by our 18,000 sq ft carpentry and botanical workshop in Shamla Hills,
+            Zarokaar delivers every scenic structure, textile, and guest itinerary
+            under one unified production ledger.
+          </p>
+        </div>
+      </section>
 
-      <div className="mt-12 space-y-10">
-        {EVENT_PLANNER_DATA.services.map((service, index) => (
-          <article
-            key={service.slug}
-            className="grid overflow-hidden border border-[#C59B43]/35 bg-white lg:grid-cols-12"
-          >
-            <div
-              className={`relative aspect-[16/10] bg-[#F3ECE1] lg:col-span-5 lg:aspect-auto ${
-                index % 2 === 1 ? 'lg:order-2' : ''
-              }`}
-            >
-              <Image
-                src={service.image}
-                alt={service.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 94vw, 42vw"
-                className="object-cover"
-              />
-            </div>
-
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C59B43]/25 pb-3">
-                  <span className="text-[11px] font-semibold tracking-[0.18em] text-[#8C2332] uppercase">
-                    {service.category} · {service.guestRange}
-                  </span>
-                  <span className="font-[family-name:var(--font-events-display)] text-xl tabular-nums text-[#8C2332]">
-                    From ₹{service.startingPriceInr.toLocaleString('en-IN')}
-                  </span>
+      {/* Six Disciplines */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-10">
+        <div className="space-y-20">
+          {SERVICE_DISCIPLINES.map((discipline, index) => {
+            const reversed = index % 2 === 1;
+            return (
+              <article
+                key={discipline.number}
+                className="grid items-center gap-8 border-b border-[#7A2032]/15 pb-18 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-12"
+              >
+                <div
+                  className={
+                    reversed ? 'lg:order-2 lg:col-span-6' : 'lg:col-span-6'
+                  }
+                >
+                  <CurtainRevealFrame>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#7A2032]/20 bg-[#F2EAE0]">
+                      <Image
+                        src={discipline.image}
+                        alt={discipline.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </CurtainRevealFrame>
                 </div>
 
-                <h2 className="mt-4 font-[family-name:var(--font-events-display)] text-2xl text-[#231B17] sm:text-3xl">
-                  {service.title}
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#73645A]">
-                  {service.summary}
-                </p>
-
-                <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                  {service.deliverables.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-[#231B17]/85"
-                    >
-                      <CheckCircle2
-                        size={14}
-                        className="mt-0.5 shrink-0 text-[#8C2332]"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-3 border-t border-[#C59B43]/25 pt-5">
-                <a
-                  href={buildWhatsAppLink(
-                    EVENT_PLANNER_DATA.whatsappNumber,
-                    `Hello Utsav Events, I would like a detailed quote for ${service.title}.`,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 bg-[#8C2332] px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#FCF9F4] uppercase transition hover:bg-[#231B17]"
+                <div
+                  className={
+                    reversed ? 'lg:order-1 lg:col-span-6' : 'lg:col-span-6'
+                  }
                 >
-                  <MessageCircle size={14} aria-hidden="true" />
-                  <span>WhatsApp Quote</span>
-                </a>
-                <Link
-                  href="/event-planner/contact"
-                  className="inline-flex min-h-[44px] items-center border border-[#C59B43]/50 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#231B17] uppercase transition hover:border-[#8C2332] hover:text-[#8C2332]"
-                >
-                  Check Date Availability
-                </Link>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+                  <p className="text-[11px] font-semibold tracking-[0.22em] text-[#7A2032] uppercase">
+                    {discipline.number} · {discipline.subtitle}
+                  </p>
+                  <h2 className="mt-3 font-[family-name:var(--font-events-display)] text-2xl leading-[1.15] text-[#1F1315] sm:text-3xl">
+                    {discipline.title}
+                  </h2>
+                  <p className="mt-4 text-[15px] leading-[1.78] text-[#5E4A4E]">
+                    {discipline.description}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-6 border-y border-[#7A2032]/15 py-4 text-xs">
+                    <div>
+                      <span className="block font-semibold tracking-[0.16em] text-[#7A2032] uppercase">
+                        Starting Investment
+                      </span>
+                      <span className="mt-1 block font-semibold tabular-nums text-[#1F1315]">
+                        {discipline.startingBudget}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block font-semibold tracking-[0.16em] text-[#7A2032] uppercase">
+                        Typical Scale
+                      </span>
+                      <span className="mt-1 block font-semibold tabular-nums text-[#1F1315]">
+                        {discipline.guestBand}
+                      </span>
+                    </div>
+                  </div>
+
+                  <ul className="mt-5 space-y-2.5 text-sm text-[#1F1315]">
+                    {discipline.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span
+                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#7A2032]"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-20 flex flex-col items-start justify-between gap-6 border border-[#D4A84F]/40 bg-[#220C10] p-8 text-[#FAF3E8] sm:flex-row sm:items-center sm:p-10">
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#D4A84F] uppercase">
+              {ZAROKAAR_BRAND.seasonDocket}
+            </p>
+            <h2 className="mt-2 font-[family-name:var(--font-events-display)] text-2xl text-[#FAF3E8] sm:text-3xl">
+              Commission a Custom Spatial Proposal
+            </h2>
+          </div>
+          <Link
+            href="/event-planner/contact"
+            className="inline-flex min-h-[50px] shrink-0 items-center gap-2.5 bg-[#D4A84F] px-7 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#220C10] uppercase transition hover:bg-[#FAF3E8]"
+          >
+            <span>Request Consultation</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

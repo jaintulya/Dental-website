@@ -1,0 +1,428 @@
+/* Strictly scoped CSS Module for Micron Lab (/car-detailing).
+ * Palette: Obsidian #0A0C10, Panel #12161D, Silver #EEF2F6,
+ * Inspection Cyan #4FE0F5, Halogen Amber #F5A623, Steel #97A3B0.
+ */
+
+.carRoot {
+  --c-bg: #0a0c10;
+  --c-surface: #12161d;
+  --c-silver: #eef2f6;
+  --c-steel: #97a3b0;
+  --c-cyan: #4fe0f5;
+  --c-amber: #f5a623;
+  --c-rule: rgba(238, 242, 246, 0.14);
+  --c-display: var(--font-car-display), system-ui, sans-serif;
+  --c-body: var(--font-car-body), system-ui, sans-serif;
+  --c-mono: var(--font-car-mono), ui-monospace, monospace;
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--c-bg);
+  color: var(--c-silver);
+  font-family: var(--c-body);
+  overflow-x: clip;
+}
+
+.carRoot :global(::selection) {
+  background: var(--c-cyan);
+  color: #0a0c10;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 90;
+  padding: 0.65rem 1rem;
+  background: var(--c-cyan);
+  color: #0a0c10;
+  font-family: var(--c-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- Precision Spec Top Bar ---------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem clamp(1rem, 4vw, 3rem);
+  background: rgba(10, 12, 16, 0.9);
+  border-bottom: 1px solid var(--c-rule);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  font-family: var(--c-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--c-silver);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand i {
+  width: 8px;
+  height: 8px;
+  background: var(--c-cyan);
+  display: inline-block;
+}
+
+.bayStatus {
+  display: none;
+  font-family: var(--c-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--c-steel);
+}
+
+@media (min-width: 768px) {
+  .bayStatus {
+    display: inline-block;
+  }
+}
+
+.headerCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 1rem;
+  border: 1px solid var(--c-cyan);
+  color: var(--c-cyan);
+  font-family: var(--c-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.headerCta:hover {
+  background: var(--c-cyan);
+  color: #0a0c10;
+}
+
+/* ---------- Hero: Inspection Lamp + Polish Slider ---------- */
+.hero {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 5.8rem clamp(1rem, 4vw, 3rem) 4rem;
+  --lx: 55%;
+  --ly: 46%;
+}
+
+.kicker {
+  font-family: var(--c-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-cyan);
+  margin: 0;
+}
+
+.h1 {
+  font-family: var(--c-display);
+  font-size: clamp(2.6rem, 6.8vw, 5.4rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 0.45rem 0 0;
+}
+
+.h2 {
+  font-family: var(--c-display);
+  font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+  font-weight: 700;
+  line-height: 0.98;
+  text-transform: uppercase;
+  margin: 0.4rem 0 0;
+}
+
+.polishStage {
+  position: relative;
+  margin-top: 1.4rem;
+  aspect-ratio: 16 / 9;
+  max-height: 500px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(79, 224, 245, 0.38);
+  background: #0d1016;
+  cursor: crosshair;
+}
+
+@media (max-width: 639px) {
+  .polishStage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.polishedLayer {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.reflectionSheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 220px at var(--lx) var(--ly), rgba(245, 166, 35, 0.24), transparent 72%);
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+
+.polishBar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--c-amber);
+  box-shadow: 0 0 18px rgba(245, 166, 35, 0.75);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.padPuck {
+  position: absolute;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--c-amber);
+  border: 2px solid #0a0c10;
+  box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.28);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.stageBadge {
+  position: absolute;
+  bottom: 0.85rem;
+  z-index: 6;
+  padding: 0.3rem 0.65rem;
+  background: rgba(10, 12, 16, 0.86);
+  color: var(--c-silver);
+  font-family: var(--c-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.meterRow {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .meterRow {
+    grid-template-columns: 1fr auto auto;
+    gap: 2rem;
+  }
+}
+
+.polishSlider {
+  width: 100%;
+  accent-color: var(--c-amber);
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.meterStat {
+  font-family: var(--c-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.meterStat b {
+  font-size: 1.45rem;
+  color: var(--c-cyan);
+  margin-right: 0.35rem;
+}
+
+/* ---------- Paint-Depth Gauge & Ceramic Beads ---------- */
+.bandSurface {
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-rule);
+  border-bottom: 1px solid var(--c-rule);
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.section {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.wrap {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.splitGrid {
+  margin-top: 2.2rem;
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 920px) {
+  .splitGrid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+  }
+}
+
+.layerBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.6rem;
+  background: var(--c-bg);
+  border: 1px solid var(--c-rule);
+  color: var(--c-silver);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.layerBtnActive {
+  border-color: var(--c-cyan);
+  transform: translateX(8px);
+}
+
+.gaugeDisplay {
+  background: var(--c-bg);
+  border: 1px solid rgba(79, 224, 245, 0.45);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.gaugeNum {
+  font-family: var(--c-mono);
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  font-weight: 700;
+  color: var(--c-cyan);
+  line-height: 0.95;
+  margin: 0.35rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Configurator & Form ---------- */
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 0.95rem;
+  background: var(--c-bg);
+  border: 1px solid var(--c-rule);
+  color: var(--c-steel);
+  font-family: var(--c-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.chipActive {
+  border-color: var(--c-cyan);
+  background: rgba(79, 224, 245, 0.14);
+  color: var(--c-silver);
+  font-weight: 700;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  background: var(--c-cyan);
+  color: #0a0c10;
+  font-family: var(--c-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  background: var(--c-bg);
+  border: 1px solid var(--c-rule);
+  color: var(--c-silver);
+  font-family: var(--c-body);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.label {
+  display: block;
+  font-family: var(--c-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-steel);
+  margin-bottom: 1rem;
+}
+
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--c-steel);
+  margin: 0.85rem 0 1.2rem;
+  cursor: pointer;
+}
+
+.consent input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--c-cyan);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.footer {
+  background: #06080b;
+  border-top: 1px solid var(--c-rule);
+  padding: 3.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
+  color: var(--c-steel);
+  font-size: 0.88rem;
+}
+
+.footerLink {
+  color: var(--c-silver);
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: var(--c-cyan);
+}

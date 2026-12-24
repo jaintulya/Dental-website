@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Armchair,
   BedDouble,
@@ -13,6 +13,7 @@ import {
   GraduationCap,
   Hotel,
   MessageCircle,
+  PartyPopper,
   Scissors,
   Smile,
   UtensilsCrossed,
@@ -20,6 +21,7 @@ import {
 } from 'lucide-react';
 import { AGENCY_BRAND } from '@/data/ecosystem';
 import { buildWhatsAppLink } from '@/lib/demo-whatsapp';
+import { useModalFocus } from '@/lib/use-modal-focus';
 
 export const DISCUSS_CATEGORIES = [
   { id: 'dentist', label: 'Dental Clinic Website', icon: Smile },
@@ -33,6 +35,7 @@ export const DISCUSS_CATEGORIES = [
   { id: 'car-detailing', label: 'Car Detailing Website', icon: Car },
   { id: 'spa', label: 'Spa / Wellness Website', icon: Flower2 },
   { id: 'hostel-pg', label: 'Hostel / PG Website', icon: BedDouble },
+  { id: 'event-planner', label: 'Event Planner Website', icon: PartyPopper },
   { id: 'other', label: 'Other Business Website', icon: Briefcase },
 ] as const;
 
@@ -65,18 +68,10 @@ export function DiscussWebsiteModal({
   const [businessName, setBusinessName] = useState('');
   const [customBusinessType, setCustomBusinessType] = useState('');
   const [note, setNote] = useState('');
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-      }
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
+  useModalFocus(open, dialogRef, triggerRef, onClose);
 
   if (!open) return null;
 
@@ -111,12 +106,14 @@ export function DiscussWebsiteModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-2xl"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-2xl focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between border-b border-zinc-200 px-5 py-4 sm:px-6">
           <div>
-            <p className="text-[11px] font-semibold tracking-wider text-[#9A6B42] uppercase">
+            <p className="text-[11px] font-semibold tracking-wider text-[#7A512E] uppercase">
               Discuss About Website
             </p>
             <h2
@@ -158,7 +155,7 @@ export function DiscussWebsiteModal({
                   >
                     <Icon
                       size={14}
-                      className={active ? 'shrink-0 text-amber-300' : 'shrink-0 text-[#9A6B42]'}
+                      className={active ? 'shrink-0 text-amber-300' : 'shrink-0 text-[#7A512E]'}
                       aria-hidden="true"
                     />
                     <span className="truncate">{item.label.replace(' Website', '')}</span>
@@ -246,7 +243,7 @@ export function DiscussWebsiteModal({
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-emerald-600 px-5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700 cursor-pointer"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-emerald-700 px-5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-800 cursor-pointer"
           >
             <MessageCircle size={15} aria-hidden="true" />
             <span>Continue on WhatsApp</span>

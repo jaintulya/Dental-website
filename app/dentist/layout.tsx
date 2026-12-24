@@ -1,97 +1,46 @@
-import type { Metadata } from 'next';
-import { Lexend, Source_Sans_3 } from 'next/font/google';
-import { siteConfig } from '@/data/site';
-import { DentalShell } from '@/components/dental/DentalShell';
+import type { Metadata, Viewport } from 'next';
+import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
+import { DentalBookingProvider } from '@/components/dental/DentalBookingContext';
+import { buildNicheSocialMeta } from '@/lib/seo';
 
-const lexend = Lexend({
+const fraunces = Fraunces({
   subsets: ['latin'],
   weight: ['500', '600', '700'],
-  variable: '--font-dental-display',
+  style: ['normal', 'italic'],
+  variable: '--font-me-display',
   display: 'swap',
 });
 
-const sourceSans3 = Source_Sans_3({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-dental-body',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-me-body',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: siteConfig.seo.title,
-  description: siteConfig.seo.description,
-  keywords: [...siteConfig.seo.keywords],
-  alternates: {
-    canonical: '/dentist',
+  title: {
+    default: 'Mint & Enamel — Restorative & Cosmetic Dentistry',
+    template: '%s — Mint & Enamel',
   },
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: '/dentist',
-    siteName: siteConfig.clinic.name,
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
-  },
+  description: 'Calm glacier-mint dental clinic with daylight operatories, microscope care, transparent ₹ fee list, and easy appointment booking.',
+  icons: { icon: [{ url: '/favicons/dentist.svg', type: 'image/svg+xml' }] },
+  ...buildNicheSocialMeta({
+    route: '/dentist',
+    siteName: 'Mint & Enamel',
+    title: 'Mint & Enamel — Restorative & Cosmetic Dentistry',
+    description: 'Interactive smile case curtain, specialist team, and transparent fees.',
+    image: '/assets/dentist/hero-operatory.jpg',
+    imageAlt: 'Mint & Enamel sunlit operatory',
+  }),
 };
 
-export default function DentistLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Dentist',
-    name: siteConfig.clinic.name,
-    description: siteConfig.seo.description,
-    url: `${siteConfig.siteUrl.replace(/\/+$/, '')}/dentist`,
-    telephone: siteConfig.contact.phoneDisplay,
-    email: siteConfig.contact.email,
-    priceRange: siteConfig.clinic.priceRange,
-    medicalSpecialty: [
-      'CosmeticDentistry',
-      'Orthodontics',
-      'Implantology',
-      'Endodontics',
-      'PediatricDentistry',
-    ],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '204 Titanium Heights, Satellite Road',
-      addressLocality: siteConfig.clinic.city,
-      addressRegion: siteConfig.clinic.region,
-      postalCode: siteConfig.clinic.postalCode,
-      addressCountry: siteConfig.clinic.country,
-    },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-        ],
-        opens: '09:00',
-        closes: '20:00',
-      },
-    ],
-  };
+export const viewport: Viewport = { themeColor: '#0B4A3E' };
 
+export default function DentistLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${lexend.variable} ${sourceSans3.variable}`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <DentalShell>{children}</DentalShell>
+    <div className={`${fraunces.variable} ${plusJakarta.variable}`}>
+      <DentalBookingProvider>{children}</DentalBookingProvider>
     </div>
   );
 }

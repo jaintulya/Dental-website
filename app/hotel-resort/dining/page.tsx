@@ -1,102 +1,131 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Utensils } from 'lucide-react';
+import { ArrowRight, Flame, MessageCircle } from 'lucide-react';
+import { RIVERHOUSE_DATA } from '@/data/hotel-resort';
+import { buildWhatsAppLink } from '@/lib/demo-whatsapp';
+import { ClipPlate } from '@/components/hotel-resort/ClipPlate';
 
 export const metadata: Metadata = {
-  title: 'Conservatory Dining | Aura Retreat',
+  title: 'Bundela Dining & Lantern Hearth',
   description:
-    'Orchard-to-table morning spreads, sunset chai pavilions, and private sandstone dinners at Aura Retreat.',
+    'Clay-hearth Bundela suppers, dusk riverfront tea, and slow morning breakfasts curated by Executive Chef Maitreyi Joshi at Kothi 11, Sample Town.',
 };
 
-const MEAL_MOMENTS = [
-  {
-    timing: '07:30 AM – 10:30 AM',
-    title: 'Conservatory Morning Table',
-    dishes:
-      'Warm methi bhakri with white makkhan, cold-pressed orchard guava nectar, spiced egg bhurji, and single-estate south Indian filter coffee.',
-  },
-  {
-    timing: '04:30 PM – 05:45 PM',
-    title: 'Lawn Cardamom Chai & Farsan Tray',
-    dishes:
-      'Served beside the reflection pool — baked millet khakhra, fresh coriander dip, warm ginger chai, and roasted cashew brittle.',
-  },
-  {
-    timing: '07:30 PM – 10:15 PM',
-    title: 'Lantern Hearth & Regional Kitchen',
-    dishes:
-      'Slow clay-pot black dal, hand-patted bajra rotla, charred paneer over garden greens, and saffron rabri set in earthenware.',
-  },
-];
-
 export default function HotelDiningPage() {
+  const privateDinnerHref = buildWhatsAppLink(
+    RIVERHOUSE_DATA.whatsappNumber,
+    `Namaste ${RIVERHOUSE_DATA.brand}, I would like to arrange a private riverside dinner or share dietary preferences with Executive Chef Maitreyi Joshi.`,
+  );
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="border-b border-[#1B362D]/15 pb-8">
-        <p className="text-[11px] font-semibold tracking-[0.22em] text-[#B89352] uppercase">
-          03 / Orchard Table
-        </p>
-        <h1 className="mt-2 font-[family-name:var(--font-hotel-serif)] text-5xl text-[#1B362D]">
-          The Glass Conservatory &amp; Lawn Hearth
-        </h1>
-      </div>
+    <div className="bg-[#0B1A1E] pt-16 pb-24 md:pt-32 lg:pt-36">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <header className="grid gap-10 border-b border-[#F3ECE1]/14 pb-14 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-[11px] font-semibold tracking-[0.26em] text-[#D49542] uppercase">
+              Culinary Hearth · Executive Chef Maitreyi Joshi
+            </p>
+            <h1 className="mt-3 font-[family-name:var(--font-hotel-display)] text-[clamp(2.1rem,4.4vw,3.75rem)] leading-[1.08] tracking-[0.04em] text-[#F3ECE1]">
+              Bundelkhand Kitchens Over Tamarind Embers
+            </h1>
+            <p className="mt-4 max-w-[56ch] font-[family-name:var(--font-hotel-serif)] text-xl italic leading-relaxed text-[#B7C3C2]">
+              Stone-milled millets, wood-roasted orchard produce, wild mahua reductions, and
+              earthen-handi suppers served beneath brass lanterns along the Sarang River.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <ClipPlate className="rounded-2xl border border-[#F3ECE1]/14 bg-[#12262B]">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src={RIVERHOUSE_DATA.diningImage}
+                  alt={RIVERHOUSE_DATA.diningAlt}
+                  fill
+                  preload
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
+            </ClipPlate>
+          </div>
+        </header>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-center">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#1B362D]/15 lg:col-span-7">
-          <Image
-            src="/assets/hotel-resort/dining-pavilion.jpg"
-            alt="Resort glass dining conservatory surrounded by gardens"
-            fill
-            sizes="(max-width: 1024px) 92vw, 58vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="space-y-4 lg:col-span-5">
-          <h2 className="font-[family-name:var(--font-hotel-serif)] text-3xl text-[#1B362D]">
-            Seasonal Kitchens Without Rigid Buffets
-          </h2>
-          <p className="text-sm leading-relaxed text-[#1B362D]/75">
-            Every stay includes freshly cooked seasonal spreads prioritizing
-            regionally sourced vegetables, cold-pressed oils, dedicated Jain
-            preparations on request, and intimate candlelit dining lawns.
-          </p>
-          <Link
-            href="/hotel-resort/contact"
-            className="inline-flex min-h-[44px] items-center rounded-full bg-[#1B362D] px-6 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#B89352]"
-          >
-            Inquire for Dining &amp; Stay
-          </Link>
-        </div>
-      </div>
-
-      <section className="mt-16 border-t border-[#1B362D]/15 pt-14">
-        <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-[#B89352] uppercase">
-          <Utensils size={13} />
-          <span>From Morning Light to Lanterns</span>
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-hotel-serif)] text-4xl text-[#1B362D]">
-          Daily Culinary Rhythm
-        </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {MEAL_MOMENTS.map((m) => (
-            <div
-              key={m.title}
-              className="rounded-2xl border border-[#1B362D]/12 bg-white p-6"
+        <section className="mt-14 grid gap-6 lg:grid-cols-3">
+          {RIVERHOUSE_DATA.diningRituals.map((ritual) => (
+            <article
+              key={ritual.id}
+              className="flex flex-col justify-between rounded-2xl border border-[#F3ECE1]/14 bg-[#12262B] p-6 sm:p-8"
             >
-              <p className="font-mono text-[10px] font-bold tracking-wider text-[#B89352] uppercase">
-                {m.timing}
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.22em] text-[#D49542] uppercase tabular-nums">
+                  {ritual.serviceWindow}
+                </p>
+                <p className="mt-1 text-xs tracking-[0.14em] text-[#B7C3C2] uppercase">
+                  {ritual.venue}
+                </p>
+                <h2 className="mt-3 font-[family-name:var(--font-hotel-display)] text-2xl tracking-[0.03em] text-[#F3ECE1]">
+                  {ritual.title}
+                </h2>
+                <p className="mt-3 text-[15px] leading-[1.75] text-[#B7C3C2]">{ritual.summary}</p>
+              </div>
+
+              <div className="mt-6 border-t border-[#F3ECE1]/12 pt-5">
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-[#D49542] uppercase">
+                  Seasonal Plates
+                </p>
+                <ul className="mt-3 space-y-2.5 text-sm">
+                  {ritual.highlights.map((dish) => (
+                    <li key={dish} className="flex items-start gap-2.5">
+                      <Flame
+                        size={14}
+                        className="mt-1 shrink-0 text-[#D49542]"
+                        aria-hidden="true"
+                      />
+                      <span className="text-[#B7C3C2]">{dish}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section className="mt-16 rounded-2xl border border-[#F3ECE1]/14 bg-[#12262B] p-8 sm:p-10">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold tracking-[0.24em] text-[#D49542] uppercase">
+                Private Ghat Table
               </p>
-              <h3 className="mt-2 font-[family-name:var(--font-hotel-serif)] text-2xl text-[#1B362D]">
-                {m.title}
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#1B362D]/75">
-                {m.dishes}
+              <h2 className="mt-2 font-[family-name:var(--font-hotel-display)] text-2xl tracking-[0.04em] text-[#F3ECE1] sm:text-3xl">
+                Bespoke Lantern Suppers & Sattvik Menus
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#B7C3C2]">
+                Whether marking an anniversary on our lower Sarang River stone ghat or requesting
+                strictly vegetarian, Jain, or allergen-aware courses, Executive Chef Maitreyi Joshi
+                curates every menu with 24 hours notice.
               </p>
             </div>
-          ))}
-        </div>
-      </section>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={privateDinnerHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#D49542] px-6 text-xs font-bold tracking-[0.14em] text-[#0B1A1E] uppercase transition-colors hover:bg-[#E1A658] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3ECE1]"
+              >
+                <MessageCircle size={15} aria-hidden="true" />
+                <span>Arrange Private Table</span>
+              </a>
+              <Link
+                href="/hotel-resort/contact"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#F3ECE1]/25 bg-[#0B1A1E] px-6 text-xs font-semibold tracking-[0.14em] text-[#F3ECE1] uppercase transition-colors hover:border-[#D49542] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D49542]"
+              >
+                <span>Reserve Your Stay</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

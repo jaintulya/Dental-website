@@ -1,96 +1,80 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Clock } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { GYM_DATA } from '@/data/gym';
 
 export const metadata: Metadata = {
-  title: 'Training Programs | Aura Iron Club',
+  title: 'Training Programs',
   description:
-    'Periodized strength blocks, hypertrophy coaching, turf conditioning, and private barbell sessions in Prahlad Nagar, Ahmedabad.',
+    'Barbell Strength Block, Hypertrophy Architecture, Metabolic Turf & Engine, and Mobility & Joint Resilience coached in 12-week cycles at Loha 14 Barbell Club, Sample District.',
 };
 
 export default function GymProgramsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="border-b border-white/10 pb-10">
-        <p className="font-mono text-xs tracking-[0.22em] text-[#C8F135] uppercase">
-          01 / Training Tracks
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+      <header className="border-b border-[#F4F3EE]/14 pb-10">
+        <p className="font-[family-name:var(--font-gym-mono)] text-xs font-semibold tracking-[0.16em] text-[#FF521B] uppercase">
+          {'02 // PROGRAMMING ARCHITECTURE'}
         </p>
-        <h1 className="mt-3 font-[family-name:var(--font-gym-display)] text-5xl text-white sm:text-7xl">
-          STRUCTURED PROGRAMS BUILT FOR LONGEVITY
+        <h1 className="mt-3 font-[family-name:var(--font-gym-display)] text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.92] tracking-[0.02em] text-[#F4F3EE] uppercase">
+          FOUR STRUCTURED TRACKS
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-300">
-          Every program runs on 8–12 week progressive cycles logged directly in
-          your training profile. Select a track below to inspect weekly splits
-          and coach focus.
+        <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-[#9EA3AE] sm:text-[16px]">
+          Every Loha 14 Barbell Club program runs on 12-week synchronized mesocycles, capped at 10 lifters
+          per coaching bay so every set is watched, logged, and progressed.
         </p>
-      </div>
+      </header>
 
-      <div className="mt-12 grid gap-8 md:grid-cols-2">
+      <div className="mt-12 grid gap-8 lg:grid-cols-2">
         {GYM_DATA.programs.map((program) => (
           <article
             key={program.slug}
-            className="flex flex-col overflow-hidden border border-white/15 bg-[#141417]"
+            className="group flex flex-col justify-between border border-[#F4F3EE]/14 bg-[#141518] transition-colors hover:border-[#FF521B]/70"
           >
-            <div className="relative aspect-[16/9]">
-              <Image
-                src={program.image}
-                alt={program.imageAlt}
-                fill
-                sizes="(max-width: 768px) 94vw, 46vw"
-                className="object-cover"
-              />
-              <span className="absolute top-4 left-4 bg-[#C8F135] px-3 py-1 font-mono text-[10px] font-bold tracking-widest text-[#09090B] uppercase">
-                {program.track}
-              </span>
-            </div>
+            <div>
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#F4F3EE]/14 bg-[#09090B]">
+                <Image
+                  src={program.image}
+                  alt={program.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 94vw, 46vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute left-3 top-3 border border-[#FF521B]/50 bg-[#09090B]/90 px-2.5 py-1 font-[family-name:var(--font-gym-mono)] text-[11px] font-semibold tracking-[0.14em] text-[#FF521B] uppercase">
+                  {`${program.index} // ${program.code}`}
+                </div>
+              </div>
 
-            <div className="flex flex-1 flex-col justify-between p-7">
-              <div>
-                <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-neutral-400">
-                  <span className="flex items-center gap-1.5">
-                    <Clock size={13} className="text-[#C8F135]" />
-                    {program.sessionLength}
-                  </span>
+              <div className="p-6">
+                <div className="flex flex-wrap items-center gap-3 font-[family-name:var(--font-gym-mono)] text-[11px] text-[#9EA3AE] uppercase">
+                  <span>{program.level}</span>
+                  <span>·</span>
+                  <span>{program.sessionLength}</span>
                   <span>·</span>
                   <span>{program.weeklyCadence}</span>
-                  <span>·</span>
-                  <span>{program.level}</span>
                 </div>
 
-                <h2 className="mt-3 font-[family-name:var(--font-gym-display)] text-4xl text-white">
+                <h2 className="mt-3 font-[family-name:var(--font-gym-display)] text-3xl tracking-[0.03em] text-[#F4F3EE] uppercase">
                   {program.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-neutral-300">
-                  {program.summary}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#9EA3AE]">{program.summary}</p>
 
-                <ul className="mt-5 space-y-2 text-xs text-neutral-300">
-                  {program.outcomes.map((o) => (
-                    <li key={o} className="flex items-start gap-2">
-                      <CheckCircle2
-                        size={14}
-                        className="mt-0.5 shrink-0 text-[#C8F135]"
-                      />
-                      <span>{o}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-5 border-t border-[#F4F3EE]/10 pt-4 font-[family-name:var(--font-gym-mono)] text-xs text-[#F4F3EE]">
+                  <span className="text-[#9EA3AE]">LEAD COACH: </span>
+                  <span>{program.leadCoach}</span>
+                </div>
               </div>
+            </div>
 
-              <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
-                <span className="font-mono text-xs text-neutral-400">
-                  Lead: {program.leadCoach}
-                </span>
-                <Link
-                  href={`/gym/programs/${program.slug}`}
-                  className="inline-flex min-h-[42px] items-center gap-2 bg-[#C8F135] px-4 py-2 text-xs font-extrabold tracking-wider text-[#09090B] uppercase hover:bg-white"
-                >
-                  <span>Full Split & Specs</span>
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
+            <div className="border-t border-[#F4F3EE]/12 p-6 pt-4">
+              <Link
+                href={`/gym/programs/${program.slug}`}
+                className="inline-flex min-h-[46px] w-full items-center justify-between bg-[#09090B] px-4 py-3 font-[family-name:var(--font-gym-mono)] text-xs font-semibold tracking-[0.14em] text-[#F4F3EE] uppercase transition-colors group-hover:bg-[#FF521B] group-hover:text-[#09090B]"
+              >
+                <span>Inspect Weekly Split & Outcomes</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
             </div>
           </article>
         ))}

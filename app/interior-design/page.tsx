@@ -1,5 +1,5 @@
-import { InteriorsHomeClient } from '@/components/interiors/InteriorsHomeClient';
+import { TerraFormHome } from '@/components/interior-design/reset/TerraFormHome';
 
-export default function InteriorDesignPage() {
-  return <InteriorsHomeClient />;
+export default function InteriorDesignHomePage() {
+  return <TerraFormHome />;
 }

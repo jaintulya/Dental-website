@@ -1,119 +1,132 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircle2, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck } from 'lucide-react';
+import {
+  ADVISORY_TEAM,
+  DILIGENCE_PILLARS,
+  VERANDAH_PLINTH,
+} from '@/data/real-estate';
 
 export const metadata: Metadata = {
-  title: 'Buyer Advisory Philosophy | Aura Realty',
+  title: 'Advisory Practice & Title Desk',
   description:
-    'Transparent carpet-area verification, RERA document checks, and accompanied private viewings in West Ahmedabad.',
+    'Meet Managing Partner Siddharth Bajpai, Senior Residential Advisor Nandini Tiwari, and Legal & Title Desk Advocate Pradeep Dubey at Plinth 08, Sample District.',
 };
-
-const PILLARS = [
-  {
-    step: '01',
-    title: 'True Carpet Area Verification',
-    text: 'We break down usable net interior measurements vs super built-up loading so buyers never face surprises after booking.',
-  },
-  {
-    step: '02',
-    title: 'Sunlight & Acoustic Audit',
-    text: 'We intentionally schedule afternoon and rush-hour inspections so you judge street glare, wind patterns, and traffic noise honestly.',
-  },
-  {
-    step: '03',
-    title: 'NRI & Family Conveyancing Support',
-    text: 'Clear coordination with independent title legal counsel, RERA milestone documents, and developer escrow schedules.',
-  },
-];
-
-const DILIGENCE_CHECKLIST = [
-  'Registered Sale Deed, Title Search Report & NA/NOC verification packet',
-  'Exact RERA Carpet + Exclusive Balcony Sq.Ft. side-by-side floor sheet',
-  'Allotted EV-ready parking bay markings on basement engineering drawings',
-  'Society maintenance corpus breakdown & developer completion schedule review',
-];
 
 export default function RealEstateAboutPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="grid gap-10 border-b border-[#181D1C]/12 pb-12 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
-          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#B08D57] uppercase">
-            <ShieldCheck size={14} aria-hidden="true" />
-            <span>03 / Our Advisory Standard</span>
+    <div className="bg-[#FFFFFF] text-[#111615]">
+      <section className="border-b border-[#D9D9D4]">
+        <div className="mx-auto max-w-[1440px] border-x border-[#D9D9D4] px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#183A2C]">
+            The Practice · {VERANDAH_PLINTH.address}
           </p>
-          <h1 className="mt-3 font-[family-name:var(--font-realty-serif)] text-[clamp(2.2rem,4.5vw,3.4rem)] leading-tight text-[#181D1C]">
-            Curated representation without high-pressure brokering.
+          <h1
+            className="mt-3 max-w-[20ch] text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-[#111615] sm:text-5xl"
+            style={{ fontFamily: 'var(--font-realty-display), Georgia, serif' }}
+          >
+            Architectural judgment paired with revenue-law rigor.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#5A6360]">
-            Focused exclusively on low-density bungalows, sky residences, and
-            architecturally vetted developments across West Ahmedabad.
+          <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#505957]">
+            Plinth 08 was founded in Napier Town to serve Sample District families
+            and returning NRIs who prefer quiet, verified transactions over portal noise. We
+            represent a deliberately limited ledger of residential mandates at any given time so
+            that every title chain, municipal sanction, and site inspection is handled directly by
+            our partners.
           </p>
         </div>
+      </section>
 
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#181D1C]/12 lg:col-span-6">
-          <Image
-            src="/assets/real-estate/interior-living.jpg"
-            alt="Natural light filled luxury living area overlooking greenery"
-            fill
-            sizes="(max-width: 1024px) 92vw, 48vw"
-            className="object-cover"
-          />
+      {/* Partners Grid */}
+      <section className="border-b border-[#D9D9D4] py-14 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#183A2C]">
+            01 / Leadership &amp; Title Desk
+          </p>
+          <h2
+            className="mt-2 text-3xl font-normal text-[#111615] sm:text-4xl"
+            style={{ fontFamily: 'var(--font-realty-display), Georgia, serif' }}
+          >
+            Advisory Partners
+          </h2>
+
+          <div className="mt-8 grid grid-cols-1 divide-y divide-[#D9D9D4] border border-[#D9D9D4] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            {ADVISORY_TEAM.map((member) => (
+              <div key={member.name} className="flex flex-col justify-between p-6 sm:p-8">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183A2C]">
+                    {member.role}
+                  </p>
+                  <h3
+                    className="mt-2 text-2xl font-medium text-[#111615]"
+                    style={{ fontFamily: 'var(--font-realty-display), Georgia, serif' }}
+                  >
+                    {member.name}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-[#505957]">
+                    {member.credential}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#505957]">
+                    {member.bio}
+                  </p>
+                </div>
+                <p className="mt-6 border-t border-[#D9D9D4] pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#111615]">
+                  Focus: <span className="font-normal text-[#505957]">{member.focus}</span>
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Advisory Pillars */}
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {PILLARS.map((p) => (
-          <div
-            key={p.step}
-            className="rounded-xl border border-[#181D1C]/12 bg-white p-7"
+      {/* Verification Standards */}
+      <section className="bg-[#F3F3F0] py-14 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#183A2C]">
+            02 / Pre-Listing Protocol
+          </p>
+          <h2
+            className="mt-2 text-3xl font-normal text-[#111615] sm:text-4xl"
+            style={{ fontFamily: 'var(--font-realty-display), Georgia, serif' }}
           >
-            <span className="text-xs font-bold tracking-wider text-[#B08D57] tabular-nums uppercase">
-              Standard {p.step}
-            </span>
-            <h2 className="mt-2 font-[family-name:var(--font-realty-serif)] text-2xl text-[#181D1C]">
-              {p.title}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#5A6360]">
-              {p.text}
-            </p>
-          </div>
-        ))}
-      </div>
+            Our Three-Stage Diligence Standard
+          </h2>
 
-      {/* Buyer Document Diligence Section */}
-      <section className="mt-16 rounded-xl border border-[#181D1C]/12 bg-white p-8 sm:p-10">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="lg:max-w-xl">
-            <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#B08D57] uppercase">
-              <FileText size={14} aria-hidden="true" />
-              <span>Pre-Token Verification Packet</span>
-            </p>
-            <h2 className="mt-2 font-[family-name:var(--font-realty-serif)] text-3xl text-[#181D1C]">
-              What our desk verifies before you pay a booking cheque.
-            </h2>
-            <ul className="mt-5 space-y-2.5 text-sm text-[#181D1C]">
-              {DILIGENCE_CHECKLIST.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2
-                    size={16}
-                    className="mt-0.5 shrink-0 text-[#1B4332]"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {DILIGENCE_PILLARS.map((pillar) => (
+              <div
+                key={pillar.index}
+                className="border border-[#D9D9D4] bg-[#FFFFFF] p-6 sm:p-8"
+              >
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#183A2C]">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  <span className="tabular-nums">Stage {pillar.index}</span>
+                </div>
+                <h3 className="mt-3 text-lg font-semibold text-[#111615]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#505957]">
+                  {pillar.detail}
+                </p>
+              </div>
+            ))}
           </div>
 
-          <Link
-            href="/real-estate/contact"
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded bg-[#1B4332] px-7 py-3 text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[#143326]"
-          >
-            Book Advisory Session →
-          </Link>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#D9D9D4] pt-8">
+            <p className="text-sm text-[#505957]">
+              MP RERA Registration:{' '}
+              <strong className="tabular-nums text-[#111615]">
+                {VERANDAH_PLINTH.reraRegistration}
+              </strong>
+            </p>
+            <Link
+              href="/real-estate/contact"
+              className="inline-flex items-center gap-2 bg-[#183A2C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FFFFFF] transition-colors hover:bg-[#111615]"
+            >
+              Meet at Our Napier Town Desk
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

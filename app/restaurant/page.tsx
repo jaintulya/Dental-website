@@ -1,5 +1,5 @@
-import { RestaurantHomeClient } from '@/components/restaurant/RestaurantHomeClient';
+import { SaffronSmokeHome } from '@/components/restaurant/reset/SaffronSmokeHome';
 
-export default function RestaurantPage() {
-  return <RestaurantHomeClient />;
+export default function RestaurantHomePage() {
+  return <SaffronSmokeHome />;
 }

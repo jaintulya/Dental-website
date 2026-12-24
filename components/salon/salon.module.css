@@ -1,0 +1,1022 @@
+/* Strictly scoped CSS Module for Kajri Hair House (/salon).
+ * Palette: Warm Blush Paper #F2E7E4, Cream Sheet #FAF5F3,
+ * Deep Plum-Ink #1C1518, Antique Brass #785820 (text) / #B89352 (rules),
+ * Rose-Taupe #635056.
+ */
+
+.salonRoot {
+  --s-bg: #f2e7e4;
+  --s-cream: #faf5f3;
+  --s-ink: #1c1518;
+  --s-taupe: #635056;
+  --s-brass-text: #74531b;
+  --s-brass: #b89352;
+  --s-rule: rgba(28, 21, 24, 0.16);
+  --s-display: var(--font-salon-display), Georgia, serif;
+  --s-body: var(--font-salon-body), system-ui, sans-serif;
+
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--s-bg);
+  color: var(--s-ink);
+  font-family: var(--s-body);
+  overflow-x: clip;
+}
+
+.salonRoot :global(::selection) {
+  background: var(--s-ink);
+  color: var(--s-cream);
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 90;
+  padding: 0.65rem 1rem;
+  background: var(--s-ink);
+  color: var(--s-cream);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform 180ms ease;
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--s-brass-text);
+  outline-offset: 2px;
+}
+
+/* ---------- Minimal Magazine Folio Top Strip ---------- */
+.folioHeader {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0.9rem clamp(1rem, 3vw, 2.5rem);
+  background: rgba(242, 231, 228, 0.9);
+  border-bottom: 1px solid var(--s-rule);
+  backdrop-filter: blur(6px);
+}
+
+.menuBtn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  background: transparent;
+  border: 0;
+  color: var(--s-ink);
+  font-family: var(--s-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.menuBtn:focus-visible {
+  outline: 2px solid var(--s-brass-text);
+  outline-offset: 2px;
+}
+
+.folioLogo {
+  font-family: var(--s-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--s-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.folioLogo i {
+  font-style: italic;
+  color: var(--s-brass-text);
+}
+
+@media (max-width: 639px) {
+  .folioLogo i {
+    display: none;
+  }
+  .reserveLink {
+    padding: 0 0.7rem;
+  }
+}
+
+.reserveLink {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--s-brass-text);
+  color: var(--s-ink);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.reserveLink:hover {
+  background: var(--s-ink);
+  border-color: var(--s-ink);
+  color: var(--s-cream);
+}
+
+.reserveLink:focus-visible {
+  outline: 2px solid var(--s-brass-text);
+  outline-offset: 2px;
+}
+
+/* Full-height blush index drawer */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--s-cream);
+  color: var(--s-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: clip-path 520ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.drawerOpen {
+  clip-path: inset(0 0 0% 0);
+  pointer-events: auto;
+}
+
+.drawerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--s-rule);
+  padding-bottom: 1rem;
+}
+
+.drawerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.drawerItem {
+  border-bottom: 1px solid var(--s-rule);
+}
+
+.drawerLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: clamp(0.9rem, 2.5vh, 1.5rem) 0;
+  font-family: var(--s-display);
+  font-size: clamp(2.1rem, 6vw, 4.2rem);
+  font-weight: 400;
+  color: var(--s-ink);
+  text-decoration: none;
+  transition: color 200ms ease, transform 240ms ease;
+}
+
+.drawerLink:hover {
+  color: var(--s-brass-text);
+  transform: translateX(8px);
+}
+
+.drawerNum {
+  font-family: var(--s-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--s-brass-text);
+}
+
+.drawerFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  font-size: 0.85rem;
+  color: var(--s-taupe);
+}
+
+/* ---------- Scissors-Line Section Cut Divider ---------- */
+.cutDivider {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--s-brass-text);
+}
+
+.cutLine {
+  flex: 1;
+  height: 1px;
+  border-top: 1px dashed rgba(116, 83, 27, 0.5);
+  transform-origin: left center;
+}
+
+.cutLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Hero: Mirror Before/After Mask Reveal ---------- */
+.hero {
+  position: relative;
+  padding: 4.9rem clamp(1rem, 3vw, 2.5rem) 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  --mx: 52%;
+  --my: 44%;
+}
+
+.heroIssueRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--s-taupe);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--s-rule);
+}
+
+.masthead {
+  font-family: var(--s-display);
+  font-size: clamp(3.6rem, 12.2vw, 9.6rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  margin: 0.85rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.08em 0.22em;
+  color: var(--s-ink);
+}
+
+.mastheadItalic {
+  font-style: italic;
+  font-size: 0.62em;
+  color: var(--s-brass-text);
+}
+
+.heroGrid {
+  margin-top: clamp(1.25rem, 2.4vw, 2rem);
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 3.5rem;
+  }
+}
+
+.mirrorStage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(116, 83, 27, 0.45);
+  background: #e5d6d1;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+@media (max-width: 639px) {
+  .mirrorStage {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.mirrorBefore {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  filter: grayscale(0.68) sepia(0.18) brightness(0.92) contrast(0.94);
+}
+
+.mirrorAfterWrap {
+  position: absolute;
+  inset: 0;
+  clip-path: ellipse(22% 38% at var(--mx) var(--my));
+  will-change: clip-path;
+}
+
+@media (max-width: 639px) {
+  .mirrorAfterWrap {
+    clip-path: inset(0 0 0 var(--mx));
+  }
+}
+
+.mirrorAfter {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(1.08);
+}
+
+/* Crisp brass mirror oval frame following cursor on desktop */
+.mirrorRing {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: 44%;
+  height: 76%;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid var(--s-brass);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px rgba(250, 245, 243, 0.28);
+  pointer-events: none;
+  z-index: 3;
+}
+
+@media (max-width: 639px) {
+  .mirrorRing {
+    display: none;
+  }
+}
+
+.mirrorEdgeBar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .mirrorEdgeBar {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--mx);
+    width: 2px;
+    background: var(--s-brass);
+    z-index: 3;
+    pointer-events: none;
+  }
+}
+
+.mirrorBadgeLeft,
+.mirrorBadgeRight {
+  position: absolute;
+  bottom: 0.85rem;
+  z-index: 4;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: rgba(28, 21, 24, 0.82);
+  color: var(--s-cream);
+  pointer-events: none;
+}
+
+.mirrorBadgeLeft {
+  left: 0.85rem;
+}
+
+.mirrorBadgeRight {
+  right: 0.85rem;
+}
+
+.heroAside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.sliderBox {
+  border-top: 1px solid var(--s-rule);
+  padding-top: 0.9rem;
+}
+
+.sliderCaption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--s-taupe);
+  margin-bottom: 0.4rem;
+}
+
+.brassSlider {
+  width: 100%;
+  accent-color: var(--s-brass-text);
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.editorialLead {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--s-ink);
+  margin: 0;
+}
+
+.captionList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--s-rule);
+}
+
+.captionItem {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--s-rule);
+  font-size: 0.84rem;
+  color: var(--s-taupe);
+}
+
+.captionItem b {
+  font-weight: 600;
+  color: var(--s-ink);
+  margin-right: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  background: var(--s-ink);
+  color: var(--s-cream);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--s-ink);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.primaryBtn:hover {
+  background: var(--s-brass-text);
+  border-color: var(--s-brass-text);
+  color: var(--s-cream);
+}
+
+.primaryBtn:focus-visible {
+  outline: 2px solid var(--s-brass-text);
+  outline-offset: 2px;
+}
+
+/* ---------- Magazine Sections Common ---------- */
+.section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 3vw, 2.5rem);
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--s-brass-text);
+  margin: 0;
+}
+
+.h2 {
+  font-family: var(--s-display);
+  font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+  font-weight: 400;
+  line-height: 0.96;
+  margin: 0.4rem 0 0;
+  color: var(--s-ink);
+}
+
+.h2 i {
+  font-style: italic;
+  color: var(--s-brass-text);
+}
+
+/* ---------- Interactive Magazine Index (Services) ---------- */
+.indexList {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--s-ink);
+}
+
+.indexRow {
+  border-bottom: 1px solid var(--s-rule);
+}
+
+.indexTrigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.8rem 1fr auto auto;
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+  padding: 1.5rem 0.25rem;
+  background: transparent;
+  border: 0;
+  color: var(--s-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.indexTrigger:focus-visible {
+  outline: 2px solid var(--s-brass-text);
+  outline-offset: -2px;
+}
+
+.idxNum {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--s-brass-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.idxTitle {
+  font-family: var(--s-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.idxPrice {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--s-taupe);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.idxSign {
+  font-family: var(--s-display);
+  font-size: 1.6rem;
+  color: var(--s-brass-text);
+  width: 1.25rem;
+  text-align: center;
+}
+
+.idxPanel {
+  display: grid;
+  gap: 2rem;
+  padding: 0 0 2rem;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .idxPanel {
+    grid-template-columns: 260px 1fr;
+    padding-left: 4.05rem;
+  }
+}
+
+.idxPhoto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--s-rule);
+}
+
+.idxItems {
+  list-style: none;
+  margin: 1.2rem 0 1.4rem;
+  padding: 0;
+  border-top: 1px solid var(--s-rule);
+}
+
+.idxItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dotted var(--s-rule);
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.idxItemMeta {
+  color: var(--s-taupe);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* ---------- Lookbook Strip ---------- */
+.lookTrack {
+  margin-top: 2.2rem;
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+  cursor: grab;
+}
+
+.lookTrack:active {
+  cursor: grabbing;
+}
+
+.lookFigure {
+  flex: 0 0 min(320px, 78vw);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.lookFrame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--s-rule);
+  background: var(--s-cream);
+}
+
+.lookCap {
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--s-taupe);
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+}
+
+.lookCap span {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--s-brass-text);
+  white-space: nowrap;
+}
+
+/* ---------- Sticky Bridal Spread ---------- */
+.bridalSection {
+  background: var(--s-cream);
+  border-top: 1px solid var(--s-rule);
+  border-bottom: 1px solid var(--s-rule);
+}
+
+.bridalGrid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .bridalGrid {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 4.5rem;
+  }
+}
+
+.bridalVisual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--s-brass);
+  max-width: 480px;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .bridalVisual {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.bridalLayer {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 600ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.bridalStepList {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.bridalStep {
+  padding: 1.8rem 0;
+  border-top: 1px solid var(--s-rule);
+  cursor: pointer;
+}
+
+.bridalStepBtn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  color: inherit;
+}
+
+.bridalStepBtn:focus-visible {
+  outline: 2px solid var(--s-brass-text);
+  outline-offset: 4px;
+}
+
+.swatchDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.55rem;
+  vertical-align: middle;
+}
+
+/* ---------- Stylists Folio ---------- */
+.stylistGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .stylistGrid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+.leadStylist {
+  display: grid;
+  gap: 1.5rem;
+  background: var(--s-cream);
+  border: 1px solid var(--s-rule);
+}
+
+@media (min-width: 600px) {
+  .leadStylist {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.stylistPhoto {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.stylistBody {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stylistName {
+  font-family: var(--s-display);
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0.25rem 0 0;
+}
+
+.stylistNote {
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--s-taupe);
+  margin: 0.6rem 0 0;
+}
+
+.stylistStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stylistItem {
+  padding: 1.5rem;
+  border-left: 2px solid var(--s-brass);
+  background: var(--s-cream);
+  border-top: 1px solid var(--s-rule);
+  border-right: 1px solid var(--s-rule);
+  border-bottom: 1px solid var(--s-rule);
+}
+
+/* ---------- 4-Step Booking Ticket ---------- */
+.bookGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 960px) {
+  .bookGrid {
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+.stepHead {
+  font-family: var(--s-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 1.8rem 0 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--s-rule);
+}
+
+.stepHead:first-child {
+  margin-top: 0;
+}
+
+.chipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  background: var(--s-cream);
+  border: 1px solid var(--s-rule);
+  color: var(--s-ink);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--s-brass-text);
+  outline-offset: 2px;
+}
+
+.chipActive {
+  background: var(--s-ink);
+  border-color: var(--s-ink);
+  color: var(--s-cream);
+}
+
+.formRow {
+  display: grid;
+  gap: 0.9rem;
+}
+
+@media (min-width: 600px) {
+  .formRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.textInput {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.9rem;
+  background: var(--s-cream);
+  border: 1px solid var(--s-rule);
+  color: var(--s-ink);
+  font-family: var(--s-body);
+  font-size: 0.95rem;
+}
+
+.textInput:focus-visible {
+  outline: 2px solid var(--s-brass-text);
+  outline-offset: 1px;
+}
+
+.ticket {
+  background: var(--s-cream);
+  border: 1px solid var(--s-ink);
+  padding: 1.75rem;
+}
+
+@media (min-width: 960px) {
+  .ticket {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.ticketList {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0.85rem 0;
+  border-top: 1px dashed var(--s-rule);
+  border-bottom: 1px dashed var(--s-rule);
+}
+
+.ticketItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticketTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--s-display);
+  font-size: 1.8rem;
+  margin: 0.75rem 0 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.consentLabel {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--s-taupe);
+  margin: 0.9rem 0 1.2rem;
+  cursor: pointer;
+}
+
+.consentLabel input {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15rem;
+  accent-color: var(--s-ink);
+  flex-shrink: 0;
+}
+
+.errorText {
+  font-size: 0.8rem;
+  color: #8b2029;
+  margin: 0 0 0.85rem;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--s-ink);
+  background: var(--s-cream);
+  padding: 4rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
+}
+
+.footerMast {
+  font-family: var(--s-display);
+  font-size: clamp(3rem, 11vw, 9rem);
+  font-weight: 400;
+  line-height: 0.88;
+  margin: 0;
+  color: var(--s-ink);
+}
+
+.footerMast i {
+  font-style: italic;
+  color: var(--s-brass-text);
+}
+
+.footerGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.8rem;
+  font-size: 0.9rem;
+  color: var(--s-taupe);
+}
+
+@media (min-width: 768px) {
+  .footerGrid {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+}
+
+.footerLink {
+  color: var(--s-ink);
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: var(--s-brass-text);
+}
+
+.footerNote {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--s-rule);
+  font-size: 0.76rem;
+  color: var(--s-taupe);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .bridalLayer {
+    transition: none;
+  }
+}

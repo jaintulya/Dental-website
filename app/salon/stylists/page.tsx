@@ -1,142 +1,106 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Check, Sparkles, Sun } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { SALON_DATA } from '@/data/salon';
 
 export const metadata: Metadata = {
-  title: 'Our Stylists | Aura Beauty Atelier',
+  title: 'Senior Stylists & Directors',
   description:
-    'Meet our colour directors, bridal makeup artists, and holistic skin specialists on Sindhu Bhavan Road.',
+    'Meet Creative Director Zoya Merchant, Senior Colour Director Tara Sengupta, and Editorial Bridal Architect Devansh Kapoor at Kajri Hair House, Sample District.',
 };
-
-const ATELIER_STANDARDS = [
-  {
-    title: 'North-Facing Daylight Mirrors',
-    detail:
-      'Zero harsh warm orange bulb tricks — hair dimensional colour and bridal foundations are matched in true diffused daylight.',
-  },
-  {
-    title: 'Ammonia-Free Botanical Colour',
-    detail:
-      'Low-odor glosses, bond-multiplying treatments, and botanical scalp balms protect Indian hair lipid barrier over long wear.',
-  },
-  {
-    title: 'Hospital-Grade Brush & Comb Hygiene',
-    detail:
-      'Every facial stainless instrument and styling comb runs through autoclave/UV sanitization before each client chair sitting.',
-  },
-];
 
 export default function SalonStylistsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-6 border-b border-[#23171B]/15 pb-10 lg:flex-row lg:items-end">
-        <div>
-          <p className="text-[11px] font-semibold tracking-[0.22em] text-[#9C6B4E] uppercase">
-            02 / Creative Artists
+    <div className="bg-[#F2E7E4] text-[#1C1518]">
+      {/* Masthead */}
+      <section className="pt-12 pb-10 md:pt-16 md:pb-14 border-b border-[#1C1518]/15">
+        <div className="max-w-[1380px] mx-auto px-6 lg:px-10">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#74531B] font-medium mb-3">
+            The Curators · 14/B Gulmohar Court
           </p>
-          <h1 className="mt-2 font-[family-name:var(--font-salon-serif)] text-5xl text-[#23171B] sm:text-6xl">
-            The Atelier Specialists
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#23171B]/75">
-            Every chair appointment opens with a quiet 15-minute texture, scalp,
-            or skin-barrier diagnostic before mixing formulas or lifting scissors.
-          </p>
-        </div>
-        <Link
-          href="/salon/booking"
-          className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[#23171B] px-6 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#9C6B4E]"
-        >
-          <Sparkles size={13} />
-          <span>Request Consultation</span>
-        </Link>
-      </div>
-
-      {/* Specialists Grid */}
-      <div className="mt-12 grid gap-10 md:grid-cols-3">
-        {SALON_DATA.stylists.map((stylist) => (
-          <article key={stylist.id} className="group flex flex-col">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border border-[#23171B]/12 bg-[#EFE5DC]">
-              <Image
-                src={stylist.image}
-                alt={stylist.imageAlt}
-                fill
-                sizes="(max-width: 768px) 92vw, 30vw"
-                className="object-cover object-top transition duration-500 group-hover:scale-105"
-              />
-            </div>
-            <h2 className="mt-5 font-[family-name:var(--font-salon-serif)] text-3xl text-[#23171B]">
-              {stylist.name}
-            </h2>
-            <p className="text-xs font-bold tracking-[0.16em] text-[#9C6B4E] uppercase">
-              {stylist.title}
-            </p>
-            <p className="mt-1 text-xs text-[#23171B]/65">
-              {stylist.specialty} · {stylist.experience}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#23171B]/75">
-              {stylist.bio}
-            </p>
-            <Link
-              href="/salon/booking"
-              className="mt-5 inline-flex min-h-[42px] w-fit items-center rounded-full border border-[#23171B]/25 px-5 py-2 text-xs font-semibold tracking-wider text-[#23171B] uppercase hover:bg-[#23171B] hover:text-white"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <h1
+              className="lg:col-span-7 text-[clamp(2.5rem,4.8vw,4.2rem)] leading-[1.02] tracking-[-0.02em] text-[#1C1518]"
+              style={{ fontFamily: 'var(--font-salon-serif), Georgia, serif' }}
             >
-              Book With {stylist.name.split(' ')[0]}
-            </Link>
+              Three directors, <span className="italic font-normal">one quiet standard.</span>
+            </h1>
+            <p className="lg:col-span-5 text-[15px] leading-[1.7] text-[#5C5052] max-w-[46ch]">
+              At Kajri Hair House, you never sit with an unnamed junior rotation. Every guest is
+              personally diagnosed and finished by a senior director.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial Profiles */}
+      <section className="max-w-[1380px] mx-auto px-6 lg:px-10 py-14 md:py-20 divide-y divide-[#1C1518]/15">
+        {SALON_DATA.stylists.map((stylist, idx) => (
+          <article
+            key={stylist.id}
+            className="py-12 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+          >
+            {/* Portrait Frame */}
+            <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+              <div className="relative aspect-[3/4] overflow-hidden bg-[#FAF5F3] border border-[#1C1518]/15">
+                <Image
+                  src={stylist.image}
+                  alt={stylist.imageAlt}
+                  fill
+                  preload={idx === 0}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+
+            {/* Bio & Booking */}
+            <div className={`lg:col-span-7 space-y-6 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+              <div className="flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.2em]">
+                <span className="text-[#74531B] font-medium">0{idx + 1} · {stylist.title}</span>
+                <span className="text-[#5C5052]">{stylist.experience}</span>
+              </div>
+
+              <h2
+                className="text-[clamp(2.2rem,3.6vw,3.3rem)] leading-[1.05] text-[#1C1518]"
+                style={{ fontFamily: 'var(--font-salon-serif), Georgia, serif' }}
+              >
+                {stylist.name}
+              </h2>
+
+              <p className="text-[16px] leading-[1.75] text-[#5C5052] max-w-[56ch]">
+                {stylist.bio}
+              </p>
+
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-5 border-y border-[#1C1518]/14 text-[14px]">
+                <div className="space-y-1">
+                  <dt className="text-[10px] uppercase tracking-[0.2em] text-[#74531B] font-medium">
+                    Primary Discipline
+                  </dt>
+                  <dd className="text-[#1C1518] font-medium">{stylist.specialty}</dd>
+                </div>
+                <div className="space-y-1">
+                  <dt className="text-[10px] uppercase tracking-[0.2em] text-[#74531B] font-medium">
+                    Signature Finish
+                  </dt>
+                  <dd className="text-[#1C1518]">{stylist.signatureWork}</dd>
+                </div>
+              </dl>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <span className="text-[13px] text-[#5C5052]">{stylist.availability}</span>
+                <Link
+                  href={`/salon/booking?stylist=${stylist.id}`}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#74531B] text-[#F2E7E4] text-[12px] uppercase tracking-[0.2em] font-medium hover:bg-[#1C1518] transition-colors"
+                >
+                  Reserve with {stylist.name.split(' ')[0]}
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
           </article>
         ))}
-      </div>
-
-      {/* Craft Standards & Bridal Suite */}
-      <section className="mt-20 grid gap-10 border-t border-[#23171B]/15 pt-16 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
-          <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#9C6B4E] uppercase">
-            <Sun size={14} />
-            <span>Studio Chair Philosophy</span>
-          </p>
-          <h2 className="mt-2 font-[family-name:var(--font-salon-serif)] text-4xl text-[#23171B] sm:text-5xl">
-            Why our chairs never rush your timing.
-          </h2>
-          <div className="mt-8 space-y-4">
-            {ATELIER_STANDARDS.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-[#23171B]/12 bg-white p-5"
-              >
-                <p className="flex items-center gap-2 text-sm font-semibold text-[#23171B]">
-                  <Check size={15} className="text-[#9C6B4E]" />
-                  <span>{item.title}</span>
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#23171B]/75">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="lg:col-span-6">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#23171B]/12 bg-[#EFE5DC]">
-            <Image
-              src="/assets/salon/hair-atelier.jpg"
-              alt="Sunlit limestone styling suite with fluted wood chairs"
-              fill
-              sizes="(max-width: 1024px) 92vw, 46vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="mt-5 rounded-xl bg-[#EFE5DC] p-6">
-            <p className="text-xs font-bold tracking-[0.16em] text-[#9C6B4E] uppercase">
-              Private Bridal Morning Suite
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#23171B]/80">
-              Brides reserving weekend sittings receive private courtyard-facing
-              suite access, herbal refreshments for accompanying family, and a
-              full dupatta & jewellery pinning trial two weeks ahead.
-            </p>
-          </div>
-        </div>
       </section>
     </div>
   );

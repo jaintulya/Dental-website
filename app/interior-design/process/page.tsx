@@ -1,131 +1,115 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Check, Layers } from 'lucide-react';
-import { INTERIORS_DATA } from '@/data/interiors';
+import { ArrowUpRight } from 'lucide-react';
+import { PROCESS_PHASES, STUDIO_TEAM } from '@/data/interior-design';
 
 export const metadata: Metadata = {
-  title: 'Design Process | Aura Interiors',
+  title: 'Turnkey Process',
   description:
-    'Our transparent five-phase delivery cadence from initial laser survey to final handover.',
+    'Five-phase architectural interior workflow from laser site survey and physical material trays to fixed-BOQ execution and key handover.',
 };
 
-const MILESTONE_ARTIFACTS = [
-  {
-    phase: 'Pre-Construction & Concept',
-    items: [
-      'Laser-accurate as-built floor plans & wall demolition diagrams',
-      'Sunlight & glare studies paired with physical travertine & timber boards',
-      '100% Itemized Preliminary Bill of Quantities (BOQ) before demo begins',
-    ],
-  },
-  {
-    phase: 'Working Drawings & Site Craft',
-    items: [
-      'Electrical loop, switching scene & VRV AC diffuser ceiling coordinates',
-      '1:1 Joinery hardware schedules & factory-finished wardrobe elevations',
-      'Weekly photographed supervision reports shared over WhatsApp for outstation owners',
-    ],
-  },
-];
-
-export default function InteriorProcessPage() {
+export default function InteriorDesignProcessPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="grid gap-10 border-b border-[#1F1B18]/15 pb-12 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#A65338] uppercase">
-            03 / Studio Method
+    <div className="bg-[#E6DFD3] text-[#1E1B18]">
+      <section className="border-b border-[#1E1B18]/15 bg-[#F0EBE1] px-6 py-16 sm:px-10 lg:px-14 lg:py-22">
+        <div className="mx-auto max-w-[1320px]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8A3923]">
+            04 · Studio Process
           </p>
-          <h1 className="mt-3 font-[family-name:var(--font-interiors-serif)] text-[clamp(2.2rem,4.5vw,3.5rem)] leading-tight text-[#1F1B18]">
-            Five Phases from Brief to Key Handover
+          <h1 className="mt-3 max-w-[16ch] font-[family-name:var(--font-interior-display)] text-[clamp(2.6rem,4.8vw,4.4rem)] leading-[1.03] text-[#1E1B18]">
+            Five phases from plumbline to key handover.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#6B625A]">
-            Predictable residential architecture relies on disciplined upfront
-            drawing engineering — avoiding mid-site changes, budget surprises,
-            or idle contractor delays.
+          <p className="mt-5 max-w-[60ch] text-[16px] leading-[1.75] text-[#5A534C]">
+            We separate design, BOQ lock-in, and site execution into five transparent gates so you
+            know what is being built, what it costs, and who signs off every week.
           </p>
         </div>
+      </section>
 
-        <div className="relative aspect-[16/10] overflow-hidden border border-[#1F1B18]/12 bg-[#E7E0D7] lg:col-span-6">
-          <Image
-            src="/assets/interior-design/kitchen-timber.jpg"
-            alt="Minimalist finished wood and stone kitchen executed by Aura Interiors"
-            fill
-            sizes="(max-width: 1024px) 92vw, 48vw"
-            className="object-cover"
-          />
+      <section className="border-b border-[#1E1B18]/15 px-6 py-16 sm:px-10 lg:px-14 lg:py-22">
+        <div className="mx-auto max-w-[1320px]">
+          <ol className="divide-y divide-[#1E1B18]/15 border-y border-[#1E1B18]/15">
+            {PROCESS_PHASES.map((phase) => (
+              <li
+                key={phase.indexNo}
+                className="grid gap-6 py-10 lg:grid-cols-12 lg:items-start"
+              >
+                <div className="lg:col-span-4">
+                  <p className="tabular-nums text-[12px] font-semibold uppercase tracking-[0.22em] text-[#8A3923]">
+                    Phase {phase.indexNo} · {phase.duration}
+                  </p>
+                  <p className="mt-2 text-[13px] text-[#5A534C]">
+                    Accountable Lead: <span className="font-medium text-[#1E1B18]">{phase.lead}</span>
+                  </p>
+                </div>
+
+                <div className="lg:col-span-8">
+                  <h2 className="font-[family-name:var(--font-interior-display)] text-[36px] leading-[1.08] text-[#1E1B18]">
+                    {phase.title}
+                  </h2>
+                  <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.75] text-[#5A534C]">
+                    {phase.summary}
+                  </p>
+                  <div className="mt-5 grid gap-2.5 sm:grid-cols-3">
+                    {phase.outputs.map((output) => (
+                      <div
+                        key={output}
+                        className="border border-[#1E1B18]/15 bg-[#F0EBE1] p-4 text-[13px] leading-snug text-[#1E1B18]"
+                      >
+                        {output}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
+      </section>
 
-      {/* 5 Phases */}
-      <div className="mt-10 divide-y divide-[#1F1B18]/15 border-b border-[#1F1B18]/15">
-        {INTERIORS_DATA.processPhases.map((phase) => (
-          <div
-            key={phase.num}
-            className="grid gap-4 py-7 sm:grid-cols-12 sm:items-start"
-          >
-            <div className="sm:col-span-3">
-              <span className="font-[family-name:var(--font-interiors-serif)] text-5xl text-[#A65338] tabular-nums">
-                {phase.num}
-              </span>
-              <p className="mt-1 text-xs font-semibold tracking-wider text-[#5C6B5B] uppercase">
-                {phase.duration}
-              </p>
-            </div>
-            <div className="sm:col-span-9">
-              <h2 className="font-[family-name:var(--font-interiors-serif)] text-3xl text-[#1F1B18]">
-                {phase.title}
-              </h2>
-              <p className="mt-2 text-base leading-relaxed text-[#6B625A]">
-                {phase.summary}
-              </p>
-            </div>
+      {/* Studio Leadership */}
+      <section className="bg-[#F0EBE1] px-6 py-16 sm:px-10 lg:px-14 lg:py-22">
+        <div className="mx-auto max-w-[1320px]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8A3923]">
+            Studio Leadership
+          </p>
+          <h2 className="mt-3 font-[family-name:var(--font-interior-display)] text-[clamp(2.2rem,3.4vw,3.2rem)] leading-[1.08] text-[#1E1B18]">
+            The principals overseeing your site.
+          </h2>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {STUDIO_TEAM.map((member) => (
+              <div
+                key={member.name}
+                className="flex flex-col justify-between border border-[#1E1B18]/15 bg-[#E6DFD3] p-6"
+              >
+                <div>
+                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8A3923]">
+                    {member.role}
+                  </p>
+                  <h3 className="mt-2 font-[family-name:var(--font-interior-display)] text-[32px] leading-[1.1] text-[#1E1B18]">
+                    {member.name}
+                  </h3>
+                  <p className="mt-1.5 text-[12px] font-medium text-[#5A534C]">
+                    {member.credential}
+                  </p>
+                  <p className="mt-4 text-[14px] leading-[1.7] text-[#5A534C]">{member.note}</p>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      {/* Milestone Deliverables */}
-      <section className="mt-16">
-        <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#A65338] uppercase">
-          <Layers size={14} aria-hidden="true" />
-          <span>Documentation &amp; Site Governance</span>
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-interiors-serif)] text-4xl text-[#1F1B18]">
-          Tangible Deliverables You Keep
-        </h2>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {MILESTONE_ARTIFACTS.map((group) => (
-            <div
-              key={group.phase}
-              className="border border-[#1F1B18]/12 bg-[#FAF8F5] p-7"
+          <div className="mt-12">
+            <Link
+              href="/interior-design/contact"
+              className="inline-flex min-h-[48px] items-center gap-2 bg-[#8A3923] px-6 py-3 text-[12px] font-medium uppercase tracking-[0.16em] text-[#F0EBE1] transition-colors hover:bg-[#732F1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B18]"
             >
-              <h3 className="font-[family-name:var(--font-interiors-serif)] text-2xl text-[#1F1B18]">
-                {group.phase}
-              </h3>
-              <ul className="mt-4 space-y-3 border-t border-[#1F1B18]/10 pt-4 text-sm text-[#1F1B18]">
-                {group.items.map((it) => (
-                  <li key={it} className="flex items-start gap-2.5">
-                    <Check
-                      size={15}
-                      className="mt-1 shrink-0 text-[#A65338]"
-                      aria-hidden="true"
-                    />
-                    <span>{it}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+              <span>Book a Shankar Nagar Walkthrough</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-
-        <Link
-          href="/interior-design/contact"
-          className="mt-10 inline-flex min-h-[46px] items-center bg-[#A65338] px-7 py-3 text-xs font-semibold tracking-wider text-[#FAF8F5] uppercase transition hover:bg-[#8B432B]"
-        >
-          Book Phase 01 Consultation →
-        </Link>
       </section>
     </div>
   );

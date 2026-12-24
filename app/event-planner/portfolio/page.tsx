@@ -1,80 +1,36 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
-import { MapPin, Users } from 'lucide-react';
-import { EVENT_PLANNER_DATA } from '@/data/event-planner';
+import { PortfolioArchive } from '@/components/event-planner/PortfolioArchive';
+import { ZAROKAAR_BRAND } from '@/data/event-planner';
 
 export const metadata: Metadata = {
-  title: 'Celebration Portfolio | Utsav Events & Weddings, Bhopal',
+  title: 'Celebration Monographs',
   description:
-    'Explore real weddings, Sangeet stages, corporate galas, and candlelit celebrations delivered across Bhopal, Indore, and Madhya Pradesh.',
+    'Selected heritage weddings, Sangeet gala productions, intimate Chanderi tablescapes, and executive corporate banquets produced by Zarokaar Celebrations, Bhopal.',
 };
 
-export default function EventPortfolioPage() {
+export default function PortfolioPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#C59B43]/35 pb-8 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-[11px] font-semibold tracking-[0.22em] text-[#8C2332] uppercase">
-            02 / Celebration Archive
+    <div className="bg-[#FBF7F0]">
+      {/* Royal Burgundy Header Band */}
+      <section className="border-b border-[#D4A84F]/25 bg-[#220C10] py-16 text-[#FAF3E8] sm:py-22">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <p className="text-[11px] font-semibold tracking-[0.26em] text-[#D4A84F] uppercase">
+            {ZAROKAAR_BRAND.seasonDocket}
           </p>
-          <h1 className="mt-2 font-[family-name:var(--font-events-display)] text-[clamp(2rem,4vw,3.25rem)] leading-tight text-[#231B17]">
-            Real Weddings &amp; Galas Delivered
+          <h1 className="mt-4 font-[family-name:var(--font-events-display)] text-[clamp(2.25rem,4.5vw,3.8rem)] leading-[1.06] text-[#FAF3E8]">
+            Celebration Monographs
           </h1>
-          <p className="mt-3 max-w-[60ch] text-base text-[#73645A]">
-            Every celebration below is tagged with its venue, city, and guest
-            count so you can gauge scale and styling firsthand.
+          <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.78] text-[#D7C3C6]">
+            Each commission is documented with its host heritage property, guest
+            scale, floral and lighting specification, and multi-event run-of-show.
           </p>
         </div>
-        <Link
-          href="/event-planner/contact"
-          className="inline-flex min-h-[44px] w-fit items-center bg-[#8C2332] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#FCF9F4] uppercase transition hover:bg-[#231B17]"
-        >
-          Plan a Similar Event
-        </Link>
-      </div>
+      </section>
 
-      <div className="mt-12 grid gap-8 md:grid-cols-2">
-        {EVENT_PLANNER_DATA.portfolio.map((item) => (
-          <figure
-            key={item.id}
-            className="overflow-hidden border border-[#C59B43]/35 bg-white"
-          >
-            <div className="relative aspect-[16/10] bg-[#F3ECE1]">
-              <Image
-                src={item.image}
-                alt={item.imageAlt}
-                fill
-                sizes="(max-width: 768px) 94vw, 46vw"
-                className="object-cover"
-              />
-              <span className="absolute top-3 left-3 bg-[#231B17]/85 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#E6C97E] uppercase">
-                {item.category}
-              </span>
-            </div>
-            <figcaption className="p-6">
-              <div className="flex flex-wrap items-center gap-4 border-b border-[#C59B43]/25 pb-3 text-xs font-semibold">
-                <span className="inline-flex items-center gap-1.5 text-[#8C2332]">
-                  <MapPin size={13} aria-hidden="true" />
-                  <span>
-                    {item.venue}, {item.city}
-                  </span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[#73645A]">
-                  <Users size={13} aria-hidden="true" />
-                  <span>{item.guestCount}</span>
-                </span>
-              </div>
-              <h2 className="mt-3.5 font-[family-name:var(--font-events-display)] text-2xl text-[#231B17]">
-                {item.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#73645A]">
-                {item.scope}
-              </p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      {/* Filterable Archive */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+        <PortfolioArchive />
+      </section>
     </div>
   );
 }

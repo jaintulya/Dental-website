@@ -1,304 +1,309 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { MotionConfig } from 'framer-motion';
-import {
-  Clock,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-  X,
-} from 'lucide-react';
-import { siteConfig } from '@/data/site';
+import { Calendar, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { dentistClinic } from '@/data/dentist';
 import { buildWhatsAppLink } from '@/lib/demo-whatsapp';
+import { BookingDrawer } from './BookingDrawer';
+import { DentalBookingProvider, useDentalBooking } from './DentalBookingContext';
 
-const DENTAL_NAV = [
-  { label: 'Treatments', href: '#treatments' },
-  { label: 'Before & After', href: '#results' },
-  { label: 'Doctors', href: '#doctors' },
-  { label: 'Clinic', href: '#clinic' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'Location', href: '#location' },
+const NAV_ITEMS = [
+  { label: 'Overview', href: '/dentist', match: 'exact' as const },
+  { label: 'Treatments', href: '/dentist/treatments', match: 'prefix' as const },
+  { label: 'Cases', href: '/dentist#cases', match: 'hash' as const },
+  { label: 'Doctors', href: '/dentist#doctors', match: 'hash' as const },
+  { label: 'Visit', href: '/dentist#visit', match: 'hash' as const },
 ];
 
-export const DENTAL_ADDRESS =
-  '204 Titanium Heights, Satellite Road, Satellite, Ahmedabad 380015';
+function DentalShellInner({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const { openBooking } = useDentalBooking();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-export function DentalShell({ children }: { children: React.ReactNode }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const whatsappHref = buildWhatsAppLink(
-    siteConfig.contact.whatsappNumber,
-    siteConfig.contact.whatsappMessage,
+  const quickWhatsApp = buildWhatsAppLink(
+    dentistClinic.whatsappNumber,
+    `Hello ${dentistClinic.brand}, I would like to enquire about an appointment at Navrangpura, Ahmedabad.`,
   );
 
+  function isNavActive(href: string, match: 'exact' | 'prefix' | 'hash') {
+    if (match === 'exact') return pathname === href;
+    if (match === 'prefix') return pathname.startsWith(href);
+    return false;
+  }
+
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-clip bg-[#FBF9F5] font-[family-name:var(--font-dental-body)] text-[#182625] selection:bg-[#0F6B5E] selection:text-white">
-        {/* Utility Strip */}
-        <div className="border-b border-[#182625]/10 bg-[#F2EFE8] text-xs text-[#5A6B68]">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#182625]">
-                <MapPin
-                  size={13}
-                  className="text-[#0F6B5E]"
-                  aria-hidden="true"
-                />
-                <span>Satellite, Ahmedabad</span>
-              </span>
-              <span className="hidden items-center gap-1.5 sm:inline-flex">
-                <Clock
-                  size={13}
-                  className="text-[#0F6B5E]"
-                  aria-hidden="true"
-                />
-                <span>{siteConfig.clinic.hoursShort}</span>
-              </span>
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="hidden items-center gap-1.5 text-[#0F6B5E] md:inline-flex">
-                <ShieldCheck size={13} aria-hidden="true" />
-                <span className="font-medium">
-                  Class-B Autoclave Sterilised
-                </span>
-              </span>
-              <a
-                href={siteConfig.contact.phoneHref}
-                className="font-semibold text-[#182625] transition hover:text-[#0F6B5E]"
-              >
-                {siteConfig.contact.phoneDisplay}
-              </a>
-            </div>
-          </div>
-        </div>
+    <div className="min-h-screen bg-[#F4F7F5] font-[family-name:var(--font-dental-body)] text-[#0D241E] selection:bg-[#0D241E] selection:text-[#F4F7F5]">
+      <a
+        href="#dentist-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#0D241E] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#F4F7F5]"
+      >
+        Skip to main content
+      </a>
 
-        {/* Clean Clinical Navbar */}
-        <header className="sticky top-0 z-40 border-b border-[#182625]/10 bg-[#FBF9F5]/95 backdrop-blur-md">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-            <Link href="/dentist" className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F6B5E] font-[family-name:var(--font-dental-display)] text-lg font-semibold text-white">
-                {siteConfig.clinic.shortMark}
-              </span>
-              <div>
-                <span className="block font-[family-name:var(--font-dental-display)] text-lg font-semibold leading-tight tracking-tight text-[#182625]">
-                  {siteConfig.clinic.name}
-                </span>
-                <span className="block text-[11px] font-medium text-[#5A6B68]">
-                  Family & Cosmetic Dentistry
-                </span>
-              </div>
-            </Link>
-
-            <nav
-              aria-label="Dental primary navigation"
-              className="hidden items-center gap-6 lg:flex"
+      {/* Standalone Architectural Top Bar */}
+      <header className="sticky top-0 z-40 border-b border-[#CCD6D1] bg-[#F4F7F5]/95 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+          <Link
+            href="/dentist"
+            className="group inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#135E4B]"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 items-center justify-center border border-[#0D241E] bg-[#0D241E] font-[family-name:var(--font-dental-display)] text-sm font-semibold tracking-[-0.03em] text-[#F4F7F5] transition-colors group-hover:border-[#135E4B] group-hover:bg-[#135E4B]"
             >
-              {DENTAL_NAV.map((item) => (
-                <a
+              {dentistClinic.monogram}
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="font-[family-name:var(--font-dental-display)] text-[17px] font-semibold tracking-[-0.02em] text-[#0D241E]">
+                {dentistClinic.brand}
+              </span>
+              <span className="font-[family-name:var(--font-dental-mono)] text-[10px] uppercase tracking-[0.14em] text-[#425A53]">
+                Navrangpura · Ahmedabad
+              </span>
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Mint & Enamel primary navigation"
+            className="hidden items-center gap-7 lg:flex"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = isNavActive(item.href, item.match);
+              return (
+                <Link
                   key={item.href}
                   href={item.href}
-                  className="text-sm font-medium text-[#5A6B68] transition hover:text-[#0F6B5E]"
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#135E4B] ${
+                    active
+                      ? 'text-[#135E4B] after:absolute after:inset-x-0 after:-bottom-1 after:h-[2px] after:bg-[#135E4B]'
+                      : 'text-[#425A53] hover:text-[#0D241E]'
+                  }`}
                 >
                   {item.label}
-                </a>
-              ))}
-            </nav>
+                </Link>
+              );
+            })}
+          </nav>
 
-            <div className="flex items-center gap-2.5">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden min-h-[42px] items-center gap-1.5 rounded-lg border border-[#182625]/15 bg-white px-3.5 py-2 text-xs font-semibold text-[#182625] transition hover:border-[#0F6B5E] hover:text-[#0F6B5E] sm:inline-flex"
-              >
-                <MessageCircle
-                  size={15}
-                  className="text-[#0F6B5E]"
-                  aria-hidden="true"
-                />
-                <span>WhatsApp</span>
-              </a>
-              <a
-                href="#book"
-                className="hidden min-h-[42px] items-center rounded-lg bg-[#0F6B5E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0B554A] sm:inline-flex"
-              >
-                Book Check-up
-              </a>
-              <button
-                type="button"
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-expanded={mobileOpen}
-                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#182625]/15 bg-white text-[#182625] lg:hidden"
-              >
-                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            </div>
-          </div>
-
-          {mobileOpen ? (
-            <div className="border-t border-[#182625]/10 bg-[#F2EFE8] px-4 py-4 lg:hidden">
-              <nav
-                aria-label="Dental mobile navigation"
-                className="flex flex-col gap-1"
-              >
-                {DENTAL_NAV.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center justify-between border-b border-[#182625]/10 px-2 text-sm font-medium text-[#182625]"
-                  >
-                    <span>{item.label}</span>
-                    <span className="text-[#0F6B5E]">→</span>
-                  </a>
-                ))}
-                <a
-                  href="#book"
-                  onClick={() => setMobileOpen(false)}
-                  className="mt-3 flex min-h-[46px] items-center justify-center rounded-lg bg-[#0F6B5E] px-4 text-sm font-semibold text-white"
-                >
-                  Book Free Check-up
-                </a>
-              </nav>
-            </div>
-          ) : null}
-        </header>
-
-        <main>{children}</main>
-
-        {/* Footer with NAP */}
-        <footer className="border-t border-[#182625]/10 bg-[#182625] py-14 pb-28 text-[#D8DFDD] md:pb-14">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-10 md:grid-cols-12">
-              <div className="md:col-span-5">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F6B5E] font-[family-name:var(--font-dental-display)] text-lg font-semibold text-white">
-                    {siteConfig.clinic.shortMark}
-                  </span>
-                  <div>
-                    <p className="font-[family-name:var(--font-dental-display)] text-xl font-semibold text-white">
-                      {siteConfig.clinic.name}
-                    </p>
-                    <p className="text-xs text-[#9FB0AC]">
-                      {siteConfig.clinic.established}
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B9C7C4]">
-                  Gentle, painless family and cosmetic dentistry in Satellite,
-                  Ahmedabad. Transparent written treatment plans and hospital-grade
-                  Class-B autoclave sterilisation.
-                </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a
-                    href={siteConfig.contact.phoneHref}
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white transition hover:border-[#C97A5B] hover:text-[#F6D5C7]"
-                  >
-                    <Phone size={14} aria-hidden="true" />
-                    <span>{siteConfig.contact.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0F6B5E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#138172]"
-                  >
-                    <MessageCircle size={14} aria-hidden="true" />
-                    <span>WhatsApp Desk</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="md:col-span-3">
-                <h2 className="font-[family-name:var(--font-dental-display)] text-xs font-semibold tracking-[0.14em] text-[#C97A5B] uppercase">
-                  Quick Links
-                </h2>
-                <ul className="mt-4 space-y-2.5 text-sm">
-                  {DENTAL_NAV.map((item) => (
-                    <li key={item.href}>
-                      <a
-                        href={item.href}
-                        className="text-[#C8D4D1] transition hover:text-white"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="md:col-span-4">
-                <h2 className="font-[family-name:var(--font-dental-display)] text-xs font-semibold tracking-[0.14em] text-[#C97A5B] uppercase">
-                  Clinic Address & Hours
-                </h2>
-                <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-[#D8DFDD]">
-                  <MapPin
-                    size={16}
-                    className="mt-0.5 shrink-0 text-[#C97A5B]"
-                    aria-hidden="true"
-                  />
-                  <span>{DENTAL_ADDRESS}</span>
-                </p>
-                <p className="mt-3 flex items-start gap-2.5 text-sm text-[#B9C7C4]">
-                  <Clock
-                    size={16}
-                    className="mt-0.5 shrink-0 text-[#C97A5B]"
-                    aria-hidden="true"
-                  />
-                  <span>{siteConfig.clinic.hoursDetail}</span>
-                </p>
-                <a
-                  href={siteConfig.clinic.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-block text-xs font-semibold text-[#C97A5B] underline underline-offset-4 hover:text-white"
-                >
-                  Open in Google Maps →
-                </a>
-              </div>
-            </div>
-
-            <div className="mt-12 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 text-xs text-[#9FB0AC] sm:flex-row">
-              <span>
-                © 2026 {siteConfig.clinic.name} · Satellite, Ahmedabad
-              </span>
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                className="hover:text-white"
-              >
-                {siteConfig.contact.email}
-              </a>
-            </div>
-          </div>
-        </footer>
-
-        {/* Sticky Mobile Call / WhatsApp Bar */}
-        <div className="fixed right-0 bottom-0 left-0 z-50 border-t border-[#182625]/15 bg-[#FBF9F5]/95 p-2.5 backdrop-blur-md md:hidden">
-          <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
+          <div className="flex items-center gap-3">
             <a
-              href={siteConfig.contact.phoneHref}
-              className="flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[#182625]/20 bg-white px-4 text-sm font-semibold text-[#182625]"
+              href={dentistClinic.phoneHref}
+              className="hidden items-center gap-1.5 font-[family-name:var(--font-dental-mono)] text-xs font-medium text-[#425A53] tabular-nums transition-colors hover:text-[#0D241E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#135E4B] xl:inline-flex"
             >
-              <Phone size={16} className="text-[#0F6B5E]" aria-hidden="true" />
-              <span>Call Clinic</span>
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              {dentistClinic.phoneDisplay}
             </a>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#0F6B5E] px-4 text-sm font-semibold text-white"
+
+            <button
+              type="button"
+              onClick={() => openBooking()}
+              className="inline-flex min-h-11 items-center gap-2 bg-[#135E4B] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D4738] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#135E4B]"
             >
-              <MessageCircle size={16} aria-hidden="true" />
-              <span>WhatsApp</span>
-            </a>
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span>Book Chair</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mint-enamel-mobile-nav"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="inline-flex h-11 w-11 items-center justify-center border border-[#CCD6D1] bg-[#FFFFFF] text-[#0D241E] lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#135E4B]"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <nav
+            id="mint-enamel-mobile-nav"
+            aria-label="Mobile navigation"
+            className="border-t border-[#CCD6D1] bg-[#F4F7F5] px-5 py-4 lg:hidden"
+          >
+            <ul className="space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const active = isNavActive(item.href, item.match);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`block min-h-11 py-2.5 text-base font-medium ${
+                        active ? 'text-[#135E4B]' : 'text-[#0D241E]'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
+      </header>
+
+      <main id="dentist-main" className="pb-20 md:pb-0">
+        {children}
+      </main>
+
+      {/* Grounded Footer */}
+      <footer className="border-t border-[#CCD6D1] bg-[#E6ECE9] text-[#0D241E]">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 items-center justify-center bg-[#0D241E] font-[family-name:var(--font-dental-display)] text-xs font-semibold text-[#F4F7F5]"
+                >
+                  {dentistClinic.monogram}
+                </span>
+                <p className="font-[family-name:var(--font-dental-display)] text-xl font-medium tracking-[-0.02em]">
+                  {dentistClinic.brand}
+                </p>
+              </div>
+              <p className="mt-3 max-w-[44ch] text-[15px] leading-relaxed text-[#425A53]">
+                {dentistClinic.tagline} Led by Dr. Nalin Deshmukh (MDS
+                Prosthodontics) &amp; Dr. Kavya Deshmukh (MDS Endodontics).
+              </p>
+              <p className="mt-4 font-[family-name:var(--font-dental-mono)] text-xs uppercase tracking-[0.12em] text-[#425A53]">
+                {dentistClinic.fullAddress}
+              </p>
+            </div>
+
+            <div className="md:col-span-3">
+              <p className="font-[family-name:var(--font-dental-mono)] text-xs font-medium uppercase tracking-[0.14em] text-[#425A53]">
+                Practice
+              </p>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <Link
+                    href="/dentist"
+                    className="text-[#0D241E] hover:text-[#135E4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#135E4B]"
+                  >
+                    Overview
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/dentist/treatments"
+                    className="text-[#0D241E] hover:text-[#135E4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#135E4B]"
+                  >
+                    Treatments &amp; ₹ Ledger
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/dentist#cases"
+                    className="text-[#0D241E] hover:text-[#135E4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#135E4B]"
+                  >
+                    Clinical Cases
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/dentist#doctors"
+                    className="text-[#0D241E] hover:text-[#135E4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#135E4B]"
+                  >
+                    Founding Specialists
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-4">
+              <p className="font-[family-name:var(--font-dental-mono)] text-xs font-medium uppercase tracking-[0.14em] text-[#425A53]">
+                Direct Desk
+              </p>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <a
+                    href={dentistClinic.phoneHref}
+                    className="font-[family-name:var(--font-dental-mono)] text-xs font-medium text-[#0D241E] tabular-nums hover:text-[#135E4B]"
+                  >
+                    {dentistClinic.phoneDisplay}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${dentistClinic.email}`}
+                    className="text-[#0D241E] hover:text-[#135E4B]"
+                  >
+                    {dentistClinic.email}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={quickWhatsApp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#135E4B] hover:underline underline-offset-4"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    WhatsApp Appointment Desk
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[#CCD6D1] pt-6 font-[family-name:var(--font-dental-mono)] text-[11px] text-[#425A53] sm:flex-row sm:items-center">
+            <p>© 2026 {dentistClinic.brand}. All rights reserved.</p>
+            <p>Class-B 134°C Sterilization · E-3 Quarter, Bhopal</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Mobile Fixed Action Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-[#CCD6D1] bg-[#F4F7F5]/95 backdrop-blur-md md:hidden">
+        <a
+          href={dentistClinic.phoneHref}
+          className="flex min-h-14 items-center justify-center gap-1.5 border-r border-[#CCD6D1] text-xs font-semibold text-[#0D241E]"
+        >
+          <Phone className="h-4 w-4 text-[#135E4B]" aria-hidden="true" />
+          Call
+        </a>
+        <a
+          href={quickWhatsApp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-14 items-center justify-center gap-1.5 border-r border-[#CCD6D1] text-xs font-semibold text-[#0D241E]"
+        >
+          <MessageCircle className="h-4 w-4 text-[#135E4B]" aria-hidden="true" />
+          WhatsApp
+        </a>
+        <button
+          type="button"
+          onClick={() => openBooking()}
+          className="flex min-h-14 items-center justify-center gap-1.5 bg-[#135E4B] text-xs font-semibold text-[#FFFFFF]"
+        >
+          <Calendar className="h-4 w-4" aria-hidden="true" />
+          Book Chair
+        </button>
       </div>
+
+      <BookingDrawer />
+    </div>
+  );
+}
+
+export function DentalShell({ children }: { children: ReactNode }) {
+  return (
+    <MotionConfig reducedMotion="user">
+      <DentalBookingProvider>
+        <DentalShellInner>{children}</DentalShellInner>
+      </DentalBookingProvider>
     </MotionConfig>
   );
 }

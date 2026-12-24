@@ -1,5 +1,5 @@
-import { HostelHomeClient } from '@/components/hostel/HostelHomeClient';
+import { BunkDeskHome } from '@/components/hostel-pg/reset/BunkDeskHome';
 
-export default function HostelPgPage() {
-  return <HostelHomeClient />;
+export default function HostelPgHomePage() {
+  return <BunkDeskHome />;
 }

@@ -1,5 +1,5 @@
-import { RealtyHomeClient } from '@/components/real-estate/RealtyHomeClient';
+import { SkylineAtelierHome } from '@/components/real-estate/reset/SkylineAtelierHome';
 
-export default function RealEstatePage() {
-  return <RealtyHomeClient />;
+export default function RealEstateHomePage() {
+  return <SkylineAtelierHome />;
 }

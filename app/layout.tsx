@@ -4,9 +4,9 @@ import {
   Familjen_Grotesk,
   Newsreader,
 } from 'next/font/google';
-import { AGENCY_BRAND } from '@/data/ecosystem';
 import { siteConfig } from '@/data/site';
 import { DemoSwitcher } from '@/components/showcase/DemoSwitcher';
+import { StandaloneSiteChrome } from '@/components/shared/StandaloneSiteChrome';
 import './globals.css';
 
 const familjenGrotesk = Familjen_Grotesk({
@@ -28,16 +28,17 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
+  themeColor: '#F8F7F4',
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: `${AGENCY_BRAND.studioName} — Explore Live Business Websites`,
-    template: `%s | ${AGENCY_BRAND.studioName}`,
-  },
+  title: 'Website Showcase — 12 Custom Business Websites',
   description:
-    'See our sample business websites across Dental, Gym, Salon, Restaurant, Real Estate, Interior Design, Hotel & Resort, Coaching, Car Detailing, Spa, Hostel & PG, and Event Planner.',
+    'Interactive gallery of 12 custom-designed business websites across Dentist, Gym, Salon, Restaurant, Real Estate, Interior Design, Hotel & Resort, Coaching, Car Detailing, Spa, Hostel & PG, and Event Planner.',
+  icons: {
+    icon: [{ url: '/favicons/hub.svg', type: 'image/svg+xml' }],
+  },
   robots: {
     index: true,
     follow: true,
@@ -55,6 +56,9 @@ export default function RootLayout({
       className={`${familjenGrotesk.variable} ${newsreader.variable}`}
     >
       <body className="font-[family-name:var(--font-showcase-sans)]">
+        <Suspense fallback={null}>
+          <StandaloneSiteChrome />
+        </Suspense>
         {children}
         <Suspense fallback={null}>
           <DemoSwitcher />

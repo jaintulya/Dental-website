@@ -1,8 +1,27 @@
-# Éclat Dental Atelier
+# Website Portfolio — 12 Standalone Business Websites
 
-Editorial dental clinic website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **lucide-react**, **React Hook Form**, and **Zod**.
+A Next.js 16 portfolio showcase featuring a gallery-grade dashboard (`/`) and **12 completely distinct, standalone sample client websites** built for cold outreach and client demos.
 
-## 1. Run Locally
+## Included Websites
+
+| # | Route | Sample Brand | City |
+|---|-------|--------------|------|
+| 01 | `/dentist` | Toothwright Dental Practice | Bhopal |
+| 02 | `/gym` | Barbell Foundry | Indore |
+| 03 | `/salon` | Mirai & Comb Hair Atelier | Lucknow |
+| 04 | `/restaurant` | Babul & Brass Kitchen | Jaipur |
+| 05 | `/real-estate` | Verandah & Plinth Advisory | Jabalpur |
+| 06 | `/interior-design` | Plaster & Plumbline Studio | Nagpur |
+| 07 | `/hotel-resort` | Chhatri Nine Riverhouse | Orchha |
+| 08 | `/coaching` | Sankhya 96 Institute | Kota |
+| 09 | `/car-detailing` | Tarmac 91 Detailing Bay | Lucknow |
+| 10 | `/spa` | Pranaamya Bathhouse & Spa | Bhubaneswar |
+| 11 | `/hostel-pg` | Aangan 24 Student Living | Bhopal |
+| 12 | `/event-planner` | Zarokaar Celebrations | Bhopal |
+
+Every route ships its own fictional identity, typography pairing, color palette, navigation system, scroll-linked motion (`prefers-reduced-motion` safe), dynamic `<title>`, custom SVG favicon, `theme-color`, canonical URL, and Open Graph / Twitter preview metadata.
+
+## Local Development
 
 ```bash
 npm install
@@ -11,41 +30,26 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Useful checks:
+## Verification Commands
 
 ```bash
-npm run lint     # ESLint checks
-npm run build    # Production build + TypeScript verification
-npm run start    # Serve the production build locally
+npm run lint       # ESLint
+npm run typecheck  # TypeScript check (tsc --noEmit)
+npm run build      # Production build (Next.js 16 Turbopack)
+npm run qa         # Headless Chrome CDP audit (requires dev server on :3000)
 ```
 
-## 2. Customise Clinic Content in `/data/site.ts`
+## Security, Privacy & Environment Variables
 
-All editable clinic details live in a single file: [`/data/site.ts`](./data/site.ts).
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to your production domain (defaults to `https://tulya-sample.vercel.app`) so `sitemap.xml`, `robots.txt`, canonical tags, and Open Graph previews resolve accurately.
 
-Update `siteConfig` in `/data/site.ts`:
-- **Phone & WhatsApp**: edit `contact.phoneDisplay`, `contact.phoneHref` (`tel:+91...`), `contact.whatsappNumber` (digits with country code, e.g. `919876543210`), and `contact.whatsappMessage`.
-- **Clinic details**: edit `clinic.name`, `clinic.addressFull`, `clinic.addressLines`, `clinic.hoursShort`, `clinic.hoursDetail`, `clinic.directionsUrl`, and `clinic.nextOpenSlot`.
-- **Treatments & Before/After cases**: edit `siteConfig.treatments` (titles, descriptions, `problem`, `whatWeDid`, `result`, `meta` tags, and per-treatment `beforeImage` / `afterImage`).
-- **Doctors, Concerns, Studio points, Testimonial & FAQ**: edit `doctorsSection`, `concerns`, `studioSection`, `testimonial`, and `faqSection`.
+- Security headers (`HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors` CSP) are configured in `next.config.ts`.
+- `/api/enquiry` enforces same-origin validation, JSON `Content-Type`, 8 KB body limit, silent honeypot protection, best-effort single-instance rate limiting, and masked phone logging. For multi-region production traffic, connect Upstash Redis or Vercel Firewall WAF plus Resend / WhatsApp Cloud API.
+- Sample data disclaimer, DPDP Act 2023 privacy summary, and terms live at `/legal`.
 
-## 3. Add Real Clinic Photos
+## Deployment (Vercel)
 
-1. Place your `.jpg`, `.png`, or `.webp` photos inside `/public/images/` (for example `/public/images/hero.jpg`, `/public/images/cases/whitening-before.jpg`, `/public/images/doctors/dr-1.jpg`).
-2. Add the path in `/data/site.ts`:
-   - **Hero**: `hero.heroImage: '/images/hero.jpg'`
-   - **Before / After**: set `beforeImage` and `afterImage` inside each entry of `treatments`
-   - **Studio**: set `src` inside `studioSection.photos`
-   - **Doctors**: set `image` inside `doctorsSection.doctors`
-3. Any slot left as `''` automatically renders the minimalist tooth silhouette fallback placeholder via `next/image`-backed `PhotoSlot`.
-
-## 4. Connect Enquiry Delivery (`/api/enquiry`)
-
-The booking form validates name, Indian 10-digit mobile number (`[6-9]\d{9}`), service, and optional preferred date on both client and server (`app/api/enquiry/route.ts`). Right now valid submissions are logged to the server console with a `// TODO` comment marking where to wire email (Resend / Nodemailer) or WhatsApp Business API alerts.
-
-## 5. Deploy on Vercel
-
-1. Push the repository to GitHub, GitLab, or Bitbucket.
-2. Import the project in [Vercel](https://vercel.com/new) (Framework Preset: **Next.js** — no custom build settings needed).
-3. Set the environment variable `NEXT_PUBLIC_SITE_URL` to your live domain (e.g. `https://eclatdental.in`) so Open Graph URLs, JSON-LD, `sitemap.xml`, and `robots.txt` resolve to your production domain.
-4. Deploy.
+1. Push to GitHub / GitLab / Bitbucket (verify `outreach.txt` and `sent_log.csv` remain gitignored).
+2. Import in Vercel with the default Next.js preset.
+3. Configure `NEXT_PUBLIC_SITE_URL` in Project Environment Variables.
+4. Optionally enable **Vercel Analytics** and **Speed Insights** for cookie-free Core Web Vitals tracking.

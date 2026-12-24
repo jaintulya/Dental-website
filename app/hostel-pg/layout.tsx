@@ -1,37 +1,27 @@
-import type { Metadata } from 'next';
-import { Nunito, Rubik } from 'next/font/google';
-import { HostelShell } from '@/components/hostel/HostelShell';
+import type { Metadata, Viewport } from 'next';
+import { Karla, Space_Mono, Syne } from 'next/font/google';
+import { buildNicheSocialMeta } from '@/lib/seo';
 
-const rubik = Rubik({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-hostel-display',
-  display: 'swap',
-});
-
-const nunito = Nunito({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-hostel-sans',
-  display: 'swap',
-});
+const syne = Syne({ subsets: ['latin'], weight: ['700', '800'], variable: '--font-bd-display', display: 'swap' });
+const karla = Karla({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-bd-body', display: 'swap' });
+const mono = Space_Mono({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-bd-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Aura Living — Student Hostel & Working Professional PG, Vastrapur',
-  description:
-    'Single, twin, and triple-sharing rooms near Gujarat University & IIM-A with 3 home-style meals, 300 Mbps Wi-Fi, biometric entry, and zero-brokerage rent.',
+  title: { default: 'Bunk & Desk — Student Residences & PG', template: '%s — Bunk & Desk' },
+  description: 'Sunny marigold & cobalt modern student hostel with bright photo-led rooms and instant rent calculator.',
+  icons: { icon: [{ url: '/favicons/hostel-pg.svg', type: 'image/svg+xml' }] },
+  ...buildNicheSocialMeta({
+    route: '/hostel-pg',
+    siteName: 'Bunk & Desk',
+    title: 'Bunk & Desk — Student Residences & PG',
+    description: 'Zero-brokerage sunlit student rooms with meals and safety.',
+    image: '/assets/hostel-pg/indian-twin-room.jpg',
+    imageAlt: 'Bunk & Desk student twin room',
+  }),
 };
 
-export default function HostelLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <div
-      className={`${rubik.variable} ${nunito.variable} font-[family-name:var(--font-hostel-sans)]`}
-    >
-      <HostelShell>{children}</HostelShell>
-    </div>
-  );
+export const viewport: Viewport = { themeColor: '#FFC928' };
+
+export default function HostelPgLayout({ children }: { children: React.ReactNode }) {
+  return <div className={`${syne.variable} ${karla.variable} ${mono.variable}`}>{children}</div>;
 }

@@ -1,5 +1,5 @@
-import { DentalHomeClient } from '@/components/dental/DentalHomeClient';
+import { MintEnamelHome } from '@/components/dentist/reset/MintEnamelHome';
 
-export default function DentistPage() {
-  return <DentalHomeClient />;
+export default function DentistHomePage() {
+  return <MintEnamelHome />;
 }

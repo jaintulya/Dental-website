@@ -1,5 +1,5 @@
-import { GymHomeClient } from '@/components/gym/GymHomeClient';
+import { IronVoltageHome } from '@/components/gym/reset/IronVoltageHome';
 
-export default function GymPage() {
-  return <GymHomeClient />;
+export default function GymHomePage() {
+  return <IronVoltageHome />;
 }

@@ -1,81 +1,87 @@
 import type { Metadata } from 'next';
-import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { HOSTEL_DATA } from '@/data/hostel';
-import { buildWhatsAppLink } from '@/lib/demo-whatsapp';
-import { ShowcaseEnquiryForm } from '@/components/shared/ShowcaseEnquiryForm';
+import { Clock, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { HOSTEL_DATA } from '@/data/hostel-pg';
+import { VisitBookingFormWithParams } from '@/components/hostel-pg/VisitBookingFormWithParams';
 
 export const metadata: Metadata = {
-  title: 'Schedule Property Visit | Aura Living',
+  title: 'Book Parent or Student Visit',
   description:
-    'Book an in-person visit with family or request a live room walkthrough over WhatsApp video.',
+    'Schedule an in-person walkthrough or live WhatsApp video tour of Kamra 22 in Sector C, Sample District. Meet Resident Warden Mrs. Sunita Chouhan with zero brokerage.',
 };
 
 export default function HostelVisitPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="text-xs font-bold tracking-[0.2em] text-[#E36414] uppercase">
-            04 / Warden & Inspection Desk
-          </p>
-          <h1 className="mt-2 font-[family-name:var(--font-hostel-display)] text-4xl font-bold text-[#0F4C5C] sm:text-5xl">
-            Schedule Room Walkthrough
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-slate-600">
-            Outstation families welcome daily between 10 AM and 7:30 PM, or
-            book a live WhatsApp video walkthrough before traveling to
-            Ahmedabad.
-          </p>
+    <div className="bg-[#F4F1EA] py-10 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Left 5 Cols: Parent Reassurance & Directions */}
+          <div className="lg:col-span-5">
+            <p className="text-xs font-bold tracking-[0.12em] text-[#0C6158] uppercase">
+              Direct Management Desk · Zero Brokers
+            </p>
+            <h1 className="mt-2 font-[family-name:var(--font-hostel-display)] text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#171A19]">
+              Book Your Residence Tour
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-[#525856] sm:text-base">
+              Parents visiting from outside Sample District can also request a live 10-minute WhatsApp video
+              walkthrough of the exact open room, washroom, dining lounge, and biometric gate.
+            </p>
 
-          <div className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-sm text-slate-700">
-            <div className="flex items-start gap-3">
-              <MapPin size={17} className="mt-0.5 shrink-0 text-[#E36414]" />
-              <span>{HOSTEL_DATA.address}</span>
-            </div>
-            <div className="flex items-start gap-3">
-              <Clock size={17} className="mt-0.5 shrink-0 text-[#E36414]" />
-              <span>{HOSTEL_DATA.hours}</span>
+            <div className="mt-6 space-y-4 rounded-2xl border border-[#DED8CC] bg-white p-5 sm:p-6">
+              <div className="flex items-start gap-3">
+                <MapPin size={18} className="mt-0.5 shrink-0 text-[#0C6158]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-bold text-[#0C6158] uppercase">Address</p>
+                  <p className="mt-0.5 text-sm font-semibold text-[#171A19]">
+                    {HOSTEL_DATA.brand.address}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Clock size={18} className="mt-0.5 shrink-0 text-[#0C6158]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-bold text-[#0C6158] uppercase">Walk-in Hours</p>
+                  <p className="mt-0.5 text-sm font-semibold text-[#171A19]">
+                    {HOSTEL_DATA.brand.visitingHours}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Phone size={18} className="mt-0.5 shrink-0 text-[#0C6158]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-bold text-[#0C6158] uppercase">Parent Helpline</p>
+                  <a
+                    href={HOSTEL_DATA.brand.phoneHref}
+                    className="mt-0.5 block text-sm font-bold text-[#171A19] hover:text-[#0C6158] tabular-nums"
+                  >
+                    {HOSTEL_DATA.brand.phoneDisplay}
+                  </a>
+                  <p className="text-xs text-[#525856]">{HOSTEL_DATA.brand.email}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 border-t border-[#EAE5DA] pt-4">
+                <ShieldCheck
+                  size={18}
+                  className="mt-0.5 shrink-0 text-[#0C6158]"
+                  aria-hidden="true"
+                />
+                <p className="text-xs leading-relaxed text-[#525856]">
+                  Hosted directly by Resident Warden{' '}
+                  <strong className="text-[#171A19]">Mrs. Sunita Chouhan</strong> and Facility
+                  Manager <strong className="text-[#171A19]">Rohit Malviya</strong>. No token
+                  amount is required to visit.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={HOSTEL_DATA.phoneHref}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 px-5 py-2.5 text-xs font-bold text-[#0F4C5C] uppercase"
-            >
-              <Phone size={14} />
-              <span>{HOSTEL_DATA.phoneDisplay}</span>
-            </a>
-            <a
-              href={buildWhatsAppLink(
-                HOSTEL_DATA.whatsappNumber,
-                'Hello Aura Living, I want to arrange a room tour in Vastrapur.',
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#E36414] px-5 py-2.5 text-xs font-bold text-white uppercase hover:bg-[#0F4C5C]"
-            >
-              <MessageCircle size={14} />
-              <span>WhatsApp Tour</span>
-            </a>
+          {/* Right 7 Cols: Visit Booking Form (Suspense-wrapped for useSearchParams) */}
+          <div className="lg:col-span-7">
+            <VisitBookingFormWithParams />
           </div>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
-          <ShowcaseEnquiryForm
-            businessName={HOSTEL_DATA.brand}
-            whatsappNumber={HOSTEL_DATA.whatsappNumber}
-            submitLabel="Request Tour Appointment"
-            selectLabel="Select Bed Preference"
-            options={HOSTEL_DATA.rooms.map((r) => ({
-              label: `${r.name} (₹${r.monthlyRentInr.toLocaleString('en-IN')}/mo)`,
-              value: r.name,
-            }))}
-            secondaryFieldLabel="Visit Date & In-person / Video Tour"
-            secondaryFieldPlaceholder="e.g. Tomorrow 4 PM · Parents & Student visit"
-            theme="light"
-            buttonClassName="bg-[#E36414] text-white hover:bg-[#0F4C5C] rounded-xl uppercase tracking-wider text-xs font-bold"
-          />
         </div>
       </div>
     </div>

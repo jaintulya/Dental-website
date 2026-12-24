@@ -1,102 +1,152 @@
 import type { Metadata } from 'next';
-import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { REALTY_DATA } from '@/data/real-estate';
+import { MapPin, Phone, Mail, Clock, MessageSquare } from 'lucide-react';
+import { VERANDAH_PLINTH } from '@/data/real-estate';
+import { SiteVisitForm } from '@/components/real-estate/SiteVisitForm';
 import { buildWhatsAppLink } from '@/lib/demo-whatsapp';
-import { ShowcaseEnquiryForm } from '@/components/shared/ShowcaseEnquiryForm';
 
 export const metadata: Metadata = {
-  title: 'Schedule Site Viewing | Aura Realty',
+  title: 'Schedule Private Visit & Advisory Desk',
   description:
-    'Book a private residence walkthrough in Ambli–Bopal, Sindhu Bhavan Road, or Thaltej.',
+    'Visit Plinth 08 at 11, Napier Town Main Road, Sample District 482001 or schedule an accompanied residential site visit.',
 };
 
-const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Ambli+Bopal+Road+Ahmedabad';
-
 export default function RealEstateContactPage() {
+  const whatsappHref = buildWhatsAppLink(
+    VERANDAH_PLINTH.whatsappNumber,
+    'Hello Plinth 08, I would like to schedule a consultation at your Napier Town office.'
+  );
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="text-xs font-bold tracking-[0.2em] text-[#B08D57] uppercase">
-            04 / Viewing Desk
+    <div className="bg-[#FFFFFF] text-[#111615]">
+      <section className="border-b border-[#D9D9D4]">
+        <div className="mx-auto max-w-[1440px] border-x border-[#D9D9D4] px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#183A2C]">
+            Private Appointments · Sample District
           </p>
-          <h1 className="mt-2 font-[family-name:var(--font-realty-serif)] text-[clamp(2.2rem,4.5vw,3.5rem)] leading-tight text-[#181D1C]">
-            Book a Private Viewing
+          <h1
+            className="mt-3 max-w-[20ch] text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-[#111615] sm:text-5xl"
+            style={{ fontFamily: 'var(--font-realty-display), Georgia, serif' }}
+          >
+            Schedule a Private Visit
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#5A6360]">
-            Tell us the configuration and neighborhood you are considering. Our
-            advisor coordinates architectural floorplans and site visits.
+          <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#505957]">
+            Whether you are shortlisting a Napier Town bungalow, evaluating a Tilhari plot, or
+            commissioning a discreet valuation for a family residence, our partners respond
+            personally within one business day.
           </p>
+        </div>
+      </section>
 
-          <div className="mt-8 space-y-4 border-t border-[#181D1C]/12 pt-6 text-sm text-[#181D1C]">
-            <div className="flex items-start gap-3">
-              <MapPin
-                size={17}
-                className="mt-0.5 shrink-0 text-[#B08D57]"
-                aria-hidden="true"
-              />
-              <span>{REALTY_DATA.address}</span>
+      <section className="py-12 lg:py-16">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            {/* Left 5 Columns: Office Ledger */}
+            <div className="space-y-6 lg:col-span-5">
+              <div className="border border-[#D9D9D4] bg-[#F3F3F0] p-6 sm:p-8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#183A2C]">
+                  Napier Town Advisory Desk
+                </p>
+                <h2
+                  className="mt-2 text-2xl font-normal text-[#111615]"
+                  style={{ fontFamily: 'var(--font-realty-display), Georgia, serif' }}
+                >
+                  {VERANDAH_PLINTH.name}
+                </h2>
+
+                <dl className="mt-6 space-y-5 text-sm">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#183A2C]" aria-hidden="true" />
+                    <div>
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#505957]">
+                        Office Address
+                      </dt>
+                      <dd className="mt-0.5 text-[#111615]">{VERANDAH_PLINTH.address}</dd>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#183A2C]" aria-hidden="true" />
+                    <div>
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#505957]">
+                        Direct Telephone
+                      </dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={VERANDAH_PLINTH.phoneHref}
+                          className="font-medium tabular-nums text-[#111615] hover:text-[#183A2C] hover:underline"
+                        >
+                          {VERANDAH_PLINTH.phoneDisplay}
+                        </a>
+                      </dd>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#183A2C]" aria-hidden="true" />
+                    <div>
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#505957]">
+                        Advisory Email
+                      </dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={`mailto:${VERANDAH_PLINTH.email}`}
+                          className="font-medium text-[#111615] hover:text-[#183A2C] hover:underline"
+                        >
+                          {VERANDAH_PLINTH.email}
+                        </a>
+                      </dd>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#183A2C]" aria-hidden="true" />
+                    <div>
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#505957]">
+                        Consultation Hours
+                      </dt>
+                      <dd className="mt-0.5 text-[#111615]">{VERANDAH_PLINTH.officeHours}</dd>
+                      <dd className="mt-0.5 text-xs text-[#505957]">
+                        {VERANDAH_PLINTH.appointmentNote}
+                      </dd>
+                    </div>
+                  </div>
+                </dl>
+
+                <div className="mt-7 border-t border-[#D9D9D4] pt-5">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 bg-[#183A2C] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#FFFFFF] transition-colors hover:bg-[#111615]"
+                  >
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                    Message Desk on WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div className="border border-[#D9D9D4] bg-[#FFFFFF] p-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#505957]">
+                  Regulatory Disclosure
+                </p>
+                <p className="mt-2 text-sm text-[#111615]">
+                  MP RERA Brokerage Registration:{' '}
+                  <strong className="tabular-nums">{VERANDAH_PLINTH.reraRegistration}</strong>
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#505957]">
+                  Title verification memos are prepared by our empanelled Legal &amp; Title Desk
+                  (Advocate Pradeep Dubey) and shared upon appointment confirmation.
+                </p>
+              </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Clock
-                size={17}
-                className="mt-0.5 shrink-0 text-[#B08D57]"
-                aria-hidden="true"
-              />
-              <span>{REALTY_DATA.hours}</span>
+
+            {/* Right 7 Columns: Site Visit Request Form */}
+            <div className="lg:col-span-7">
+              <SiteVisitForm />
             </div>
           </div>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={REALTY_DATA.phoneHref}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded border border-[#181D1C]/20 bg-white px-5 py-2.5 text-xs font-bold tracking-wider text-[#181D1C] uppercase hover:border-[#1B4332]"
-            >
-              <Phone size={14} aria-hidden="true" />
-              <span>{REALTY_DATA.phoneDisplay}</span>
-            </a>
-            <a
-              href={buildWhatsAppLink(
-                REALTY_DATA.whatsappNumber,
-                'Hello Aura Realty, I would like to arrange a site visit.',
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[#1B4332] px-5 py-2.5 text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[#143326]"
-            >
-              <MessageCircle size={14} aria-hidden="true" />
-              <span>WhatsApp Advisor</span>
-            </a>
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[#181D1C]/15 px-4 py-2.5 text-xs font-bold tracking-wider text-[#5A6360] uppercase hover:text-[#181D1C]"
-            >
-              <span>Maps</span>
-              <ExternalLink size={13} aria-hidden="true" />
-            </a>
-          </div>
         </div>
-
-        <div className="rounded-xl border border-[#181D1C]/12 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
-          <ShowcaseEnquiryForm
-            businessName={REALTY_DATA.brand}
-            whatsappNumber={REALTY_DATA.whatsappNumber}
-            submitLabel="Request Site Walkthrough"
-            selectLabel="Select Residence or Mandate"
-            options={REALTY_DATA.listings.map((l) => ({
-              label: `${l.title} (${l.priceDisplay})`,
-              value: l.title,
-            }))}
-            secondaryFieldLabel="Budget Range & Viewing Time"
-            secondaryFieldPlaceholder="e.g. ₹6–12 Cr · Sunday afternoon"
-            theme="light"
-            buttonClassName="bg-[#1B4332] text-white hover:bg-[#143326] uppercase tracking-wider text-xs font-bold"
-          />
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

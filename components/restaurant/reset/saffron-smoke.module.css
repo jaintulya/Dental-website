@@ -1,0 +1,306 @@
+/* Creative Reset — Saffron Smoke (/restaurant).
+ * Bold Oxblood + Saffron Gold + Tandoor Cream culinary monograph.
+ */
+
+.restRoot {
+  --r-bg: #2a0b0e;
+  --r-surface: #1b0709;
+  --r-cream: #faf0e0;
+  --r-saffron: #f4a623;
+  --r-chilli: #e03e1a;
+  --r-mute: #d6c1b2;
+  --r-rule: rgba(250, 240, 224, 0.16);
+  --r-display: var(--font-ss-display), Georgia, serif;
+  --r-body: var(--font-ss-body), system-ui, sans-serif;
+  --r-mono: var(--font-ss-mono), monospace;
+
+  min-height: 100svh;
+  background: var(--r-bg);
+  color: var(--r-cream);
+  font-family: var(--r-body);
+  overflow-x: clip;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(180deg, rgba(27, 7, 9, 0.92), rgba(27, 7, 9, 0));
+}
+
+.brand {
+  font-family: var(--r-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--r-saffron);
+  text-decoration: none;
+}
+
+.navLinks {
+  display: none;
+  gap: 1.7rem;
+  font-family: var(--r-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 780px) {
+  .navLinks {
+    display: flex;
+  }
+}
+
+.navLinks a {
+  color: var(--r-cream);
+  text-decoration: none;
+}
+
+.saffronBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  background: var(--r-saffron);
+  color: #1b0709;
+  font-family: var(--r-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.saffronBtn:hover {
+  background: #ffbc47;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding: 7rem clamp(1rem, 4vw, 3rem) clamp(4.5rem, 7vw, 4.8rem);
+  overflow: clip;
+}
+
+.heroFrame {
+  position: absolute;
+  inset: 4.9rem clamp(0.75rem, 2.5vw, 2rem) clamp(0.75rem, 2.5vw, 2rem);
+  border: 1px solid rgba(244, 166, 35, 0.28);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.heroSeal {
+  display: none;
+  position: absolute;
+  top: 6.2rem;
+  right: clamp(1.5rem, 4.2vw, 3.6rem);
+  z-index: 3;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid rgba(244, 166, 35, 0.45);
+  background: rgba(27, 7, 9, 0.62);
+  backdrop-filter: blur(8px);
+  font-family: var(--r-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--r-saffron);
+  text-align: right;
+}
+
+@media (min-width: 780px) {
+  .heroSeal { display: block; }
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 68% 60% at 18% 78%, rgba(42, 11, 14, 0.94), rgba(224, 62, 26, 0.14) 55%, rgba(42, 11, 14, 0.28) 78%),
+    linear-gradient(180deg, rgba(27, 7, 9, 0.65) 0%, transparent 40%, rgba(27, 7, 9, 0.94) 100%);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.kicker {
+  font-family: var(--r-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--r-saffron);
+  margin: 0;
+}
+
+.heroTitle {
+  font-family: var(--r-display);
+  font-size: clamp(3.6rem, 9.2vw, 8.2rem);
+  line-height: 0.88;
+  font-weight: 400;
+  margin: 0.5rem 0 0;
+  max-width: 11ch;
+}
+
+.heroTitle em {
+  font-style: italic;
+  color: var(--r-saffron);
+}
+
+.heroLead {
+  margin: 1.2rem 0 1.8rem;
+  max-width: 44ch;
+  line-height: 1.65;
+  color: var(--r-cream);
+  opacity: 0.9;
+}
+
+.bandDark {
+  background: var(--r-surface);
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--r-rule);
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.h2 {
+  font-family: var(--r-display);
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+  line-height: 0.94;
+  font-weight: 400;
+  margin: 0.45rem 0 0;
+}
+
+.h2 em {
+  font-style: italic;
+  color: var(--r-saffron);
+}
+
+.plateGrid {
+  margin-top: 2.6rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .plateGrid {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+}
+
+.plateCard {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(244, 166, 35, 0.35);
+}
+
+.plateCap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(180deg, transparent, rgba(27, 7, 9, 0.94));
+  font-family: var(--r-display);
+  font-size: 1.45rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 2rem;
+}
+
+.tabBtn {
+  min-height: 42px;
+  padding: 0 1.15rem;
+  background: transparent;
+  border: 1px solid var(--r-rule);
+  color: var(--r-mute);
+  font-family: var(--r-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tabActive {
+  background: var(--r-saffron);
+  border-color: var(--r-saffron);
+  color: #1b0709;
+  font-weight: 700;
+}
+
+.menuList {
+  margin-top: 2rem;
+  border-top: 1px solid var(--r-rule);
+}
+
+.menuRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--r-rule);
+}
+
+.formBox {
+  background: var(--r-surface);
+  border: 1px solid rgba(244, 166, 35, 0.4);
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  background: var(--r-bg);
+  border: 1px solid var(--r-rule);
+  color: var(--r-cream);
+  font-family: var(--r-body);
+  margin-top: 0.35rem;
+}
+
+.label {
+  display: block;
+  font-family: var(--r-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--r-mute);
+  margin-bottom: 1rem;
+}
+
+.footer {
+  background: #140507;
+  border-top: 1px solid var(--r-rule);
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  font-family: var(--r-mono);
+  font-size: 0.72rem;
+  color: var(--r-mute);
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding-bottom: 2.2rem;
+  }
+}

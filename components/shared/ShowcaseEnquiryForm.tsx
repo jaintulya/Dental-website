@@ -114,7 +114,7 @@ export function ShowcaseEnquiryForm({
             href={buildWhatsAppLink(whatsappNumber, whatsappPrefill)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
           >
             <MessageCircle size={16} aria-hidden="true" />
             <span>Send via WhatsApp</span>

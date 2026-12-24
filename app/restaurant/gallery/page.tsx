@@ -1,116 +1,91 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { RESTAURANT_DATA } from '@/data/restaurant';
+import { ArrowRight } from 'lucide-react';
+import { galleryPlates, restaurantInfo } from '@/data/restaurant';
+import { ClipReveal } from '@/components/restaurant/ClipReveal';
 
 export const metadata: Metadata = {
-  title: 'Courtyard Gallery | Aura Kitchen & Courtyard',
+  title: 'Gallery',
   description:
-    'Ambience, copper plating, and lantern-lit courtyard tables at Aura Kitchen & Courtyard.',
+    'Photographs of the twelve-foot babul wood hearth, sandstone courtyard, brass handi service, and evening atmosphere at Koyla 09, Sample District.',
 };
-
-const PHOTOS = [
-  {
-    src: '/assets/restaurant/courtyard.jpg',
-    title: 'Mango-Tree Evening Courtyard',
-    note: 'Open-air stone terrace accommodating intimate 2-tops and 8-guest tables under brass lanterns.',
-    alt: 'Upscale modern Indian outdoor courtyard restaurant with amber lanterns',
-  },
-  {
-    src: '/assets/restaurant/hero.jpg',
-    title: 'Open-Fire Tasting Presentation',
-    note: 'Warm wood-charred small plates finished tableside over toasted black pepper & saffron emulsion.',
-    alt: 'Saffron glazed fine dining small plate on dark stoneware',
-  },
-  {
-    src: '/assets/restaurant/dish-thali.jpg',
-    title: 'Stoneware & Copper Kettle Service',
-    note: 'Hand-spun copper vessels and matte studio pottery crafted by Ahmedabad ceramicists.',
-    alt: 'Millet handvo and copper bowl of slow simmered dal with charred flatbread',
-  },
-  {
-    src: '/assets/restaurant/chef.jpg',
-    title: 'Pass & Herb Finishing Station',
-    note: 'Every plate is dressed immediately before table service with micro-herbs & house oils.',
-    alt: 'Executive chef finishing dish at kitchen pass',
-  },
-];
 
 export default function RestaurantGalleryPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-6 border-b border-[#231914]/15 pb-8 md:flex-row md:items-end">
-        <div>
-          <p className="text-xs font-bold tracking-[0.2em] text-[#B84326] uppercase">
-            03 / Atmosphere &amp; Plating
+    <div className="bg-[#110D0B] py-16 text-[#F5EDE0] sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <header className="mb-14 max-w-3xl border-b border-[#F5EDE0]/12 pb-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E89B2D]">
+            Visual Archive · {restaurantInfo.neighborhood}
           </p>
-          <h1 className="mt-2 font-[family-name:var(--font-restaurant-serif)] text-[clamp(2.2rem,4.5vw,3.5rem)] leading-tight text-[#231914]">
-            Courtyard Visual Archive
-          </h1>
-          <p className="mt-3 max-w-xl text-base text-[#6B5B51]">
-            Inside our 44-cover dining room, open mango garden lawn, and private
-            timber gathering alcoves in Bodakdev.
-          </p>
-        </div>
-        <Link
-          href="/restaurant/reservations"
-          className="inline-flex min-h-[44px] w-fit items-center rounded-full bg-[#B84326] px-6 py-2.5 text-xs font-bold tracking-wider text-[#FAF6EE] uppercase transition hover:bg-[#9A351C]"
-        >
-          Book Evening Table
-        </Link>
-      </div>
-
-      <div className="mt-10 grid gap-8 md:grid-cols-2">
-        {PHOTOS.map((photo) => (
-          <figure
-            key={photo.title}
-            className="overflow-hidden rounded-2xl border border-[#231914]/12 bg-[#F0E8DA]/65"
+          <h1
+            className="mt-4 font-[family-name:var(--font-rest-display)] leading-[1.04] tracking-tight text-[#F5EDE0]"
+            style={{ fontSize: 'clamp(2.4rem, 5vw, 4.25rem)' }}
           >
-            <div className="relative aspect-[16/10]">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(max-width: 768px) 92vw, 46vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="p-6">
-              <h2 className="font-[family-name:var(--font-restaurant-serif)] text-2xl text-[#231914]">
-                {photo.title}
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#6B5B51]">
-                {photo.note}
-              </p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+            Light, Ember &amp; Sandstone
+          </h1>
+          <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#C4B39D]">
+            A quiet look inside our C-Scheme courtyard, the evening wood-fire counter, and the
+            hammered brass service that defines dinner at Koyla 09.
+          </p>
+        </header>
 
-      {/* Private Seating Zones Overview */}
-      <section className="mt-16 border-t border-[#231914]/15 pt-14">
-        <h2 className="font-[family-name:var(--font-restaurant-serif)] text-3xl text-[#231914]">
-          Seating Areas &amp; Group Capacities
-        </h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {RESTAURANT_DATA.seatingZones.map((zone) => (
-            <div
-              key={zone.id}
-              className="rounded-xl border border-[#231914]/12 bg-[#F0E8DA]/65 p-6"
-            >
-              <p className="text-xs font-bold tracking-wider text-[#3F5E45] uppercase">
-                {zone.capacity}
-              </p>
-              <h3 className="mt-1 font-[family-name:var(--font-restaurant-serif)] text-2xl text-[#231914]">
-                {zone.name}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B5B51]">
-                {zone.vibe}
-              </p>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          {galleryPlates.map((plate, index) => {
+            const colSpan =
+              plate.span === 'wide'
+                ? 'md:col-span-7'
+                : plate.span === 'tall'
+                  ? 'md:col-span-5'
+                  : 'md:col-span-6';
+            const aspect =
+              plate.span === 'tall' ? 'aspect-[4/5]' : 'aspect-[16/10]';
+
+            return (
+              <figure
+                key={plate.id}
+                className={`overflow-hidden rounded-3xl border border-[#F5EDE0]/12 bg-[#1B1410] ${colSpan}`}
+              >
+                <ClipReveal
+                  delay={index * 0.06}
+                  className={`relative w-full overflow-hidden ${aspect}`}
+                >
+                  <Image
+                    src={plate.image}
+                    alt={plate.imageAlt}
+                    fill
+                    preload={index === 0}
+                    sizes="(max-width: 768px) 100vw, 55vw"
+                    className="object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                </ClipReveal>
+                <figcaption className="flex flex-col justify-between gap-2 p-6 sm:flex-row sm:items-end">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E89B2D]">
+                      {plate.chapter}
+                    </p>
+                    <h2 className="mt-1 font-[family-name:var(--font-rest-display)] text-2xl text-[#F5EDE0]">
+                      {plate.title}
+                    </h2>
+                    <p className="mt-1.5 text-sm text-[#C4B39D]">{plate.caption}</p>
+                  </div>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
-      </section>
+
+        <div className="mt-16 text-center">
+          <Link
+            href="/restaurant/reservations"
+            className="inline-flex items-center gap-2 rounded-full bg-[#E89B2D] px-7 py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#110D0B] transition-colors hover:bg-[#ECA948]"
+          >
+            <span>Reserve Your Table</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

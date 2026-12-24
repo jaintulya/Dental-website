@@ -1,0 +1,182 @@
+/* Creative Reset — Velvet Marigold (/event-planner).
+ * Palette: Royal Magenta #6E1437, Marigold Gold #E8B249, Ivory Silk #FDF6EC, Midnight #180810.
+ */
+
+.evRoot {
+  --ev-mag: #6e1437;
+  --ev-night: #180810;
+  --ev-gold: #e8b249;
+  --ev-ivory: #fdf6ec;
+  --ev-mute: #dbc4cc;
+  --ev-rule: rgba(232, 178, 73, 0.25);
+  --ev-display: var(--font-vm-display), Georgia, serif;
+  --ev-body: var(--font-vm-body), system-ui, sans-serif;
+
+  min-height: 100svh;
+  background: var(--ev-night);
+  color: var(--ev-ivory);
+  font-family: var(--ev-body);
+  overflow-x: clip;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(180deg, rgba(24, 8, 16, 0.92), rgba(24, 8, 16, 0));
+}
+
+.brand {
+  font-family: var(--ev-display);
+  font-size: clamp(1.05rem, 2vw, 1.65rem);
+  font-style: italic;
+  color: var(--ev-gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.headerNavLink {
+  display: none;
+  color: var(--ev-ivory);
+  text-decoration: none;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .headerNavLink { display: inline-flex; }
+}
+
+.goldBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 1.05rem;
+  background: var(--ev-gold);
+  color: var(--ev-night);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .goldBtn { min-height: 44px; padding: 0 1.45rem; font-size: 0.72rem; }
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding: 7rem clamp(1rem, 4vw, 3rem) clamp(4.5rem, 7vw, 4.8rem);
+  overflow: clip;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 72% 62% at 84% 78%, rgba(110, 20, 55, 0.88), rgba(24, 8, 16, 0.25) 68%),
+    linear-gradient(180deg, rgba(24, 8, 16, 0.56), transparent 40%, rgba(24, 8, 16, 0.92));
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+@media (min-width: 820px) {
+  .heroInner {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.heroGoldRule {
+  width: 88px;
+  height: 1.5px;
+  background: var(--ev-gold);
+  margin-bottom: 0.95rem;
+}
+
+.heroTitle {
+  font-family: var(--ev-display);
+  font-size: clamp(2.85rem, 7.6vw, 6.6rem);
+  line-height: 0.92;
+  font-weight: 500;
+  margin: 0.5rem 0 0;
+  max-width: 11ch;
+  text-shadow: 0 4px 24px rgba(18, 4, 10, 0.5);
+}
+
+.heroTitle em {
+  font-style: italic;
+  color: var(--ev-gold);
+}
+
+.bandMag {
+  background: var(--ev-mag);
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.deckGrid {
+  margin-top: 2.6rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .deckGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.dossierCard {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1.5px solid var(--ev-gold);
+}
+
+.dossierCap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, transparent, rgba(24, 8, 16, 0.92));
+}
+
+.footer {
+  background: #12060c;
+  border-top: 1px solid var(--ev-rule);
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  font-size: 0.8rem;
+  color: var(--ev-mute);
+}
+
+@media (min-width: 768px) {
+  .footer { padding-bottom: 2.2rem; }
+}

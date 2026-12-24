@@ -1,36 +1,52 @@
-import type { Metadata } from 'next';
-import { Anton, Barlow } from 'next/font/google';
-import { GymShell } from '@/components/gym/GymShell';
+import type { Metadata, Viewport } from 'next';
+import { Archivo, Barlow_Condensed, JetBrains_Mono } from 'next/font/google';
+import { buildNicheSocialMeta } from '@/lib/seo';
 
-const anton = Anton({
+const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-gym-display',
+  weight: ['600', '700', '800'],
+  variable: '--font-gv-display',
   display: 'swap',
 });
 
-const barlow = Barlow({
+const archivo = Archivo({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-gym-body',
+  variable: '--font-gv-body',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-gv-mono',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title:
-    'Aura Iron Club — Strength & Metabolic Conditioning in Prahlad Nagar, Ahmedabad',
+  title: {
+    default: 'Iron Voltage — Strength & Performance Club',
+    template: '%s — Iron Voltage',
+  },
   description:
-    'Calibrated racks, structured strength blocks, metabolic turf conditioning, cold plunge recovery, and transparent memberships in Prahlad Nagar, Ahmedabad.',
+    'Calibrated power racks, oak platforms, 40m turf sled lanes, and capped coached strength blocks in Prahlad Nagar, Ahmedabad.',
+  icons: { icon: [{ url: '/favicons/gym.svg', type: 'image/svg+xml' }] },
+  ...buildNicheSocialMeta({
+    route: '/gym',
+    siteName: 'Iron Voltage',
+    title: 'Iron Voltage — Strength & Performance Club',
+    description: 'Acid-lime industrial strength gym with transparent fees and free trial booking.',
+    image: '/assets/gym/warehouse-hero.jpg',
+    imageAlt: 'Iron Voltage strength gym floor',
+  }),
 };
 
-export default function GymLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: '#0A0B0E' };
+
+export default function GymLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${anton.variable} ${barlow.variable}`}>
-      <GymShell>{children}</GymShell>
+    <div className={`${barlowCondensed.variable} ${archivo.variable} ${jetbrainsMono.variable}`}>
+      {children}
     </div>
   );
 }

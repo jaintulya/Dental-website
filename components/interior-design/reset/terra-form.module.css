@@ -1,0 +1,179 @@
+/* Creative Reset — Terra Form Studio (/interior-design).
+ * Palette shifts live between Ultramarine #1E40AF, Terracotta Clay #C46542, Forest #1B2A22.
+ */
+
+.idRoot {
+  --id-accent: #1e40af;
+  --id-paper: #f4efe7;
+  --id-ink: #1b2a22;
+  --id-mute: #596057;
+  --id-rule: rgba(27, 42, 34, 0.14);
+  --id-display: var(--font-tf-display), Georgia, serif;
+  --id-body: var(--font-tf-body), system-ui, sans-serif;
+
+  min-height: 100svh;
+  background: var(--id-paper);
+  color: var(--id-ink);
+  font-family: var(--id-body);
+  overflow-x: clip;
+  transition: background-color 420ms ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--id-rule);
+}
+
+.brand {
+  font-family: var(--id-display);
+  font-size: clamp(1.12rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  color: var(--id-ink);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.accentBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 1.1rem;
+  background: var(--id-accent);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 320ms ease;
+}
+
+@media (min-width: 640px) {
+  .accentBtn { min-height: 44px; padding: 0 1.45rem; font-size: 0.74rem; }
+}
+
+.hero {
+  position: relative;
+  min-height: 88svh;
+  display: grid;
+  align-items: end;
+  padding: 4rem clamp(1rem, 4vw, 3rem) clamp(4.5rem, 6vw, 4rem);
+  overflow: clip;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(20, 18, 15, 0.12) 0%, rgba(20, 18, 15, 0.72) 100%);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  color: #f4efe7;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 2.5rem;
+}
+
+.heroTitle {
+  font-family: var(--id-display);
+  font-size: clamp(3.2rem, 8.4vw, 7.6rem);
+  line-height: 0.88;
+  font-weight: 500;
+  margin: 0.4rem 0 0;
+  max-width: 11ch;
+}
+
+.heroTitle em {
+  font-style: italic;
+}
+
+.swatchBar {
+  display: inline-flex;
+  gap: 0.6rem;
+  background: rgba(244, 239, 231, 0.94);
+  padding: 0.6rem 0.9rem;
+  color: #1b2a22;
+  align-items: center;
+}
+
+.swatchBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.swatchActive {
+  border-color: #1b2a22;
+  transform: scale(1.12);
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.h2 {
+  font-family: var(--id-display);
+  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+  line-height: 0.96;
+  margin: 0.35rem 0 0;
+}
+
+.h2 em {
+  color: var(--id-accent);
+  font-style: italic;
+}
+
+.projGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.8rem;
+}
+
+@media (min-width: 820px) {
+  .projGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.projImg {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--id-rule);
+}
+
+.estBand {
+  background: var(--id-accent);
+  color: #ffffff;
+  padding: clamp(4rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
+  transition: background-color 420ms ease;
+}
+
+.footer {
+  border-top: 1px solid var(--id-rule);
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  font-size: 0.82rem;
+  color: var(--id-mute);
+}
+
+@media (min-width: 768px) {
+  .footer { padding-bottom: 2.2rem; }
+}

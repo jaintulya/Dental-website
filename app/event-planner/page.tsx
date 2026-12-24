@@ -1,5 +1,5 @@
-import { EventsHomeClient } from '@/components/events/EventsHomeClient';
+import { VelvetMarigoldHome } from '@/components/event-planner/reset/VelvetMarigoldHome';
 
-export default function EventPlannerPage() {
-  return <EventsHomeClient />;
+export default function EventPlannerHomePage() {
+  return <VelvetMarigoldHome />;
 }

@@ -1,5 +1,5 @@
-import { AutoHomeClient } from '@/components/auto/AutoHomeClient';
+import { ApexGlossHome } from '@/components/car-detailing/reset/ApexGlossHome';
 
-export default function CarDetailingPage() {
-  return <AutoHomeClient />;
+export default function CarDetailingHomePage() {
+  return <ApexGlossHome />;
 }

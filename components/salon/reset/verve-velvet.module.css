@@ -1,0 +1,292 @@
+/* Creative Reset — Verve & Velvet (/salon).
+ * Palette: Hot Vermilion #D92B4B, Warm Silk #FFF2EE, Espresso Plum #260D16, Champagne Gold #E2B96F.
+ */
+
+.salonRoot {
+  --s-red: #d92b4b;
+  --s-silk: #fff2ee;
+  --s-plum: #260d16;
+  --s-gold: #e2b96f;
+  --s-mute: #6b4651;
+  --s-rule: rgba(38, 13, 22, 0.14);
+  --s-display: var(--font-vv-display), Georgia, serif;
+  --s-body: var(--font-vv-body), system-ui, sans-serif;
+
+  min-height: 100svh;
+  background: var(--s-silk);
+  color: var(--s-plum);
+  font-family: var(--s-body);
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--s-rule);
+  background: var(--s-silk);
+}
+
+.wordmark {
+  font-family: var(--s-display);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--s-red);
+  text-decoration: none;
+}
+
+.navLinks {
+  display: none;
+  gap: 1.8rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 780px) {
+  .navLinks {
+    display: flex;
+  }
+}
+
+.navLinks a {
+  color: var(--s-plum);
+  text-decoration: none;
+}
+
+.navLinks a:hover {
+  color: var(--s-red);
+}
+
+.bookBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  background: var(--s-plum);
+  color: var(--s-silk);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.bookBtn:hover {
+  background: var(--s-red);
+}
+
+/* Dramatic Editorial Masthead Overlapping Portrait */
+.hero {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 6vw, 4.5rem);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.masthead {
+  font-family: var(--s-display);
+  font-size: clamp(3.4rem, 11.2vw, 10.6rem);
+  line-height: 0.86;
+  font-weight: 700;
+  margin: 0;
+  color: var(--s-red);
+  letter-spacing: -0.03em;
+  position: relative;
+  z-index: 3;
+}
+
+.masthead em {
+  font-style: italic;
+  color: var(--s-plum);
+}
+
+.heroStage {
+  margin-top: clamp(-1.8rem, -3.5vw, -3.8rem);
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .heroStage {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 3rem;
+  }
+}
+
+.heroPhoto {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 2px solid var(--s-plum);
+  box-shadow: 16px 16px 0 var(--s-red);
+}
+
+.heroAside {
+  padding-bottom: 0.5rem;
+}
+
+.heroKicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--s-red);
+  font-weight: 600;
+  margin: 0;
+}
+
+.heroLead {
+  margin: 0.8rem 0 1.4rem;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--s-mute);
+}
+
+/* Vermilion Statement Band */
+.lookbookBand {
+  background: var(--s-plum);
+  color: var(--s-silk);
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.lookbookInner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.lookGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.4rem;
+}
+
+@media (min-width: 780px) {
+  .lookGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.lookCard {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(226, 185, 111, 0.4);
+}
+
+.lookCap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem;
+  background: linear-gradient(180deg, transparent, rgba(38, 13, 22, 0.92));
+  color: var(--s-silk);
+  font-family: var(--s-display);
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+
+.h2 {
+  font-family: var(--s-display);
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  line-height: 0.95;
+  margin: 0.35rem 0 0;
+  color: var(--s-plum);
+}
+
+.h2 em {
+  color: var(--s-red);
+  font-style: italic;
+}
+
+.menuList {
+  margin-top: 2.2rem;
+  border-top: 1.5px solid var(--s-plum);
+}
+
+.menuItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--s-rule);
+}
+
+.menuName {
+  font-family: var(--s-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+}
+
+.menuPrice {
+  font-weight: 600;
+  color: var(--s-red);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bookingSplit {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .bookingSplit {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4rem;
+  }
+}
+
+.formBox {
+  background: #ffffff;
+  border: 2px solid var(--s-plum);
+  box-shadow: 10px 10px 0 var(--s-gold);
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(38, 13, 22, 0.25);
+  background: var(--s-silk);
+  color: var(--s-plum);
+  font-family: var(--s-body);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--s-mute);
+  margin-bottom: 1rem;
+}
+
+.footer {
+  background: var(--s-red);
+  color: #fff2ee;
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding-bottom: 2.2rem;
+  }
+}

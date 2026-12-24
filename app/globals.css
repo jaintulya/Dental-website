@@ -9,44 +9,44 @@
   }
 }
 
-@keyframes bay-sweep {
-  0% {
-    transform: translateX(-120%) skewX(-22deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.55;
-  }
-  65% {
-    opacity: 0.4;
-  }
-  100% {
-    transform: translateX(220%) skewX(-22deg);
-    opacity: 0;
-  }
-}
-
-@keyframes breath-halo {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: scale(1.045);
-    opacity: 0.65;
-  }
-}
-
 @layer base {
+  :root {
+    --site-selection-bg: #111110;
+    --site-selection-fg: #F8F7F4;
+    --site-scroll-track: #F0EFEA;
+    --site-scroll-thumb: #B8B5AD;
+  }
+
   html {
     overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: var(--site-scroll-thumb) var(--site-scroll-track);
   }
 
   body {
     margin: 0;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--site-selection-bg);
+    color: var(--site-selection-fg);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--site-scroll-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--site-scroll-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--site-scroll-track);
   }
 }
 

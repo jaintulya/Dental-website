@@ -1,37 +1,27 @@
-import type { Metadata } from 'next';
-import { Archivo, Nunito_Sans } from 'next/font/google';
-import { CoachingShell } from '@/components/coaching/CoachingShell';
+import type { Metadata, Viewport } from 'next';
+import { Archivo_Black, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { buildNicheSocialMeta } from '@/lib/seo';
 
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-coaching-display',
-  display: 'swap',
-});
-
-const nunitoSans = Nunito_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-coaching-sans',
-  display: 'swap',
-});
+const archivoBlack = Archivo_Black({ subsets: ['latin'], weight: ['400'], variable: '--font-rh-display', display: 'swap' });
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-rh-body', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-rh-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Aura Academy — Small-Batch JEE, NEET & Foundation Coaching, Ahmedabad',
-  description:
-    'Concept-first mentorship, bi-weekly diagnostic error reviews, transparent fees with EMI, and capped 36-student batches in Navrangpura, Ahmedabad.',
+  title: { default: 'Rankhaus — JEE, NEET & Foundation Coaching', template: '%s — Rankhaus' },
+  description: 'Electric-indigo small-batch academic coaching institute with transparent tuition and live demo booking.',
+  icons: { icon: [{ url: '/favicons/coaching.svg', type: 'image/svg+xml' }] },
+  ...buildNicheSocialMeta({
+    route: '/coaching',
+    siteName: 'Rankhaus',
+    title: 'Rankhaus — JEE, NEET & Foundation Coaching',
+    description: 'Capped classroom halls, weekly audits, and faculty mentorship.',
+    image: '/assets/coaching/classroom.jpg',
+    imageAlt: 'Rankhaus classroom lecture',
+  }),
 };
 
-export default function CoachingLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <div
-      className={`${archivo.variable} ${nunitoSans.variable} font-[family-name:var(--font-coaching-sans)]`}
-    >
-      <CoachingShell>{children}</CoachingShell>
-    </div>
-  );
+export const viewport: Viewport = { themeColor: '#1A237E' };
+
+export default function CoachingLayout({ children }: { children: React.ReactNode }) {
+  return <div className={`${archivoBlack.variable} ${jakarta.variable} ${mono.variable}`}>{children}</div>;
 }

@@ -1,5 +1,5 @@
-import { SalonHomeClient } from '@/components/salon/SalonHomeClient';
+import { VerveVelvetHome } from '@/components/salon/reset/VerveVelvetHome';
 
-export default function SalonPage() {
-  return <SalonHomeClient />;
+export default function SalonHomePage() {
+  return <VerveVelvetHome />;
 }
