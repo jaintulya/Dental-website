@@ -38,7 +38,7 @@ export function Pic({
         "-sm.webp 400w, /art/" +
         src +
         ".webp " +
-        (src === "dental0" ? 1200 : 750) +
+        (["dental0","smile0","vows0","supper0"].includes(src) ? 1200 : 750) +
         "w"
       }
       sizes={sizes}
@@ -47,12 +47,12 @@ export function Pic({
     />
   );
 }
-export function Modal({
+export function Modal({ keys,
   title,
   close,
   children,
 }: {
-  title: string;
+  title: string; keys?:(key:string)=>void;
   close: () => void;
   children: ReactNode;
 }) {
@@ -68,7 +68,7 @@ export function Modal({
   }, []);
   return (
     <dialog
-      ref={ref}
+      ref={ref} onKeyDown={e=>keys?.(e.key)}
       aria-labelledby="dialog-title"
       onCancel={(e) => {
         e.preventDefault();
@@ -93,7 +93,7 @@ export function Modal({
 }
 export function Enquire({
   site,
-  label = "Get a site like this",
+  label = "Get a Website Like This",
 }: {
   site?: Site;
   label?: string;
@@ -125,9 +125,9 @@ export function Enquire({
         {label} <ArrowUpRight size={17} />
       </button>
       {open && (
-        <Modal title="Discuss a real website" close={() => set(false)}>
+        <Modal title="Website development" close={() => set(false)}>
           <p>
-            Enquiry for {contact.name}, the website designer. Only you can send
+            Enquiry for {contact.name}, Full Stack Developer. Only you can send
             this draft.
           </p>
           {!site && (
@@ -157,7 +157,7 @@ export function Enquire({
                 rel="noopener noreferrer"
                 href={wa}
               >
-                Open WhatsApp draft ↗
+                WhatsApp Tulya ↗
               </a>
             )}
             <button className="outline" onClick={copy}>
@@ -199,25 +199,25 @@ export function Enquire({
 export function SiteBar({ id }: { id: Site }) {
   return (
     <aside className="sitebar" aria-label="Portfolio">
-      <span>Sample website</span>
+      <span>Demo Website · Tulya Jain</span>
       {/* Native navigation reloads the document-specific static CSP. */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/#collection">
-        <LayoutGrid size={14} /> All demos
+        <LayoutGrid size={14} /> Explore All Websites
       </a>
       <Enquire site={id} />
     </aside>
   );
 }
-export function Nav({
+export function Nav({ active,
   id,
   mark,
   links,
   action,
 }: {
   id: Site;
-  mark: ReactNode;
-  links: string[];
+  mark: ReactNode; active?:string;
+  links: (string|[string,string])[];
   action?: ReactNode;
 }) {
   const [open, set] = useState(false);
@@ -241,11 +241,11 @@ export function Nav({
         <nav aria-label={sites[id][1]} className={open ? "shown" : ""}>
           {links.map((link) => (
             <a
-              key={link}
-              href={"#" + link.replaceAll(" ", "-")}
+              key={String(link)} aria-current={typeof link!=="string"&&link[0]===active?"page":undefined}
+              href={typeof link==="string"?"#"+link.replaceAll(" ","-"):"/"+id+"/"+link[0]}
               onClick={() => set(false)}
             >
-              {link}
+              {typeof link==="string"?link:link[1]}
             </a>
           ))}
         </nav>
@@ -364,7 +364,7 @@ export function useSlot(times = ["10 am", "2 pm", "4 pm"], blocked = -1) {
   };
 }
 type FlowProps = {
-  title: string;
+  title: string; keys?:(key:string)=>void;
   children: ReactNode;
   summary: ReactNode;
   reset: () => void;
@@ -447,3 +447,4 @@ export function FAQs({ items }: { items: string[][] }) {
     </details>
   ));
 }
+
