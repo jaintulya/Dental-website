@@ -448,3 +448,11 @@
     white-space: normal;
   }
 }
+
+
+.folio .wordmark span{display:grid;line-height:1.06}.wordmark small{display:block;font:550 13px 'DM Sans Variable',sans-serif;letter-spacing:0;margin-top:3px}.folio .promise h1{font-size:6.65vw}.promise h1 em{font-size:1.19em}.caption{padding-bottom:2.5vw;color:#514d48;font-size:16px;max-width:76ch}.folio .talk{background:var(--orange);display:grid;gap:24px;justify-items:start}.talk h2{font-size:6vw}.fan{perspective:1300px}.cover{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--angle,-3deg)) rotateY(var(--tilt,0))}.cover.pos0{--tilt:12deg}.cover.pos2{--tilt:-12deg}.cover.salon b{font-size:19cqw}.cover.pos2 b{text-align:right}.folio .promise small{font-size:clamp(10px,1vw,16px)}.folio .works:not(.compact) a:last-child{grid-column:1/-1;display:grid;grid-template-columns:52% auto;gap:5%;align-items:center}.folio .works:not(.compact) a:last-child .frame{background:#2d2432}.works:not(.compact) a:last-child h3{font-size:3.6vw}.works:not(.compact) a:last-child p{font-size:1.5vw}
+@media(max-width:700px){.folio .promise h1{font-size:12.5vw}.folio .wordmark small{font-size:10px}.folio>header{padding:12px 3vw}.folio>header .wordmark{font-size:18px}.folio>header .discuss{font-size:11px}.folio>header a:not(.wordmark){font-size:11px}.folio .works:not(.compact) a:last-child{display:block}.works:not(.compact) a:last-child h3{font-size:23px}.works:not(.compact) a:last-child p,.caption{font-size:15px}.caption{padding-bottom:28px}.talk h2{font-size:11vw}.wordmark svg{width:30px}.folio footer{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.exhibit{animation:unfold linear both;animation-timeline:view();animation-range:exit 0% exit 100%}@keyframes unfold{to{transform:perspective(1100px) translateY(9%) rotateX(19deg) scale(.87)}}
+.works:not(.compact) .frame img{animation:liftPrint linear both;animation-timeline:view();animation-range:entry 0% entry 84%}@keyframes liftPrint{from{clip-path:inset(0 10% 0 10%);scale:.95}to{clip-path:inset(0);scale:1}}
+}}

@@ -15,11 +15,12 @@ import { Enquire, Pic } from "@/studio/ui";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "./portfolio.css";
 const covers = [
-  ["hotel-resort", "stay0", "Tidefold"],
-  ["salon", "style0", "Cut Paper"],
-  ["gym", "sport0", "REP DISTRICT"],
-  ["restaurant", "food0", "Tamarind"],
-  ["interior-design", "room0", "Plane & Grain"],
+  ["hotel-resort", "stay0", "Island"],
+  ["salon", "style0", "Hair Studio"],
+  ["gym", "sport0", "LIFT CLUB"],
+  ["restaurant", "food0", "Supper"],
+  ["interior-design", "room0", "Interiors"],
+  ["wedding-photography","vows0","Wedding Stories"],
 ] as const;
 function remember(id: Site, list: boolean, card: number) {
   try {
@@ -64,26 +65,13 @@ export default function Portfolio() {
     <div className="folio">
       <header>
         <a className="wordmark" href="#main">
-          <svg aria-hidden width="40" height="40" viewBox="0 0 40 40">
-            {Array.from({ length: 12 }, (_, i) => (
-              <rect
-                key={i}
-                x="17"
-                y="0"
-                width="6"
-                height="20"
-                transform={"rotate(" + i * 30 + " 20 20)"}
-              />
-            ))}
-          </svg>
-          {contact.name}
-        </a>
+          <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10"/><path fill="#161616" d="M5 10h23v7h-8v21h-7V17H5zm28 0h8v19q0 10-12 10h-5v-7h5q4 0 4-4z"/></svg><span>{contact.name}<small>Full Stack Developer</small></span></a>
         <a href="#collection">
           <LayoutGrid size={17} />
-          All 12 demos
+          All 13 websites
         </a>
         <a className="about" href="#process">
-          How it works
+          About me
         </a>
         <Enquire label="Discuss a website" />
       </header>
@@ -91,16 +79,15 @@ export default function Portfolio() {
         <section className="intro">
           <div className="promise">
             <small>
-              <span /> INDEPENDENT WEB STUDIO
+              <span /> TULYA JAIN　 /　 FULL STACK DEVELOPER
             </small>
             <h1>
-              Websites for
+              Websites with
               <br />
-              every <em>business.</em>
+              <em>character.</em>
             </h1>
             <p>
-              Explore 12 interactive website demos. See what your customers
-              could do online, from booking a visit to comparing homes.
+              I design and build fast, multipage websites for businesses. Explore 13 interactive examples, from a dental studio to a wedding photographer.
             </p>
             <a className="btn" href="#collection">
               Find your industry <ArrowDown size={19} />
@@ -135,14 +122,14 @@ export default function Portfolio() {
             <div className="slider row">
               <button
                 aria-label="Previous cover"
-                onClick={() => turn((card + 4) % 5)}
+                onClick={() => turn((card + covers.length - 1) % covers.length)}
               >
                 <ArrowLeft size={18} />
               </button>
               <span aria-live="polite">{sites[covers[card][0]][1]}</span>
               <button
                 aria-label="Next cover"
-                onClick={() => turn((card + 1) % 5)}
+                onClick={() => turn((card + 1) % covers.length)}
               >
                 <ArrowRight size={18} />
               </button>
@@ -152,7 +139,7 @@ export default function Portfolio() {
         <section id="collection">
           <div className="browse">
             <h2>
-              Browse by industry <sup>12</sup>
+              Explore the work <sup>13</sup>
             </h2>
             <div>
               <button
@@ -171,7 +158,7 @@ export default function Portfolio() {
               </button>
             </div>
           </div>
-          <div className={list ? "works compact" : "works"}>
+          <p className="caption">All 13 businesses are fictional. I created these demos to show my design and frontend development work.</p><div className={list ? "works compact" : "works"}>
             {slugs.map((id, i) => {
               const [category, name, feature] = sites[id];
               return (
@@ -205,27 +192,6 @@ export default function Portfolio() {
             })}
           </div>
         </section>
-        <section id="process" className="duo wrap">
-          <h2>
-            Start with <em>your</em>
-            <br />
-            customer.
-          </h2>
-          <div className="stack">
-            <p>
-              These are fictional businesses. Choose a demo and tell me what
-              people should be able to do on your site. We’ll agree on scope and
-              pricing, then tailor the design, words, photography and tools to
-              your business.
-            </p>
-            <Enquire label="Discuss a website" />
-          </div>
-        </section>
-      </main>
-      <footer className="row">
-        <Layers /> {contact.name}
-        <a href="#collection">All 12 demos ↑</a>
-      </footer>
-    </div>
-  );
-}
+        <section id="process" className="duo wrap"><div className="stack"><small>ABOUT / TULYA JAIN</small><h2>From first sketch<br/>to <em>final site.</em></h2><p>I’m Tulya, a Full Stack Developer. I work on both the design and the code, so the person you talk to about your business is also the person building your website.</p></div><div className="stack"><h3>01　Plan the pages</h3><p>Tell me what people ask before they call you. We’ll decide which pages your visitors need and agree on scope and pricing.</p><h3>02　Design around your work</h3><p>I’ll pair your colours, photography and words with a layout that works on a phone. Choose a gallery, a service menu or a catalogue.</p><h3>03　Build and launch</h3><p>I’ll build responsive pages, connect your enquiry links, add search and sharing details, and test the site before handover.</p></div></section>
+<section className="talk wrap"><small>CONTACT / WEBSITE DEVELOPMENT</small><h2>What do you <em>have in mind?</em></h2><Enquire label="Discuss a website on WhatsApp"/></section></main>
+<footer className="row"><Layers/> {contact.name} · Full Stack Developer<a href="#collection">All 13 websites ↑</a></footer></div>)}
