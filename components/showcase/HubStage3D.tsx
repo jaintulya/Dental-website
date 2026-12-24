@@ -1,17 +1,22 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type MutableRefObject } from 'react';
 import * as THREE from 'three';
 import { SHOWCASE_BUSINESSES } from '@/data/ecosystem';
 import { prefersReducedMotion } from '@/lib/motion';
 
+interface HubStage3DProps {
+  /** Normalized hero scroll progress (0 = start, 1 = flown deep through gallery). */
+  scrollRef?: MutableRefObject<number>;
+}
+
 /**
- * Interactive Three.js 3D Exhibition Stage for the Central Showcase Hub (/).
- * Renders floating dimensional framed gallery plates textured with the real
- * hero photography of all 12 independent business websites, orbiting gently
- * in cobalt gallery space with crisp metallic frames and subtle pointer parallax.
+ * Interactive Three.js Scroll-Controlled 3D Exhibition Tunnel for the Central Hub (/).
+ * Floats real framed hero photographs of all 12 independent business websites in deep
+ * ultramarine space. Scrolling flies the camera smoothly along the Z axis while pointer
+ * movement adds subtle spatial tilt.
  */
-export default function HubStage3D() {
+export default function HubStage3D({ scrollRef }: HubStage3DProps) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -39,42 +44,42 @@ export default function HubStage3D() {
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2('#0c1ea8', 0.042);
+    scene.fog = new THREE.FogExp2('#071378', 0.036);
 
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
     const isNarrow = width < 768;
-    camera.position.set(0, 0.35, isNarrow ? 14.5 : 11.4);
+    const baseCamZ = isNarrow ? 15.2 : 11.8;
+    camera.position.set(0, 0.3, baseCamZ);
 
-    const ambient = new THREE.AmbientLight('#eef2ff', 1.15);
+    const ambient = new THREE.AmbientLight('#eef2ff', 1.2);
     scene.add(ambient);
 
-    const key = new THREE.DirectionalLight('#ffffff', 1.35);
+    const key = new THREE.DirectionalLight('#ffffff', 1.3);
     key.position.set(5, 7, 10);
     scene.add(key);
 
-    const rim = new THREE.PointLight('#d4ff2a', 10, 28);
-    rim.position.set(-7, -2, 6);
-    scene.add(rim);
+    const limeLight = new THREE.PointLight('#d4ff2a', 14, 34);
+    limeLight.position.set(-7, -2, 6);
+    scene.add(limeLight);
 
     const group = new THREE.Group();
     scene.add(group);
 
-    // 16:10 gallery frame with crisp metallic side chassis
-    const cardW = 2.55;
-    const cardH = 1.62;
+    const cardW = 2.65;
+    const cardH = 1.66;
     const frameGeo = new THREE.BoxGeometry(cardW + 0.09, cardH + 0.09, 0.08);
     const faceGeo = new THREE.PlaneGeometry(cardW, cardH);
     const edgeGeo = new THREE.EdgesGeometry(frameGeo);
 
     const frameMatBase = new THREE.MeshStandardMaterial({
-      color: '#0b0d14',
-      roughness: 0.32,
-      metalness: 0.65,
+      color: '#08090e',
+      roughness: 0.28,
+      metalness: 0.72,
     });
     const edgeMat = new THREE.LineBasicMaterial({
       color: '#d4ff2a',
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.45,
     });
 
     const loader = new THREE.TextureLoader();
@@ -86,21 +91,15 @@ export default function HubStage3D() {
       baseAngle: number;
       radiusX: number;
       radiusZ: number;
-      speed: number;
       phase: number;
     }[] = [];
 
-    // Arrange 8 hero plates cleanly across the upper-right arc so the bottom-left headline stays unobstructed
-    const featured = SHOWCASE_BUSINESSES.slice(0, 12);
-    featured.forEach((biz, i) => {
+    SHOWCASE_BUSINESSES.forEach((biz, i) => {
       const holder = new THREE.Group();
-
       const chassis = new THREE.Mesh(frameGeo, frameMatBase);
-      const border = new THREE.LineSegments(edgeGeo, edgeMat);
-      chassis.add(border);
+      chassis.add(new THREE.LineSegments(edgeGeo, edgeMat));
       holder.add(chassis);
 
-      // Accent color shows while texture streams in
       const frontMat = new THREE.MeshBasicMaterial({
         color: new THREE.Color(biz.palette.accent),
       });
@@ -122,7 +121,6 @@ export default function HubStage3D() {
         }
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = Math.min(4, renderer?.capabilities.getMaxAnisotropy() || 1);
-        // Subtle cover crop to 16:10 so images never stretch
         const img = tex.image as HTMLImageElement | undefined;
         if (img && img.width && img.height) {
           const imgAspect = img.width / img.height;
@@ -143,10 +141,10 @@ export default function HubStage3D() {
         frontMat.needsUpdate = true;
       });
 
-      const angle = (i / featured.length) * Math.PI * 2;
-      const radiusX = i % 2 === 0 ? 5.2 : 6.1;
-      const radiusZ = i % 2 === 0 ? 2.4 : 3.2;
-      const baseY = 1.2 + Math.sin(angle * 2) * 1.45;
+      const angle = (i / SHOWCASE_BUSINESSES.length) * Math.PI * 2;
+      const radiusX = i % 2 === 0 ? 5.25 : 6.2;
+      const radiusZ = i % 2 === 0 ? 2.5 : 3.4;
+      const baseY = 1.15 + Math.sin(angle * 2) * 1.5;
       const centerX = isNarrow ? 0 : 1.75;
 
       holder.position.set(
@@ -154,27 +152,15 @@ export default function HubStage3D() {
         baseY,
         -1.6 + Math.sin(angle) * radiusZ,
       );
-      holder.rotation.y = -Math.cos(angle) * 0.28;
-      holder.rotation.x = Math.sin(angle) * 0.08;
-
       group.add(holder);
-      slabs.push({
-        holder,
-        baseY,
-        baseAngle: angle,
-        radiusX,
-        radiusZ,
-        speed: 0.045,
-        phase: i * 0.55,
-      });
+      slabs.push({ holder, baseY, baseAngle: angle, radiusX, radiusZ, phase: i * 0.55 });
     });
 
-    // Subtle spatial wireframe orbit ring behind the gallery
-    const ringGeo = new THREE.TorusGeometry(6.35, 0.015, 8, 120);
+    const ringGeo = new THREE.TorusGeometry(6.45, 0.015, 8, 120);
     const ringMat = new THREE.MeshBasicMaterial({
       color: '#d4ff2a',
       transparent: true,
-      opacity: 0.26,
+      opacity: 0.28,
     });
     materials.push(ringMat);
     const ring = new THREE.Mesh(ringGeo, ringMat);
@@ -196,7 +182,6 @@ export default function HubStage3D() {
       const w = host.clientWidth || window.innerWidth;
       const h = host.clientHeight || window.innerHeight;
       camera.aspect = w / h;
-      camera.position.z = w < 768 ? 14.5 : 11.4;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -208,20 +193,24 @@ export default function HubStage3D() {
     const tick = () => {
       rafId = requestAnimationFrame(tick);
       const t = clock.getElapsedTime();
-      const centerX = (host.clientWidth || window.innerWidth) < 768 ? 0 : 1.75;
+      const s = scrollRef ? scrollRef.current : 0;
+      const w = host.clientWidth || window.innerWidth;
+      const centerX = w < 768 ? 0 : 1.75;
+      const targetZ = (w < 768 ? 15.2 : 11.8) - s * 4.4;
 
-      group.rotation.y += (target.ry - group.rotation.y) * 0.05;
+      camera.position.z += (targetZ - camera.position.z) * 0.08;
+      camera.position.y = 0.3 + s * 0.65;
+      group.rotation.y += (target.ry + s * 0.32 - group.rotation.y) * 0.06;
       group.rotation.x += (target.rx - group.rotation.x) * 0.05;
-      ring.rotation.z = t * 0.04;
+      ring.rotation.z = t * 0.045 + s * 0.8;
 
-      for (const s of slabs) {
-        const a = s.baseAngle + t * s.speed;
-        s.holder.position.x = centerX + Math.cos(a) * s.radiusX;
-        s.holder.position.z = -1.6 + Math.sin(a) * s.radiusZ;
-        s.holder.position.y = s.baseY + Math.sin(t * 0.55 + s.phase) * 0.18;
-        // Gently face the viewer with dimensional perspective
-        s.holder.rotation.y = -Math.cos(a) * 0.28;
-        s.holder.rotation.z = Math.sin(t * 0.35 + s.phase) * 0.018;
+      for (const sl of slabs) {
+        const a = sl.baseAngle + t * 0.042 + s * 0.55;
+        sl.holder.position.x = centerX + Math.cos(a) * sl.radiusX;
+        sl.holder.position.z = -1.6 + Math.sin(a) * sl.radiusZ;
+        sl.holder.position.y = sl.baseY + Math.sin(t * 0.55 + sl.phase) * 0.18;
+        sl.holder.rotation.y = -Math.cos(a) * 0.3;
+        sl.holder.rotation.z = Math.sin(t * 0.35 + sl.phase) * 0.018;
       }
 
       renderer?.render(scene, camera);
@@ -244,7 +233,7 @@ export default function HubStage3D() {
         host.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [scrollRef]);
 
   return <div ref={hostRef} style={{ position: 'absolute', inset: 0 }} aria-hidden="true" />;
 }
