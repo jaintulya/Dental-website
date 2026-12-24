@@ -14,109 +14,109 @@ interface SiteChromeConfig {
 
 const HUB_CHROME: SiteChromeConfig = {
   favicon: '/favicons/hub.svg',
-  themeColor: '#102CF5',
+  themeColor: '#0E24F2',
   selectionBg: '#D4FF2A',
-  selectionFg: '#0B0D14',
-  scrollTrack: '#F5F3EC',
-  scrollThumb: '#102CF5',
+  selectionFg: '#08090E',
+  scrollTrack: '#FAFAFA',
+  scrollThumb: '#0E24F2',
 };
 
 const SITE_CHROME_MAP: Record<string, SiteChromeConfig> = {
   '/dentist': {
     favicon: '/favicons/dentist.svg',
-    themeColor: '#0B4A3E',
-    selectionBg: '#FF6F59',
+    themeColor: '#00897B',
+    selectionBg: '#FF5A4E',
     selectionFg: '#FFFFFF',
-    scrollTrack: '#DDF7EF',
-    scrollThumb: '#0B4A3E',
+    scrollTrack: '#EAF9F6',
+    scrollThumb: '#00897B',
   },
   '/gym': {
     favicon: '/favicons/gym.svg',
-    themeColor: '#0A0B0E',
+    themeColor: '#07080B',
     selectionBg: '#C8FF00',
-    selectionFg: '#0A0B0E',
-    scrollTrack: '#0A0B0E',
+    selectionFg: '#07080B',
+    scrollTrack: '#07080B',
     scrollThumb: '#3C4048',
   },
   '/salon': {
     favicon: '/favicons/salon.svg',
-    themeColor: '#D92B4B',
-    selectionBg: '#D92B4B',
-    selectionFg: '#FFF2EE',
-    scrollTrack: '#FFF2EE',
-    scrollThumb: '#260D16',
+    themeColor: '#F0185B',
+    selectionBg: '#F0185B',
+    selectionFg: '#FFFFFF',
+    scrollTrack: '#FFFFFF',
+    scrollThumb: '#0B0B0D',
   },
   '/restaurant': {
     favicon: '/favicons/restaurant.svg',
-    themeColor: '#2A0B0E',
-    selectionBg: '#F4A623',
-    selectionFg: '#1B0709',
-    scrollTrack: '#1B0709',
-    scrollThumb: '#6B3B2A',
+    themeColor: '#0E0E10',
+    selectionBg: '#FF9E00',
+    selectionFg: '#0E0E10',
+    scrollTrack: '#0E0E10',
+    scrollThumb: '#FF9E00',
   },
   '/real-estate': {
     favicon: '/favicons/real-estate.svg',
-    themeColor: '#0B1220',
-    selectionBg: '#D95F38',
-    selectionFg: '#FFFFFF',
-    scrollTrack: '#0B1220',
-    scrollThumb: '#2E405B',
+    themeColor: '#091326',
+    selectionBg: '#FF8A00',
+    selectionFg: '#091326',
+    scrollTrack: '#091326',
+    scrollThumb: '#2563EB',
   },
   '/interior-design': {
     favicon: '/favicons/interior-design.svg',
-    themeColor: '#1E40AF',
-    selectionBg: '#1E40AF',
-    selectionFg: '#F4EFE7',
-    scrollTrack: '#F4EFE7',
-    scrollThumb: '#8F8275',
+    themeColor: '#1A45E8',
+    selectionBg: '#1A45E8',
+    selectionFg: '#FFFFFF',
+    scrollTrack: '#F8F7F3',
+    scrollThumb: '#1A45E8',
   },
   '/hotel-resort': {
     favicon: '/favicons/hotel-resort.svg',
-    themeColor: '#0A4F5A',
-    selectionBg: '#F09A1A',
-    selectionFg: '#06282E',
-    scrollTrack: '#06282E',
-    scrollThumb: '#2C5F66',
+    themeColor: '#0A5C6B',
+    selectionBg: '#F5A623',
+    selectionFg: '#061822',
+    scrollTrack: '#061822',
+    scrollThumb: '#0A5C6B',
   },
   '/coaching': {
     favicon: '/favicons/coaching.svg',
-    themeColor: '#1A237E',
-    selectionBg: '#FF4F2B',
+    themeColor: '#1D2BFF',
+    selectionBg: '#FF3D1F',
     selectionFg: '#FFFFFF',
-    scrollTrack: '#F7F9FF',
-    scrollThumb: '#1A237E',
+    scrollTrack: '#FFFFFF',
+    scrollThumb: '#1D2BFF',
   },
   '/car-detailing': {
     favicon: '/favicons/car-detailing.svg',
-    themeColor: '#07090D',
+    themeColor: '#05070B',
     selectionBg: '#00E5FF',
-    selectionFg: '#07090D',
-    scrollTrack: '#07090D',
-    scrollThumb: '#3A404B',
+    selectionFg: '#05070B',
+    scrollTrack: '#05070B',
+    scrollThumb: '#00E5FF',
   },
   '/spa': {
     favicon: '/favicons/spa.svg',
-    themeColor: '#1E4D3B',
-    selectionBg: '#B97447',
-    selectionFg: '#F9F3EB',
-    scrollTrack: '#EFE5D8',
-    scrollThumb: '#4F665C',
+    themeColor: '#0E5A42',
+    selectionBg: '#1F8A7E',
+    selectionFg: '#FFFFFF',
+    scrollTrack: '#F7FAF8',
+    scrollThumb: '#0E5A42',
   },
   '/hostel-pg': {
     favicon: '/favicons/hostel-pg.svg',
-    themeColor: '#FFC928',
-    selectionBg: '#1D4ED8',
+    themeColor: '#FFE000',
+    selectionBg: '#1545F5',
     selectionFg: '#FFFFFF',
-    scrollTrack: '#FAF8F2',
-    scrollThumb: '#111318',
+    scrollTrack: '#FFFEFA',
+    scrollThumb: '#0D0E12',
   },
   '/event-planner': {
     favicon: '/favicons/event-planner.svg',
-    themeColor: '#6E1437',
-    selectionBg: '#E8B249',
-    selectionFg: '#180810',
-    scrollTrack: '#180810',
-    scrollThumb: '#7A2A48',
+    themeColor: '#C9184A',
+    selectionBg: '#EAB308',
+    selectionFg: '#12060E',
+    scrollTrack: '#12060E',
+    scrollThumb: '#C9184A',
   },
 };
 
@@ -140,18 +140,13 @@ export function StandaloneSiteChrome() {
 
   useEffect(() => {
     const cfg = resolveChrome(pathname);
-
-    // 1. Update CSS custom properties for ::selection and themed scrollbar
     const root = document.documentElement;
     root.style.setProperty('--site-selection-bg', cfg.selectionBg);
     root.style.setProperty('--site-selection-fg', cfg.selectionFg);
     root.style.setProperty('--site-scroll-track', cfg.scrollTrack);
     root.style.setProperty('--site-scroll-thumb', cfg.scrollThumb);
 
-    // 2. Sync <link rel="icon"> immediately on SPA route transitions
-    const existingIcons = document.querySelectorAll<HTMLLinkElement>(
-      'link[rel="icon"], link[rel="shortcut icon"]',
-    );
+    const existingIcons = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="shortcut icon"]');
     if (existingIcons.length === 0) {
       const link = document.createElement('link');
       link.rel = 'icon';
@@ -165,7 +160,6 @@ export function StandaloneSiteChrome() {
       });
     }
 
-    // 3. Sync <meta name="theme-color">
     let themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (!themeMeta) {
       themeMeta = document.createElement('meta');
@@ -174,7 +168,6 @@ export function StandaloneSiteChrome() {
     }
     themeMeta.content = cfg.themeColor;
 
-    // 4. Scroll to top on forward route transitions (let browser handle Back/Forward or hash jumps)
     if (prevPathRef.current !== pathname) {
       prevPathRef.current = pathname;
       if (!isPopStateRef.current && !window.location.hash) {

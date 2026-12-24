@@ -62,10 +62,10 @@ export const SHOWCASE_BUSINESSES: BusinessShowcaseEntry[] = [
     previewImage: '/assets/dentist/hero-operatory.jpg',
     previewAlt: 'Mint & Enamel sunlit dental operatory',
     palette: {
-      bg: '#DDF7EF',
+      bg: '#EAF9F6',
       surface: '#FFFFFF',
-      accent: '#FF6F59',
-      text: '#0B4A3E',
+      accent: '#FF5A4E',
+      text: '#00695C',
     },
     sectorGroup: 'Health & Beauty',
     pages: [
@@ -128,10 +128,10 @@ export const SHOWCASE_BUSINESSES: BusinessShowcaseEntry[] = [
     previewImage: '/assets/salon/hero.jpg',
     previewAlt: 'Verve & Velvet editorial hair portrait',
     palette: {
-      bg: '#FFF2EE',
-      surface: '#FFFFFF',
-      accent: '#D92B4B',
-      text: '#260D16',
+      bg: '#FFFFFF',
+      surface: '#F2F3F6',
+      accent: '#F0185B',
+      text: '#0B0B0D',
     },
     sectorGroup: 'Health & Beauty',
     pages: [
@@ -162,10 +162,10 @@ export const SHOWCASE_BUSINESSES: BusinessShowcaseEntry[] = [
     previewImage: '/assets/restaurant/hero.jpg',
     previewAlt: 'Saffron Smoke candlelit wood-fire dining table',
     palette: {
-      bg: '#2A0B0E',
-      surface: '#1A0709',
-      accent: '#F4A623',
-      text: '#FAF0E0',
+      bg: '#0E0E10',
+      surface: '#17171B',
+      accent: '#FF9E00',
+      text: '#FAF9F5',
     },
     sectorGroup: 'Food & Hospitality',
     pages: [
@@ -196,10 +196,10 @@ export const SHOWCASE_BUSINESSES: BusinessShowcaseEntry[] = [
     previewImage: '/assets/real-estate/villa-exterior.jpg',
     previewAlt: 'Skyline Atelier luxury villa architecture',
     palette: {
-      bg: '#0B1220',
-      surface: '#131D30',
-      accent: '#D95F38',
-      text: '#EFECE6',
+      bg: '#091326',
+      surface: '#F4F6F9',
+      accent: '#FF8A00',
+      text: '#2563EB',
     },
     sectorGroup: 'Real Estate & Living',
     pages: [
@@ -230,10 +230,10 @@ export const SHOWCASE_BUSINESSES: BusinessShowcaseEntry[] = [
     previewImage: '/assets/interior-design/hero-reset.jpg',
     previewAlt: 'Terra Form Studio curved limewash living room with cobalt art',
     palette: {
-      bg: '#F4EFE7',
+      bg: '#F8F7F3',
       surface: '#FFFFFF',
-      accent: '#1E40AF',
-      text: '#1B2A22',
+      accent: '#1A45E8',
+      text: '#121210',
     },
     sectorGroup: 'Real Estate & Living',
     pages: [
@@ -367,10 +367,10 @@ export const SHOWCASE_BUSINESSES: BusinessShowcaseEntry[] = [
     previewImage: '/assets/spa/hero-reset.jpg',
     previewAlt: 'Lotus Mist stone basin spa courtyard at dawn',
     palette: {
-      bg: '#EFE5D8',
-      surface: '#F4DDE0',
-      accent: '#1E4D3B',
-      text: '#1E4D3B',
+      bg: '#F7FAF8',
+      surface: '#E1EFE8',
+      accent: '#0E5A42',
+      text: '#12241D',
     },
     sectorGroup: 'Health & Beauty',
     pages: [
@@ -435,10 +435,10 @@ export const SHOWCASE_BUSINESSES: BusinessShowcaseEntry[] = [
     previewImage: '/assets/event-planner/hero.jpg',
     previewAlt: 'Velvet Marigold twilight palace wedding courtyard',
     palette: {
-      bg: '#6E1437',
-      surface: '#FDF6EC',
-      accent: '#E8B249',
-      text: '#FDF6EC',
+      bg: '#12060E',
+      surface: '#FFFDF9',
+      accent: '#C9184A',
+      text: '#EAB308',
     },
     sectorGroup: 'Events & Weddings',
     pages: [
