@@ -4,7 +4,7 @@ for (const pair of process.argv.slice(2)) {
   const [key, file] = pair.split("=");
   const { width, height } = await sharp(file).metadata();
   console.log(key, basename(file), width, height);
-  const grid = key === "dental" ? 1 : 2;
+  const grid = ["dental","smile","vows","supper"].includes(key) ? 1 : 2;
   const w = Math.floor(width / grid),
     h = Math.floor(height / grid);
   for (let i = 0; i < grid ** 2; i++)
@@ -25,3 +25,4 @@ for (const pair of process.argv.slice(2)) {
         );
     }
 }
+
