@@ -89,7 +89,7 @@ function createPlateDecal(color: string, textColor: string, label: string): THRE
     ctx.font = '800 132px sans-serif';
     ctx.fillText(label, 0, -96);
     ctx.font = '700 32px monospace';
-    ctx.fillText('KG · LOHA 14', 0, 118);
+    ctx.fillText('KG · IRON VOLT', 0, 118);
 
     // Hub cut ring
     ctx.fillStyle = '#181a1f';
@@ -140,19 +140,19 @@ export default function BarbellScene({ sceneRef, active, onReady, onError }: Bar
     camera.position.set(0, 0.28, 3.25);
 
     // Industrial single-source studio lighting (warm overhead key + cool rim)
-    const ambient = new THREE.AmbientLight('#f4f3ee', 0.42);
+    const ambient = new THREE.AmbientLight('#f5f6f2', 0.45);
     scene.add(ambient);
 
-    const key = new THREE.DirectionalLight('#fff2e2', 2.8);
-    key.position.set(2.4, 3.5, 2.8);
+    const key = new THREE.DirectionalLight('#ffffff', 2.9);
+    key.position.set(2.4, 3.6, 2.9);
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight('#c4cedc', 1.35);
-    rim.position.set(-3.0, 1.4, -2.5);
+    const rim = new THREE.DirectionalLight('#9bb2d4', 1.45);
+    rim.position.set(-3.2, 1.5, -2.5);
     scene.add(rim);
 
-    const accent = new THREE.PointLight('#ff521b', 1.1, 5.5);
-    accent.position.set(0, -0.75, 1.4);
+    const accent = new THREE.PointLight('#c8ff00', 2.2, 6.2);
+    accent.position.set(0, -0.78, 1.45);
     scene.add(accent);
 
     const rig = new THREE.Group();
@@ -203,7 +203,7 @@ export default function BarbellScene({ sceneRef, active, onReady, onError }: Bar
     // Center grip knurl ring markers
     const ringGeo = new THREE.CylinderGeometry(0.0178, 0.0178, 0.008, 24);
     ringGeo.rotateZ(Math.PI / 2);
-    const ringMat = new THREE.MeshStandardMaterial({ color: '#ff521b', roughness: 0.4, metalness: 0.3 });
+    const ringMat = new THREE.MeshStandardMaterial({ color: '#c8ff00', roughness: 0.32, metalness: 0.35 });
     for (const x of [-0.41, 0.41]) {
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.position.x = x;
@@ -259,9 +259,9 @@ export default function BarbellScene({ sceneRef, active, onReady, onError }: Bar
     const collarGeo = new THREE.CylinderGeometry(0.044, 0.044, 0.036, 24);
     collarGeo.rotateZ(Math.PI / 2);
     const collarMat = new THREE.MeshStandardMaterial({
-      color: '#ff521b',
+      color: '#c8ff00',
       metalness: 0.35,
-      roughness: 0.38,
+      roughness: 0.32,
     });
     const collarL = new THREE.Mesh(collarGeo, collarMat);
     const collarR = new THREE.Mesh(collarGeo, collarMat);

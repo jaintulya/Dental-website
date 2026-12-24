@@ -85,11 +85,11 @@ export const LOAD_STAGES: LoadStage[] = [
 ];
 
 export const PLATE_SPECS = [
-  { kg: 25, color: '#FF521B', textColor: '#09090B', thickness: 0.056, radius: 0.225, label: '25' },
-  { kg: 20, color: '#ECEAE3', textColor: '#09090B', thickness: 0.048, radius: 0.225, label: '20' },
-  { kg: 15, color: '#2E3239', textColor: '#F4F3EE', thickness: 0.042, radius: 0.225, label: '15' },
-  { kg: 10, color: '#70757F', textColor: '#09090B', thickness: 0.036, radius: 0.225, label: '10' },
-  { kg: 5, color: '#D94312', textColor: '#F4F3EE', thickness: 0.028, radius: 0.195, label: '5' },
+  { kg: 25, color: '#C8FF00', textColor: '#0A0B0E', thickness: 0.056, radius: 0.225, label: '25' },
+  { kg: 20, color: '#F5F6F2', textColor: '#0A0B0E', thickness: 0.048, radius: 0.225, label: '20' },
+  { kg: 15, color: '#1F242D', textColor: '#F5F6F2', thickness: 0.042, radius: 0.225, label: '15' },
+  { kg: 10, color: '#7A8596', textColor: '#0A0B0E', thickness: 0.036, radius: 0.225, label: '10' },
+  { kg: 5, color: '#9BFF00', textColor: '#0A0B0E', thickness: 0.028, radius: 0.195, label: '5' },
 ] as const;
 
 export interface BoardPlan {

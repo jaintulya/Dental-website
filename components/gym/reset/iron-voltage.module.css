@@ -1,18 +1,20 @@
-/* Creative Reset — Iron Voltage (/gym).
- * Palette: Acid Chartreuse #C8FF00, Pitch Concrete #0A0B0E, Steel #14171D, Signal White #F5F6F2.
+/* Iron Voltage (/gym) — Full High-Voltage Motion Film Edition
+ * Palette: Acid Chartreuse #C8FF00, Obsidian #07080B, Graphite #11141B, Signal White #F5F6F2.
  */
 
 .gymRoot {
   --g-lime: #c8ff00;
-  --g-bg: #0a0b0e;
-  --g-surface: #14171d;
+  --g-bg: #07080b;
+  --g-surface: #11141b;
+  --g-panel: #171b24;
   --g-ink: #f5f6f2;
-  --g-mute: #a3a9b5;
-  --g-rule: rgba(245, 246, 242, 0.14);
+  --g-mute: #9ea6b4;
+  --g-rule: rgba(245, 246, 242, 0.13);
   --g-display: var(--font-gv-display), Impact, sans-serif;
   --g-body: var(--font-gv-body), system-ui, sans-serif;
   --g-mono: var(--font-gv-mono), monospace;
 
+  position: relative;
   min-height: 100svh;
   background: var(--g-bg);
   color: var(--g-ink);
@@ -20,20 +22,49 @@
   overflow-x: clip;
 }
 
+.gymRoot :global(::selection) {
+  background: var(--g-lime);
+  color: var(--g-bg);
+}
+
+/* ---------- Live Scroll Voltage Rail ---------- */
+.progressRail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  background: rgba(245, 246, 242, 0.08);
+  pointer-events: none;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  background: var(--g-lime);
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 12px rgba(200, 255, 0, 0.65);
+}
+
+/* ---------- Header ---------- */
 .gymHeader {
   position: fixed;
   inset: 0 0 auto 0;
-  z-index: 50;
+  z-index: 60;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding: 0.9rem clamp(1rem, 4vw, 3rem);
-  background: linear-gradient(180deg, rgba(10, 11, 14, 0.92), rgba(10, 11, 14, 0));
+  background: linear-gradient(180deg, rgba(7, 8, 11, 0.92), rgba(7, 8, 11, 0));
+  backdrop-filter: blur(8px);
 }
 
 .brand {
   font-family: var(--g-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -42,6 +73,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  white-space: nowrap;
 }
 
 .brandBolt {
@@ -50,26 +82,28 @@
   height: 22px;
   background: var(--g-lime);
   transform: skewX(-18deg);
+  box-shadow: 0 0 14px rgba(200, 255, 0, 0.45);
 }
 
 .navLinks {
   display: none;
-  gap: 1.5rem;
+  gap: 1.7rem;
   font-family: var(--g-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-@media (min-width: 780px) {
+@media (min-width: 820px) {
   .navLinks {
     display: flex;
   }
 }
 
 .navLinks a {
-  color: var(--g-ink);
+  color: rgba(245, 246, 242, 0.85);
   text-decoration: none;
+  transition: color 180ms ease;
 }
 
 .navLinks a:hover {
@@ -81,45 +115,52 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  min-height: 44px;
-  padding: 0 1.25rem;
+  min-height: 42px;
+  padding: 0 1.15rem;
   background: var(--g-lime);
-  color: #0a0b0e;
+  color: #07080b;
   font-family: var(--g-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
   border: 0;
   cursor: pointer;
-  transform: skewX(-8deg);
-  transition: transform 180ms ease, background-color 180ms ease;
+  transform: skewX(-10deg);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .limeCta > span {
-  transform: skewX(8deg);
-  display: inline-block;
+  transform: skewX(10deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .limeCta:hover {
   background: #dcff5e;
-  transform: skewX(-8deg) translateY(-2px);
+  box-shadow: 0 0 26px rgba(200, 255, 0, 0.35);
+  transform: skewX(-10deg) translateY(-2px);
 }
 
+/* ---------- Chapter 0: Explosive Hero ---------- */
 .hero {
   position: relative;
   min-height: 100svh;
   display: grid;
   align-items: end;
-  padding: 7rem clamp(1rem, 4vw, 3rem) clamp(2.8rem, 6vw, 4.5rem);
+  padding: 6.5rem clamp(1rem, 4vw, 3rem) clamp(4.2rem, 6vw, 4.5rem);
   overflow: clip;
 }
 
 .heroMedia {
   position: absolute;
-  inset: -4% 0;
+  inset: -6% 0;
   z-index: 0;
+  will-change: transform;
 }
 
 .heroScrim {
@@ -127,58 +168,87 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(110deg, rgba(10, 11, 14, 0.92) 0%, rgba(10, 11, 14, 0.48) 54%, rgba(200, 255, 0, 0.12) 100%),
-    linear-gradient(180deg, rgba(10, 11, 14, 0.65) 0%, transparent 40%, rgba(10, 11, 14, 0.96) 100%);
+    linear-gradient(112deg, rgba(7, 8, 11, 0.94) 0%, rgba(7, 8, 11, 0.5) 54%, rgba(200, 255, 0, 0.14) 100%),
+    linear-gradient(180deg, rgba(7, 8, 11, 0.65) 0%, transparent 40%, #07080b 100%);
+}
+
+.heroGridLines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(200, 255, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 255, 0, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
 }
 
 .heroBgWord {
   position: absolute;
-  right: -2vw;
-  top: 16%;
+  right: -4vw;
+  top: 14%;
   z-index: 1;
   font-family: var(--g-display);
-  font-size: clamp(7rem, 21vw, 22rem);
+  font-size: clamp(8rem, 23vw, 24rem);
   line-height: 0.8;
   font-weight: 800;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(200, 255, 0, 0.22);
+  -webkit-text-stroke: 1.5px rgba(200, 255, 0, 0.25);
   pointer-events: none;
   user-select: none;
+  will-change: transform;
 }
 
 .heroInner {
   position: relative;
   z-index: 2;
-  max-width: 1360px;
+  max-width: 1400px;
   width: 100%;
   margin: 0 auto;
 }
 
 .kicker {
   font-family: var(--g-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--g-lime);
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--g-lime);
+  box-shadow: 0 0 10px var(--g-lime);
+  animation: voltPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes voltPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
 }
 
 .heroTitle {
   font-family: var(--g-display);
-  font-size: clamp(4rem, 11vw, 10.5rem);
+  font-size: clamp(3.6rem, 11.4vw, 10.8rem);
   font-weight: 800;
-  line-height: 0.84;
+  line-height: 0.83;
   text-transform: uppercase;
-  margin: 0.4rem 0 0;
+  margin: 0.45rem 0 0;
   letter-spacing: -0.02em;
 }
 
 .heroAccent {
   color: var(--g-lime);
+  text-shadow: 0 0 42px rgba(200, 255, 0, 0.22);
 }
 
 .heroBottom {
-  margin-top: 1.6rem;
+  margin-top: 1.65rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -189,28 +259,181 @@
 .heroLead {
   max-width: 44ch;
   margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: rgba(245, 246, 242, 0.86);
+  font-size: 1.02rem;
+  line-height: 1.58;
+  color: rgba(245, 246, 242, 0.88);
 }
 
+.scrollCue {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  font-family: var(--g-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 246, 242, 0.65);
+}
+
+@media (min-width: 820px) {
+  .scrollCue { display: inline-flex; }
+}
+
+/* ---------- Chapter 1: Pinned 3D Barbell Loading Stage ---------- */
+.loadPin {
+  position: relative;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 64% 52% at 50% 56%, rgba(200, 255, 0, 0.14), rgba(17, 20, 27, 0.4) 48%, #07080b 80%);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(5.8rem, 7.5vw, 6.6rem) clamp(1rem, 4vw, 3rem) clamp(2.2rem, 4vw, 3rem);
+  border-top: 1px solid var(--g-rule);
+  border-bottom: 1px solid var(--g-rule);
+  overflow: clip;
+}
+
+.loadFlash {
+  position: absolute;
+  inset: 0;
+  background: var(--g-lime);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.loadRing {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  margin-top: -120px;
+  border-radius: 50%;
+  border: 3px solid var(--g-lime);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.loadTopBar {
+  position: relative;
+  z-index: 3;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+}
+
+.loadHeadline {
+  font-family: var(--g-display);
+  font-size: clamp(2.1rem, 5.4vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin: 0.35rem 0 0;
+}
+
+.loadCounterBox {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.loadKg {
+  font-family: var(--g-display);
+  font-size: clamp(3.4rem, 9.2vw, 7.6rem);
+  font-weight: 800;
+  line-height: 0.8;
+  color: var(--g-lime);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 36px rgba(200, 255, 0, 0.28);
+}
+
+.loadUnit {
+  font-family: var(--g-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--g-mute);
+}
+
+.loadStageWrap {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1400px;
+  min-height: clamp(240px, 44vh, 460px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loadBottomBar {
+  position: relative;
+  z-index: 3;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--g-rule);
+}
+
+@media (min-width: 768px) {
+  .loadBottomBar {
+    padding-right: 220px;
+  }
+}
+
+.stagePips {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.pip {
+  height: 6px;
+  width: clamp(22px, 3vw, 44px);
+  background: rgba(245, 246, 242, 0.16);
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.pipActive {
+  background: var(--g-lime);
+  box-shadow: 0 0 10px rgba(200, 255, 0, 0.55);
+}
+
+/* ---------- Velocity Ticker ---------- */
 .ticker {
   background: var(--g-lime);
-  color: #0a0b0e;
+  color: #07080b;
   overflow: hidden;
-  padding: 0.85rem 0;
+  padding: 0.9rem 0;
   font-family: var(--g-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  border-top: 2px solid #07080b;
+  border-bottom: 2px solid #07080b;
 }
 
 .tickerTrack {
   display: flex;
   width: max-content;
   gap: 2.5rem;
-  animation: gvScroll 24s linear infinite;
+  animation: gvScroll 22s linear infinite;
 }
 
 @keyframes gvScroll {
@@ -218,136 +441,229 @@
   to { transform: translateX(-50%); }
 }
 
-.section {
-  max-width: 1360px;
+/* ---------- Chapter 3: Pinned Horizontal Floor Reel ---------- */
+.reelSection {
+  position: relative;
+  background: var(--g-bg);
+  padding-top: clamp(3.5rem, 5.5vw, 5rem);
+  overflow: clip;
+}
+
+.reelHeader {
+  max-width: 1400px;
   margin: 0 auto;
-  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+  padding: 0 clamp(1rem, 4vw, 3rem) 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
 }
 
 .h2 {
   font-family: var(--g-display);
-  font-size: clamp(2.8rem, 6.2vw, 5.6rem);
+  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
   font-weight: 800;
-  line-height: 0.88;
+  line-height: 0.87;
   text-transform: uppercase;
   margin: 0.4rem 0 0;
 }
 
-.progGrid {
-  margin-top: 2.8rem;
-  display: grid;
-  gap: 1.6rem;
+.reelViewport {
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 }
 
-@media (min-width: 860px) {
-  .progGrid {
-    grid-template-columns: repeat(3, 1fr);
+@media (min-width: 960px) {
+  .reelViewport {
+    overflow: hidden;
   }
 }
 
-.progCard {
+.reelTrack {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0 clamp(1rem, 4vw, 3rem) 3.5rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.zoneSlide {
   position: relative;
+  width: min(84vw, 440px);
+  height: clamp(380px, 60vh, 560px);
   border: 1px solid var(--g-rule);
   background: var(--g-surface);
   overflow: hidden;
-  transition: border-color 220ms ease;
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  display: grid;
+  align-items: end;
 }
 
-.progCard:hover {
-  border-color: var(--g-lime);
+@media (min-width: 960px) {
+  .zoneSlide {
+    width: min(56vw, 760px);
+    height: min(64vh, 580px);
+  }
 }
 
-.progImg {
+.zoneOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 8, 11, 0.1) 0%, rgba(7, 8, 11, 0.42) 55%, rgba(7, 8, 11, 0.94) 100%);
+  z-index: 1;
+}
+
+.zoneContent {
   position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
+  z-index: 2;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
 }
 
-.progBody {
-  padding: 1.35rem;
-}
-
-.progNum {
-  font-family: var(--g-mono);
-  font-size: 0.7rem;
-  color: var(--g-lime);
-  letter-spacing: 0.14em;
-}
-
-.progTitle {
+.zoneBigNum {
+  position: absolute;
+  top: 0.9rem;
+  right: 1.2rem;
+  z-index: 2;
   font-family: var(--g-display);
-  font-size: 2rem;
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+  line-height: 0.85;
   font-weight: 800;
-  text-transform: uppercase;
-  margin: 0.2rem 0 0.4rem;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(200, 255, 0, 0.65);
 }
 
+.zoneMetric {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.3rem 0.65rem;
+  background: var(--g-lime);
+  color: #07080b;
+  font-family: var(--g-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- Chapter 4: Interactive Fee Configurator ---------- */
 .ratesBand {
   background: var(--g-surface);
   border-top: 1px solid var(--g-rule);
   border-bottom: 1px solid var(--g-rule);
 }
 
-.ratesRow {
-  display: grid;
-  gap: 1rem;
-  margin-top: 2.4rem;
-  border-top: 1px solid var(--g-rule);
+.section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem);
 }
 
-.rateItem {
+.calcGrid {
+  margin-top: 2.5rem;
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.5rem 1.5rem;
-  align-items: center;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--g-rule);
+  gap: 2rem;
 }
 
-@media (min-width: 720px) {
-  .rateItem {
-    grid-template-columns: 1.2fr 1.6fr auto;
+@media (min-width: 960px) {
+  .calcGrid {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3.5rem;
+    align-items: start;
   }
 }
 
-.ratePrice {
-  font-family: var(--g-display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  color: var(--g-lime);
-  font-variant-numeric: tabular-nums;
+.tierRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
 }
 
-.formGrid {
+.tierBtn {
+  min-height: 54px;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--g-rule);
+  background: var(--g-bg);
+  color: var(--g-ink);
+  font-family: var(--g-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.tierBtnActive {
+  background: var(--g-lime);
+  border-color: var(--g-lime);
+  color: #07080b;
+}
+
+.addonList {
+  margin-top: 1.6rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.addonBtn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1.5px solid var(--g-rule);
+  background: var(--g-bg);
+  color: var(--g-ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.addonBtnActive {
+  border-color: var(--g-lime);
+  background: rgba(200, 255, 0, 0.08);
+}
+
+.readoutBox {
+  background: #07080b;
+  border: 2px solid var(--g-lime);
+  padding: clamp(1.6rem, 3vw, 2.5rem);
+  box-shadow: 0 0 48px rgba(200, 255, 0, 0.09);
+}
+
+.bigPrice {
+  font-family: var(--g-display);
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--g-lime);
+  font-variant-numeric: tabular-nums;
+  margin: 0.45rem 0;
+}
+
+/* ---------- Chapter 5: Live-Printed Free Trial Pass ---------- */
+.trialGrid {
   margin-top: 2.5rem;
   display: grid;
   gap: 2.5rem;
-  align-items: start;
+  align-items: center;
 }
 
-@media (min-width: 900px) {
-  .formGrid {
+@media (min-width: 960px) {
+  .trialGrid {
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
   }
 }
 
 .formBox {
-  border: 1px solid rgba(200, 255, 0, 0.35);
+  border: 1px solid var(--g-rule);
   background: var(--g-surface);
   padding: clamp(1.5rem, 3vw, 2.4rem);
-}
-
-.input {
-  width: 100%;
-  min-height: 46px;
-  padding: 0 0.85rem;
-  background: var(--g-bg);
-  border: 1px solid var(--g-rule);
-  color: var(--g-ink);
-  font-family: var(--g-body);
-  font-size: 0.95rem;
-  margin-top: 0.35rem;
 }
 
 .label {
@@ -360,10 +676,56 @@
   margin-bottom: 1rem;
 }
 
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0.9rem;
+  background: var(--g-bg);
+  border: 1px solid var(--g-rule);
+  color: var(--g-ink);
+  font-family: var(--g-body);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.input:focus {
+  outline: 2px solid var(--g-lime);
+  outline-offset: 1px;
+}
+
+.passCard {
+  background: var(--g-lime);
+  color: #07080b;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border: 2px solid #07080b;
+  box-shadow: 12px 12px 0 rgba(200, 255, 0, 0.22);
+  transform: rotate(-1.5deg);
+  transition: transform 280ms ease;
+}
+
+.passCard:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.barcode {
+  height: 40px;
+  margin-top: 1.2rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #07080b 0 3px,
+    transparent 3px 6px,
+    #07080b 6px 8px,
+    transparent 8px 13px,
+    #07080b 13px 17px,
+    transparent 17px 20px
+  );
+  opacity: 0.85;
+}
+
 .footer {
   border-top: 1px solid var(--g-rule);
-  background: #06070a;
-  padding: 2.5rem clamp(1rem, 4vw, 3rem) 5.5rem;
+  background: #050608;
+  padding: 2.2rem clamp(1rem, 4vw, 3rem) 5.5rem;
   font-family: var(--g-mono);
   font-size: 0.72rem;
   color: var(--g-mute);
@@ -371,6 +733,12 @@
 
 @media (min-width: 768px) {
   .footer {
-    padding-bottom: 2.5rem;
+    padding-bottom: 2.2rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack { animation: none; }
+  .liveDot { animation: none; }
+  .passCard { transform: none; }
 }

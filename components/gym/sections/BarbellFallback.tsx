@@ -96,8 +96,8 @@ export function BarbellFallback({ pairs }: BarbellFallbackProps) {
           opacity: pairs >= 5 ? 1 : 0,
         }}
       >
-        <rect x="64" y="122" width="14" height="36" rx="2" fill="#FF521B" />
-        <rect x="822" y="122" width="14" height="36" rx="2" fill="#FF521B" />
+        <rect x="64" y="122" width="14" height="36" rx="2" fill="#C8FF00" />
+        <rect x="822" y="122" width="14" height="36" rx="2" fill="#C8FF00" />
       </g>
     </svg>
   );
