@@ -19,7 +19,12 @@ try {
         (id === "index" ? "" : id),
       {
         port: chrome.port,
-        onlyCategories: ["performance", "accessibility"],
+        onlyCategories: [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo",
+        ],
         logLevel: "error",
         formFactor: "mobile",
       },
@@ -34,6 +39,8 @@ try {
       lhr.categories.performance.score,
       lhr.categories.accessibility.score,
       ...stats,
+      lhr.categories["best-practices"].score,
+      lhr.categories.seo.score,
     ];
     console.log(id, rows[id]);
     writeFileSync("qa-output/lab.json", JSON.stringify(rows, null, 2));

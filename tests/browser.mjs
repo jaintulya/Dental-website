@@ -35,7 +35,7 @@ try {
         problems.push(req.url().slice(0, 95));
     });
     try {
-      for (const width of [1440, 1024, 768, 390, 320]) {
+      for (const width of [1440, 1920, 1024, 768, 430, 390, 360, 320]) {
         await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });
         if (width === 1440 || width === 390) {
           const res = await page.goto(url, { timeout: 16000 });
@@ -70,7 +70,7 @@ try {
                 ))
               )
                 problems.push("hash " + target);
-            } else links.add(target);
+            } else if(target.startsWith("/")) links.add(target);
           assert.equal(await page.locator("h1").count(), 1);
           if (n)
             assert.match(
@@ -192,3 +192,4 @@ try {
 } finally {
   await browser.close();
 }
+

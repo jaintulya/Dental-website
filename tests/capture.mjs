@@ -42,6 +42,15 @@ try {
       .resize(1200, 630, { position: "top" })
       .jpeg({ quality: 86 })
       .toFile(file + ".jpg");
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.waitForTimeout(220);
+    await sharp(
+      await p.screenshot({ clip: { x: 0, y, width: 390, height: 790 } }),
+    )
+      .resize(340)
+      .webp({ quality: 84 })
+      .toFile(file + "-phone.webp");
+    await p.setViewportSize({ width: 1440, height: 960 });
     console.log(key);
   }
 } finally {

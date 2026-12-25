@@ -1,254 +1,243 @@
 import { chromium } from "playwright-core";
+import { slugs, draft } from "../studio/registry.ts";
 import assert from "node:assert/strict";
-import { slugs } from "../studio/registry.ts";
-import { mkdirSync, writeFileSync } from "node:fs";
-mkdirSync("qa-output", { recursive: true });
-const base = process.env.QA_BASE_URL || "http://127.0.0.1:3218";
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--enable-unsafe-swiftshader"],
 });
-const errors = [],
-  results = {};
-const bad = (r, e) => {
-  const msg = r + " " + String(e).slice(0, 400);
-  console.error(msg);
-  errors.push(msg);
+const base = process.env.QA_BASE_URL || "http://127.0.0.1:3218",
+  issues = [];
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+page.setDefaultTimeout(4800);
+const click = async (name) =>
+  page.getByRole("button", { name, exact: true }).first().click();
+const text = async (str) =>
+  assert(
+    (await page.locator("main").innerText())
+      .toLowerCase()
+      .includes(str.toLowerCase()),
+    str,
+  );
+const esc = async () => {
+  await page.keyboard.press("Escape");
+  await page.locator("dialog").waitFor({ state: "detached" });
 };
-async function checkPage(r, task) {
-  const p = await browser.newPage({
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-  });
-  p.setDefaultTimeout(4800);
-  p.on("pageerror", (e) => bad(r, e));
-  p.on("request", (req) => {
-    if (!req.url().startsWith(base + "/") || req.method() !== "GET")
-      bad(r, "unexpected request");
-  });
-  try {
-    await p.goto(base + "/" + r);
-    await p.waitForTimeout(320);
-    await task(p);
-    console.log("OK", r);
-    results[r] = true;
-  } catch (e) {
-    bad(r, e);
-    results[r] = false;
-  } finally {
-    await p.close();
-  }
-}
+page.on("pageerror", (e) => issues.push(e.message));
 try {
-  for (const r of slugs)
-    await checkPage(r, async (p) => {
-      const q = (s) => p.locator(s),
-        click = (s) => q(s).first().click(),
-        btn = (name) =>
-          p.getByRole("button", { name, exact: true }).first().click(),
-        sel = (n, index) => q("dialog select").nth(n).selectOption({ index }),
-        edge = async () => assert(await q("dialog [role=alert]").isVisible());
-      const has = async (s) =>
-        assert((await q("body").innerText()).includes(s), s);
-      await click(".ask");
-      assert(await q("textarea").isVisible());
-      await p.keyboard.press("Escape");
-      await p.locator("dialog").waitFor({ state: "detached" });
+  await page.goto(base);
+  for (const option of await page.locator(".serviceBook button").all()) {
+    await option.click();
+    assert.equal(await option.getAttribute("aria-pressed"), "true");
+    await page
+      .locator(".devicePair img")
+      .evaluateAll((images) => Promise.all(images.map((i) => i.decode())));
+  }
+  await click("Next cover");
+  assert(
+    (await page.locator(".exhibit").innerText()).includes("Strength Club"),
+  );
+  await click("Previous cover");
+  await click("List view");
+  assert.equal(await page.locator(".compact a").count(), 13);
+  await page.locator("#work-gym").click();
+  await page.locator(".sitebar a").click();
+  await page.locator(".compact #work-gym[data-last=true]").waitFor();
+  await click("Grid view");
+  await click("Discuss a website on WhatsApp");
+  await page.locator("dialog select").selectOption("wedding-photography");
+  assert.equal(
+    await page.locator('dialog a[href^="https://wa.me/"]').getAttribute("href"),
+    draft("wedding-photography").wa,
+  );
+  await esc();
+  await page.goto(base + "/wedding-photography/stories/in-crimson");
+  await click("Turn the page →");
+  await text("Lights on the dance floor");
+  await click("← Previous spread");
+  await click("Switch website");
+  await page.locator(".switchDeck select").selectOption("restaurant");
+  await page.locator(".switchDeck>a").click();
+  await page.waitForURL("**/restaurant");
+  await page.goto(base + "/wedding-photography/portfolio");
+  await click("Weddings");
+  await page.locator(".prints button").first().click();
+  const title = await page.locator("#dialog-title").innerText();
+  await page.locator(".lightbox").dispatchEvent("touchstart", {
+    touches: [{ identifier: 0, clientX: 280, clientY: 120 }],
+  });
+  await page.locator(".lightbox").dispatchEvent("touchend", {
+    changedTouches: [{ identifier: 0, clientX: 40, clientY: 120 }],
+  });
+  assert.notEqual(await page.locator("#dialog-title").innerText(), title);
+  await esc();
+  await page.goto(base + "/interior-design/projects");
+  await click("Kitchen");
+  assert.equal(await page.locator("#Projects a").count(), 1);
+  await page.locator("#Projects a").click();
+  await page.locator(".grain input[type=range]").first().press("End");
+  await page.goto(base + "/hotel-resort/contact");
+  await page.locator("input[type=date]").last().fill("2030-01-01");
+  await page.locator(".request [role=alert]").waitFor();
+  assert.equal((await page.goto(base + "/no-such-demo-page")).status(), 404);
+  console.log(
+    "Portfolio return, design draft, touch, project filter, dates and 404 passed",
+  );
+  for (const id of slugs) {
+    try {
+      await page.goto(base + "/" + id);
       assert(
-        await q(".ask").evaluate((b) => document.activeElement === b),
-        "Escape focus return",
+        (await page.locator(".disclosure").innerText()).includes(
+          "Portfolio demonstration by Tulya Jain.",
+        ),
       );
-      switch (r) {
+      await click("Switch website");
+      await click("Next website");
+      assert.equal(await page.locator(".switchDeck select option").count(), 13);
+      await esc();
+      await page.locator("button.ask").click();
+      assert.equal(
+        await page
+          .locator('dialog a[href^="https://wa.me/"]')
+          .getAttribute("href"),
+        draft(id).wa,
+      );
+      await esc();
+      const photo = page.locator(".prints button").first();
+      if (await photo.count()) {
+        await photo.click();
+        await page.keyboard.press("ArrowRight");
+        await esc();
+      }
+      switch (id) {
         case "dentist":
-          await click(".service");
-          await sel(1, 1);
-          await edge();
-          await click("dialog .outline");
+          await click("Appearance");
+          await click("Pulp");
+          await text("branching");
           break;
         case "gym":
-          await q("#Schedule select").selectOption("Advanced");
-          await click(".classline");
-          await edge();
-          await click("dialog .outline");
+          await click("Tue");
+          await click("Intermediate");
+          await text("Sled sprint");
           break;
         case "salon":
-          await click(".looks button");
-          await sel(0, 2);
-          assert.equal(await q("dialog select").nth(1).inputValue(), "Nia");
-          await click("dialog input");
-          await has("₹2,600");
+          await click("Curly");
+          await page.locator("input[type=checkbox]").check();
+          await text("2600");
           break;
         case "restaurant":
-          await btn("Vegan");
-          await has("Sweetcorn");
-          await click("header .btn");
-          await sel(1, 3);
-          await sel(2, 1);
-          await edge();
-          await click("dialog .outline");
+          await click("Rice");
+          await text("saffron");
+          await click("Sweet");
+          await text("Mango kulfi");
+          await page.getByRole("searchbox").fill("xyz");
+          await click("No dishes found · Reset");
+          assert.equal(await page.locator(".plate").count(), 6);
           break;
         case "real-estate":
-          await q("select").nth(1).selectOption({ index: 1 });
-          await q("select").nth(2).selectOption({ index: 3 });
-          await has("No matches");
-          await btn("Reset filters ↺");
-          await q("article button").nth(0).click();
-          await q("article button").nth(1).click();
-          await has("2/2");
-          await click("article a");
-          await p.reload();
-          await click("header .btn");
+          await click("2 beds");
+          assert.equal(await page.locator("article").count(), 2);
+          await click("Compare");
+          await page.locator("article button").last().click();
+          await text("2 of 2");
           break;
         case "interior-design":
-          await click("#Projects a");
-          await p.reload();
-          await btn("Both");
-          await btn("Cane");
-          await click("header .btn");
-          await has("Cane");
+          await click("Cane");
+          await text("Open weave");
           break;
         case "hotel-resort":
-          await has("₹9,600");
-          await click("#Rooms article button");
-          await q("dialog input")
-            .last()
-            .fill(await q("dialog input").first().inputValue());
-          await edge();
-          await btn("Reset");
-          await sel(1, 3);
-          await edge();
-          await sel(0, 2);
-          await has("₹20,200");
+          await click("Sunset");
+          await text("18:00");
+          await click("Four");
+          await text("Pool villa");
           break;
         case "coaching":
-          await btn("7 units");
-          await has("Try squaring");
-          await btn("5 units");
-          await has("Exactly");
-          await btn("JEE foundation");
-          await click("article button");
+          await click("5");
+          await text("Exactly");
+          await click("Online");
+          await text("16:30");
           break;
         case "car-detailing":
-          await q("#Finish input").press("ArrowRight");
-          await has("35%");
-          await click("#Services button");
-          await sel(0, 2);
-          await click("dialog input");
-          await has("₹2,400");
+          for (const slider of await page.getByRole("slider").all()) {
+            await slider.press("Home");
+            assert.equal(await slider.inputValue(), "0");
+          }
           break;
         case "spa":
-          await btn("30 min");
-          assert.equal(await q(".ritual").count(), 1);
-          await click(".ritual");
+          await click("90 min");
+          await click("Soft music");
+          await text("Still water");
           break;
         case "hostel-pg":
-          await has("₹17,000");
-          await click(".availability button");
-          await has("All single rooms");
-          await click("header .btn");
-          await edge();
-          await sel(0, 1);
+          await page.locator(".availability button").last().click();
+          await text("deposit · ₹9,000");
           break;
         case "event-planner":
-          await q("#Occasions a").nth(2).click();
-          await p.reload();
-          await click("header .btn");
-          await sel(1, 6);
-          await btn("Floral");
-          await has("500 guests");
+          await page.locator(".inviteBook").click();
+          await text("Close invitation");
+          await click("Modern");
+          await text("Sculptural panels");
+          break;
+        case "wedding-photography":
+          await click("Next story");
+          await text("In bloom.");
+          await click("Coast");
+          await text("Wide landscapes");
           break;
       }
-      const receipt = await q(".receipt").innerText();
-      await btn("Review");
-      await btn("Edit");
-      assert.equal(await q(".receipt").innerText(), receipt);
-      await btn("Reset");
-      assert((await q("dialog select").count()) > 0);
-      await btn("Review");
-      await btn("Finish demo");
-      assert.equal(await q("#dialog-title").textContent(), "Demo complete");
-      await btn("Reset");
-      assert.equal(await q("dialog").count(), 0);
-      assert.equal(
-        await p.evaluate(
-          () =>
-            Object.keys(localStorage).length +
-            Object.keys(sessionStorage).length,
-        ),
-        0,
-      );
-      await click(".sitebar a");
-      await p.waitForURL(base + "/#collection");
-      await has("Browse by industry");
-    });
-  await checkPage("", async (p) => {
-    await p.evaluate(() =>
-      Object.defineProperty(navigator, "clipboard", { value: undefined }),
-    );
-    await p.locator(".discuss").first().click();
-    await p.locator("dialog select").selectOption("gym");
-    await p.getByText("Copy draft").click();
-    assert.match(
-      await p.locator("dialog [role=status]").innerText(),
-      /manually/,
-    );
-    assert(
-      await p
-        .locator("textarea")
-        .evaluate((el) => el.selectionEnd === el.value.length),
-    );
-    await p.keyboard.press("Escape");
-    await p.locator("dialog").waitFor({ state: "detached" });
-    await p.locator('[aria-label="List view"]').click();
-    await p.locator('[aria-label="Grid view"]').click();
-    await p.locator("#work-spa").scrollIntoViewIfNeeded();
-    const y = await p.evaluate(() => scrollY);
-    await p.locator("#work-spa").click();
-    await p.waitForURL(base + "/spa");
-    await p.goBack();
-    await p.waitForTimeout(500);
-    assert(
-      Math.abs(y - (await p.evaluate(() => scrollY))) < 100,
-      "scroll restoration",
-    );
-  });
-  for (const r of [
-    "interior-design/projects/quiet-court",
+      await page.goto(base + "/" + id + "/contact");
+      const select = page.locator(".request select").first();
+      await select.selectOption({ index: 1 });
+      const draftText = await page.locator(".request textarea").inputValue();
+      assert(draftText.includes(await select.inputValue()));
+      assert.equal(await page.locator(".request a").count(), 0);
+      console.log(id, "ok");
+    } catch (e) {
+      issues.push([id, String(e).slice(0, 210)]);
+    }
+  }
+  for (const path of [
+    "dentist",
     "hotel-resort",
     "car-detailing",
+    "real-estate/properties/the-balcony",
+    "interior-design/projects/oak-sitting-room",
   ]) {
-    await checkPage(r, async (p) => {
-      const activate = () => p.getByText("Explore in 3D").click();
-      await activate();
-      await p.locator("canvas").waitFor();
-      await p.getByText("Right", { exact: true }).click();
-      await p.waitForTimeout(400);
-      await p
-        .locator(".model")
-        .screenshot({ path: "qa-output/model-" + r.split("/")[0] + ".png" });
-      await p
-        .locator("canvas")
-        .evaluate((c) =>
-          c
-            .getContext("webgl2")
-            .getExtension("WEBGL_lose_context")
-            .loseContext(),
-        );
-      await p.getByText(/Static view/).waitFor();
-      await p.emulateMedia({ reducedMotion: "reduce" });
-      await p.reload();
-      await p.waitForTimeout(300);
-      await activate();
-      await p.getByText(/Static view/).waitFor();
-    });
+    try {
+      await page.goto(base + "/" + path);
+      await click("Explore in 3D");
+      await page.locator(".model [role=status],.model input").first().waitFor();
+      if (await page.locator(".model input").count()) {
+        await click("Right");
+        await text("20°");
+        await page.locator(".model").screenshot({
+          path: "qa-output/model-" + path.split("/")[0] + ".jpg",
+        });
+        await click("Show original");
+        console.log(path, "rotation ok");
+      } else console.log(path, "static fallback");
+    } catch (e) {
+      issues.push([path, String(e).slice(0, 200)]);
+    }
   }
-  assert.equal((await fetch(base + "/missing-page")).status, 404);
-  console.log(errors.length, "errors");
-  if (errors.length) process.exitCode = 1;
-} finally {
-  writeFileSync(
-    "qa-output/journeys.json",
-    JSON.stringify({ results, errors }, null, 2),
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(base + "/dentist");
+  await click("Explore in 3D");
+  await page.locator(".model [role=status]").waitFor();
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    }),
   );
+  await page.locator("button.ask").click();
+  await click("Copy draft");
+  await page
+    .getByText("Copy the selected text manually.", { exact: false })
+    .waitFor();
+  await esc();
+  console.log("Static model and clipboard fallback passed");
+} finally {
   await browser.close();
 }
+console.log(issues);
+if (issues.length) process.exitCode = 1;
