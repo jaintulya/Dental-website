@@ -1,0 +1,402 @@
+.film {
+  background: #faf6ef;
+  color: #321633;
+  --accent: #451136;
+  --radius: 0;
+  font-family: "Space Grotesk Variable", sans-serif;
+}
+.film .brandHead {
+  background: #afc6fa;
+  color: #251131;
+  padding: 12px 4vw;
+}
+.film[data-section="home"] .brandHead {
+  margin-bottom: -70px;
+  background: transparent;
+}
+.film .brandHead .logo,
+.skytype h1,
+.film h2,
+.film h3,
+.film .chapter h1 {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+.film .brandHead .btn {
+  padding: 10px 22px;
+  border-radius: 40px;
+}
+.sky {
+  height: calc(100svh - 44px);
+  min-height: 570px;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: #bbd2ff;
+  color: #321633;
+}
+.sky > .pic,
+.sky:after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -2;
+  object-position: 54% 50%;
+  animation: veilIn 0.95s cubic-bezier(0.25, 0.72, 0.19, 1) both;
+}
+.sky:after {
+  content: "";
+  background: linear-gradient(transparent 69%, #1d0615c9);
+  z-index: -1;
+  animation: none;
+}
+.sky:not([data-slide="0"]):after {
+  background: linear-gradient(
+    #c4d6ff 0%,
+    #c4d6ffb0 29%,
+    transparent 54%,
+    #210622cc
+  );
+}
+.skytype {
+  position: absolute;
+  text-align: center;
+  width: 100%;
+  top: 13%;
+  font-size: 15px;
+}
+.skytype h1 {
+  font-size: min(13.7vw, 22svh);
+  line-height: 1;
+  letter-spacing: -0.085em;
+  animation: ink 0.85s both;
+}
+.skyfoot {
+  position: absolute;
+  bottom: 4vh;
+  left: 4vw;
+  right: 4vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  font-size: clamp(16px, 1.7vw, 38px);
+}
+.skyfoot button {
+  border: 1px solid;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  margin-left: 7px;
+}
+.skyfoot button:hover {
+  background: white;
+  color: #311231;
+}
+.passage > div {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.passage img {
+  grid-area: 1/1;
+  width: 100%;
+  height: 73svh;
+  filter: brightness(0.68);
+}
+.passage img:nth-child(2) {
+  clip-path: inset(0 33%);
+}
+.passage img:last-of-type {
+  clip-path: inset(0 0 0 67%);
+}
+.passage h2 {
+  grid-area: 1/1;
+  place-self: center;
+  text-align: center;
+  position: relative;
+  color: white;
+  font-size: 7vw;
+}
+.film .archive {
+  background: #421031;
+  color: #ffe1cc;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+}
+.film .archive h2 {
+  grid-column: 1/-1;
+  font-size: 8vw;
+}
+.archive a:nth-child(3) {
+  margin-top: 8vw;
+}
+.archive a:last-child {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 53% 1fr;
+  align-items: center;
+  gap: 4vw;
+}
+.archive img {
+  aspect-ratio: 1.25;
+  margin-bottom: 20px;
+}
+.archive h3 {
+  margin: 14px 0;
+  font-size: clamp(29px, 4vw, 88px);
+}
+.film .prints {
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 3vw;
+}
+.film .prints button:nth-child(3n + 1) {
+  grid-column: 1/-1;
+}
+.film .prints button:nth-child(3n + 1) img {
+  aspect-ratio: 2.14;
+}
+.film .prints button:nth-child(3n) img {
+  aspect-ratio: 0.9;
+}
+.film .notes {
+  background: #aec6fa;
+}
+.film .farewell,
+.film footer {
+  background: #40132f;
+  color: #ffe7d6;
+}
+.film .farewell .btn {
+  background: #ffe7d6;
+  color: #40132f;
+}
+.spread {
+  background: #b4c8f4;
+  text-align: center;
+}
+.binding {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  perspective: 1600px;
+  box-shadow: 0 26px 40px #30133a42;
+  margin-bottom: 40px;
+}
+.binding figure {
+  background: #fffcf6;
+  padding: 2vw 1vw;
+  transform: rotateY(5deg);
+  transform-origin: right;
+  border-right: 1px solid #bbae9b;
+}
+.binding figure + figure {
+  transform: rotateY(-5deg);
+  transform-origin: left;
+  animation: pageLift 0.8s both;
+}
+.binding img {
+  aspect-ratio: 1.08;
+}
+.binding figcaption {
+  margin-top: 18px;
+  font-size: 14px;
+}
+@keyframes pageLift {
+  from {
+    transform: rotateY(-104deg);
+    filter: brightness(0.6);
+  }
+}
+@keyframes ink {
+  from {
+    letter-spacing: -0.13em;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(-10%);
+  }
+}
+@keyframes veilIn {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    scale: 1.07;
+  }
+  to {
+    clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .passage {
+      height: 215svh;
+      view-timeline-name: --story;
+    }
+    .passage > div {
+      position: sticky;
+      top: 44px;
+      height: calc(100svh - 44px);
+    }
+    .passage img {
+      height: 100%;
+    }
+    .passage img:nth-child(n + 2) {
+      animation: curtain linear both;
+      animation-timeline: --story;
+      animation-range: contain 4% contain 46%;
+    }
+    .passage img:nth-child(3) {
+      animation-range: contain 54% contain 96%;
+    }
+    @keyframes curtain {
+      from {
+        clip-path: inset(0 100% 0 0);
+        scale: 1.15;
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    .archive img {
+      animation: unmount linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    @keyframes unmount {
+      from {
+        transform: perspective(1000px) rotateY(-21deg) scale(0.87);
+      }
+    }
+  }
+}
+@media (max-width: 1120px) {
+  .film .brandHead nav.shown {
+    background: #31132d;
+    color: white;
+  }
+}
+@media (max-width: 700px) {
+  .skytype {
+    top: 17%;
+  }
+  .skytype h1 {
+    font-size: 19vw;
+    line-height: 1.2;
+  }
+  .skytype small {
+    font-size: 10px;
+  }
+  .skyfoot {
+    font-size: 15px;
+    align-items: end;
+  }
+  .skyfoot small {
+    display: block;
+  }
+  .skyfoot button {
+    width: 44px;
+    height: 44px;
+  }
+  .skyfoot div {
+    flex: none;
+  }
+  .film .archive,
+  .film .archive a:last-child {
+    display: block;
+  }
+  .archive a {
+    display: block;
+    margin: 36px 0;
+  }
+  .film .prints {
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .film .prints button img {
+    aspect-ratio: 0.78;
+  }
+  .film .prints button:nth-child(3n + 1) img {
+    aspect-ratio: 1.25;
+  }
+  .binding figcaption {
+    font-size: 11px;
+  }
+  .binding img {
+    aspect-ratio: 0.63;
+  }
+  .passage h2 {
+    font-size: 11vw;
+  }
+  .film .archive h2 {
+    font-size: 12vw;
+  }
+  .film .brandHead .btn {
+    padding: 9px 12px;
+  }
+}
+
+.film .passage {
+  background: #291125;
+}
+.film .passage > div {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.film .passage img {
+  min-height: 0;
+  min-width: 0;
+}
+.film .archive h2 {
+  letter-spacing: -0.07em;
+}
+.film .skyfoot a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.film .skyfoot button {
+  background: #2e11275c;
+}
+.film .skyfoot button:hover {
+  background: white;
+}
+.film .skyfoot a:hover {
+  text-decoration: underline;
+}
+.film .skyfoot small {
+  letter-spacing: 0.07em;
+}
+@media (max-width: 700px) {
+  .film .skyfoot a {
+    display: block;
+  }
+  .film .skyfoot small {
+    margin-bottom: 5px;
+  }
+  .film .skyfoot button {
+    margin-left: 4px;
+  }
+  .film .chapter {
+    min-height: 46svh;
+  }
+  .film .brandHead .logo {
+    font-size: clamp(18px, 5vw, 28px);
+  }
+  .film .sky {
+    min-height: 530px;
+  }
+  .film .skytype h1 {
+    letter-spacing: -0.075em;
+  }
+}
+@media (min-width: 1121px) and (max-width: 1320px) {
+  .film .brandHead nav {
+    font-size: 13px;
+    gap: 1.15vw;
+  }
+}
