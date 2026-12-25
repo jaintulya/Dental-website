@@ -1,199 +1,168 @@
 "use client";
 import { useState } from "react";
-import "@fontsource-variable/cormorant-garamond";
-import "./brand.css";
-import { Nav, Pic, Flow, Select, Picks } from "@/studio/ui";
+
+import { Pic, Picks } from "@/studio/ui";
 import { Model } from "@/studio/model";
 import { Plan } from "@/studio/plan";
-import { entries } from "./data";
-const samples = ["White oak", "Veined stone", "Cane"],
-  scopes = ["Concept only", "Design & site visits"],
-  budgets = ["₹2–5 lakh", "₹5–10 lakh", "₹10–20 lakh"];
-export default function Page({ detail = -1 }: { detail?: number }) {
-  const first = Math.max(0, detail),
-    [i, pick] = useState(first),
-    [mode, show] = useState(1),
-    [m, material] = useState(first),
-    [scope, setScope] = useState(scopes[0]),
-    [budget, cost] = useState(budgets[0]),
-    [open, set] = useState(false);
-  const x = entries[detail],
-    brief = (
-      <button className="btn" onClick={() => set(true)}>
-        Start a brief ↗
-      </button>
-    );
+
+import { Book, type Edition } from "@/studio/edition";
+import { type Props } from "@/studio/site";
+import { pages } from "./sections";
+import { entries, config } from "./data";
+import "@fontsource-variable/cormorant-garamond";
+import "./brand.css";
+const g = { ...config, items: entries, pages } as unknown as Edition;
+function Materials() {
+  const [i, set] = useState(0);
   return (
-    <div className="grain">
-      <Nav
-        id="interior-design"
-        mark="Plane & Grain"
-        links={x ? ["Study", "Materials"] : ["Projects", "Process"]}
-        action={brief}
-      />
-      <main id="main">
-        {x ? (
-          <>
-            <section id="Study" className="wrap stack">
-              <a href="/interior-design">← Journal</a>
-              <small>
-                0{detail + 1} / {x.city} / {x.room}
-              </small>
-              <h1>{x.name}</h1>
-              <p>{x.story}</p>
-              <Picks
-                label="Compare room"
-                items={["Plan", "Finished room", "Both"]}
-                value={mode}
-                change={show}
-              />
-              <div className={mode === 2 ? "duo" : "study"}>
-                {mode !== 1 && (
-                  <Plan
-                    variant={detail}
-                    label={detail === 2 ? "Lounge" : x.room}
-                  />
-                )}
-                {mode !== 0 && (
-                  <Pic
-                    src={"room" + detail}
-                    hero
-                    alt={x.room + " in " + x.city}
-                  />
-                )}
-              </div>
-              <small>Concept plan · {x.material} finish</small>
-            </section>
-            <section className="wrap duo" id="Materials">
-              <div className="stack">
-                <h2>Material library</h2>
-                <Picks
-                  label="Finish"
-                  items={samples}
-                  value={m}
-                  change={material}
-                />
-                <p aria-live="polite">
-                  {
-                    [
-                      "Pale, open grain for long shelves and joinery.",
-                      "One continuous piece across worktop and sill.",
-                      "Fine open weave for screens and bed frames.",
-                    ][m]
-                  }
-                </p>
-                <Pic src="room3" alt="Timber, stone and textile samples" />
-                {brief}
-              </div>
-              <div className="stack">
-                <h3>One-bedroom study</h3>
-                <Model subject="apartment">
-                  <Plan />
-                </Model>
-              </div>
-            </section>
-          </>
-        ) : (
-          <>
-            <div className="journal">
-              <h1>
-                Rooms for
-                <br />
-                <i>daily life.</i>
-              </h1>
-              <p>
-                Interiors and made-to-measure furniture
-                <br />
-                Ahmedabad, India
-              </p>
-            </div>
-            <section id="Projects">
-              {entries.map((e, n) => (
-                <a key={e.slug} href={"/interior-design/projects/" + e.slug}>
-                  <figure>
-                    <Pic
-                      src={"room" + n}
-                      alt={e.room + " with " + e.material.toLowerCase()}
-                      hero={n === 0}
-                      sizes="90vw"
-                    />
-                    <figcaption>
-                      0{n + 1}　 {e.name} ↗{" "}
-                      <span>
-                        {e.city} / {e.room}
-                      </span>
-                    </figcaption>
-                  </figure>
-                </a>
-              ))}
-            </section>
-            <section className="wrap duo" id="Process">
-              <h2>
-                From footprint
-                <br />
-                to finish.
-              </h2>
-              <div className="stack">
-                <p>
-                  01　Walk through a day in the room. Mark the routes, the light
-                  and the things that must stay.
-                </p>
-                <p>
-                  02　Review a scaled plan, material samples and joinery
-                  drawings.
-                </p>
-                <p>
-                  03　Take the concept to your contractor or add site visits for
-                  finish checks. Construction is quoted separately.
-                </p>
-                {brief}
-              </div>
-            </section>
-          </>
-        )}
-      </main>
-      <footer>Plane &amp; Grain　 /　 Interiors journal</footer>
-      {open && (
-        <Flow
-          title="Project brief"
-          close={() => set(false)}
-          reset={() => {
-            pick(first);
-            material(first);
-            setScope(scopes[0]);
-            cost(budgets[0]);
+    <section className="wrap duo">
+      <Pic src="room3" alt="Material samples" />
+      <div className="stack">
+        <h2>Material library</h2>
+        <Picks
+          label="Texture"
+          value={i}
+          change={set}
+          items={["Oak", "Stone", "Cane"]}
+        />
+        <div
+          style={{
+            background: ["#bd936c", "#cdc9bb", "#a97840"][i],
+            height: 70,
           }}
-          result="No project brief was sent."
-          summary={
-            entries[i].room + " · " + samples[m] + "\n" + scope + " · " + budget
+        />
+        <p>
+          {
+            [
+              "Quarter-sawn grain keeps long cabinet runs visually quiet.",
+              "A honed worktop softens the reflection from task lighting.",
+              "Open weave screens the wardrobe while letting air circulate.",
+            ][i]
           }
-        >
-          <Select
-            label="Room"
-            options={entries.map((e) => e.room)}
-            value={entries[i].room}
-            change={(v) => pick(entries.findIndex((e) => e.room === v))}
-          />
-          <Select
-            label="Finish"
-            options={samples}
-            value={samples[m]}
-            change={(v) => material(samples.indexOf(v))}
-          />
-          <Select
-            label="Scope"
-            options={scopes}
-            value={scope}
-            change={setScope}
-          />
-          <Select
-            label="Budget"
-            options={budgets}
-            value={budget}
-            change={cost}
-          />
-        </Flow>
-      )}
-    </div>
+        </p>
+      </div>
+    </section>
+  );
+}
+function Layers({ room }: { room: number }) {
+  const [split, set] = useState(36);
+  return (
+    <section className="wrap stack">
+      <h2>From plan to finish</h2>
+      <div className="roomReveal">
+        <Pic src={entries[room].img} alt={entries[room].name} />
+        <div style={{ clipPath: "inset(0 " + (100 - split) + "% 0 0)" }}>
+          <svg
+            viewBox="0 0 800 420"
+            aria-label="Illustrated empty room before furnishing"
+            role="img"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0 0L180 80H620L800 0M0 420L180 300H620L800 420M180 80V300M620 80V300M0 406L180 291H620L800 406"
+              stroke="currentColor"
+              fill="none"
+            />
+            <g
+              fill="#f9f3d8"
+              stroke="currentColor"
+              transform={"translate(" + (210 + room * 94) + " 106)"}
+            >
+              <rect width="176" height="146" />
+              <path d="M88 0V146M0 86H176" />
+            </g>
+            {Array.from({ length: 10 }, (_, i) => (
+              <path
+                key={i}
+                d={"M" + (180 + i * 48) + " 300L" + i * 89 + " 420"}
+                stroke="currentColor"
+                opacity=".3"
+              />
+            ))}
+          </svg>
+        </div>
+        <span style={{ left: split + "%" }} />
+      </div>
+      <label>
+        Empty room sketch / Finished space
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={split}
+          onChange={(e) => set(+e.target.value)}
+        />
+      </label>
+    </section>
+  );
+}
+export default function Page(props: Props) {
+  const [room, choose] = useState(0);
+  return (
+    <Book
+      {...props}
+      g={g}
+      hero={
+        <header className="journal">
+          <h1>
+            Interior
+            <br />
+            <i>Studio</i>
+          </h1>
+          <p>
+            Selected rooms　 /　 XYZ City
+            <br />
+            01 — 03
+          </p>
+        </header>
+      }
+      tool={
+        <>
+          {props.section && (
+            <div className="wrap">
+              <Picks
+                label="Room"
+                items={["All rooms", "Living", "Kitchen", "Bedroom"]}
+                value={room}
+                change={choose}
+              />
+            </div>
+          )}
+          <section id="Projects">
+            {entries.map((x, i) =>
+              room && room !== i + 1 ? null : (
+                <a key={x.slug} href={"/" + g.id + "/projects/" + x.slug}>
+                  <Pic hero={!i} src={x.img} alt={x.name} />
+                  <span>
+                    0{i + 1}　{x.name} ↗
+                  </span>
+                </a>
+              ),
+            )}
+          </section>
+        </>
+      }
+      where="projects"
+      second={<Materials />}
+      other="process"
+      tail={
+        <>
+          <Layers room={props.detail ?? 0} />
+          <section className="wrap duo">
+            <div className="stack">
+              <h2>Room proportions</h2>
+              <p>
+                A sample one-bedroom layout and furnished model for exploring
+                scale.
+              </p>
+              <Plan variant={props.detail} />
+            </div>
+            <Model subject="apartment">
+              <Pic src={entries[props.detail ?? 0].img} alt="Room study" />
+            </Model>
+          </section>
+        </>
+      }
+    />
   );
 }
