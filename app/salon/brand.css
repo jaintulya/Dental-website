@@ -107,3 +107,114 @@
     margin: auto;
   }
 }
+
+.looks a:hover img {
+  border-radius: 50% 50% 0 0;
+}
+.looks a:nth-child(2) {
+  margin-top: 4vw;
+}
+.looks a {
+  display: block;
+  margin-bottom: 22px;
+}
+.paper .chapter h1,
+.paper .item h1 {
+  font-size: clamp(45px, 7vw, 115px);
+  text-align: left;
+}
+
+.paper.publication .chapter .pic,
+.paper .looks a:hover img {
+  border-radius: 0;
+}
+.paper .looks img {
+  transition:
+    filter 0.6s,
+    object-position 0.6s;
+}
+.paper .looks a:hover img {
+  object-position: 64% 50%;
+}
+.paper .looks:has(a:hover) a:not(:hover) img {
+  filter: grayscale(1);
+}
+.paper .looks a:nth-child(2) {
+  margin-top: 0;
+  transform: translateY(3vw);
+}
+.paper .brandHead nav a {
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+.paper .brandHead .btn {
+  background: none;
+  color: inherit;
+  border: 1px solid;
+}
+.paper .notes {
+  background: #94052a;
+  color: #dceafb;
+}
+.paper .notes h3 {
+  font-family: "Bodoni Moda Variable";
+  font-style: italic;
+}
+.paper .feature img {
+  object-position: 50% 30%;
+}
+.paper .prints button:nth-child(3n + 1) {
+  grid-column: 1/-1;
+}
+.paper .prints button:nth-child(3n + 1) .pic {
+  aspect-ratio: 2.2;
+  object-position: 50% 33%;
+}
+@media (max-width: 700px) {
+  .paper main > h1 {
+    font-size: 16vw;
+  }
+  .paper .looks {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 24px;
+    gap: 12px;
+    scrollbar-color: #980629 #dceafb;
+  }
+  .paper .looks a {
+    flex: 0 0 79vw;
+    scroll-snap-align: center;
+  }
+  .paper .looks .pic {
+    height: 85vw;
+  }
+  .paper .looks span {
+    font-size: 7vw;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+    .looks a:nth-child(2) {
+      animation: mirror linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes mirror {
+      from {
+        translate: 0 7vw;
+      }
+      to {
+        translate: 0 -7vw;
+      }
+    }
+  }
+}
+
+.paper .prints button:nth-child(3n + 1) {
+  transform-origin: center bottom;
+}
+.paper .prints {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}

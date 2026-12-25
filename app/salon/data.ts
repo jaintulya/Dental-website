@@ -1,0 +1,94 @@
+export const entries = [
+  {
+    name: "Blunt bob",
+    desc: "A clean jaw-length line with a precise fringe.",
+    price: "45 min · ₹1,400",
+    img: "style0",
+    extra:
+      "We set the front length while your hair is dry, then cut the perimeter and check how the fringe falls. Allow a little daily styling time for the sharp edge.",
+    photos: ["style0", "style1"],
+    slug: "blunt-bob",
+  },
+  {
+    name: "Long layers",
+    desc: "Face framing layers with a round-brush finish.",
+    price: "60 min · ₹1,700",
+    img: "style1",
+    extra:
+      "The shortest pieces can start at the cheekbone or below the chin. Tell the stylist if the layers need to tie back for work.",
+    photos: ["style1", "style2"],
+    slug: "long-layers",
+  },
+  {
+    name: "Cloud curls",
+    desc: "Dry sculpting to keep the curl pattern visible.",
+    price: "75 min · ₹2,100",
+    img: "style2",
+    extra:
+      "Arrive with your usual curl pattern visible. The stylist shapes individual sections dry, then demonstrates how to refresh the shape with a diffuser.",
+    photos: ["style2", "style3"],
+    slug: "cloud-curls",
+  },
+];
+export const config = {
+  id: "salon",
+  theme: "paper",
+  mark: "Hair Studio",
+  action: "Ask a stylist",
+  hours: "Tue–Sun · 10 am – 7 pm",
+  close: "Which cut caught your eye?",
+  album: [
+    ["style0", "Blunt bob"],
+    ["style1", "Long layers"],
+    ["style2", "Cloud curls"],
+    ["style3", "The stylists"],
+    ["studio0", "The mirror wall"],
+    ["studio1", "Precision work"],
+  ],
+  plans: [
+    [
+      "Blunt bob",
+      "A clean jaw-length line with a precise fringe.",
+      "45 min · ₹1,400",
+    ],
+    [
+      "Long layers",
+      "Face framing layers with a round-brush finish.",
+      "60 min · ₹1,700",
+    ],
+    [
+      "Cloud curls",
+      "Dry sculpting to keep the curl pattern visible.",
+      "75 min · ₹2,100",
+    ],
+  ],
+  stories: {
+    about:
+      "A consultation starts with how you wear your hair on an ordinary morning. That shapes the length and finish.",
+    services:
+      "Each cut includes a conversation about your routine and a styling demonstration.",
+    pricing:
+      "A gloss finish adds 15 minutes and ₹500. Colour changes require a separate consultation.",
+    lookbook:
+      "Bring a favourite shape to the mirror. The stylist can adapt it to your everyday texture.",
+    team: "The senior stylist works with sharp edges and soft layers. The curl specialist shapes dry hair section by section.",
+  },
+  packages: [],
+  extras: [],
+  folder: "details",
+  spot: "Signature cuts",
+  subject: "Signature cuts",
+  options: [
+    "Blunt bob · 45 min · ₹1,400",
+    "Long layers · 60 min · ₹1,700",
+    "Cloud curls · 75 min · ₹2,100",
+  ],
+  faq: [
+    [
+      "How should I arrive?",
+      "For dry cutting, arrive with your usual texture and no styling product.",
+    ],
+    ["Can I change my time?", "Please allow 24 hours for changes."],
+  ],
+  date: true,
+};
