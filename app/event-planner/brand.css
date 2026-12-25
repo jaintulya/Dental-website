@@ -1,137 +1,183 @@
-.parade {
-  --accent: #b00058;
-  --radius: 80px;
-  background: #fff1df;
-  color: #241943;
+.emerald {
+  --accent: #552050;
+  --on: white;
+  --radius: 0;
+  background: #fff7f5;
+  color: #481640;
 }
-.parade h1,
-.parade h2,
-.parade h3,
-.parade .logo {
-  font-family: "Bodoni Moda Variable", Georgia, serif;
-  letter-spacing: -0.06em;
-  font-weight: 500;
+.emerald .brandHead,
+.invitation,
+.emerald .notes {
+  background: #f8bbdb;
 }
-.parade .brandHead {
-  background: #211838;
-  color: #ffca55;
+.emerald .brandHead {
+  border-bottom: 1px solid #51194e;
 }
-.parade .logo {
-  font-style: italic;
+.emerald .brandHead .logo,
+.emerald h1,
+.emerald h2,
+.emerald h3,
+.inviteLeaf b {
+  font-family: "Cormorant Garamond Variable", serif;
+  font-weight: 600;
 }
-.parade .brandHead .btn {
-  background: #ffb839;
-  color: #261338;
+.emerald .brandHead nav a {
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-size: 12px;
 }
-.invite {
-  position: relative;
-  isolation: isolate;
+.emerald .btn {
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #e56d77;
+}
+.invitation {
   display: grid;
-  place-items: center;
-  padding: 5vw 0;
-  background: #271340;
+  grid-template-columns: 50% 42%;
+  gap: 8%;
+  align-items: center;
+  padding: 4vw 7vw 6vw;
+  overflow: clip;
 }
-.invite .pic {
+.inviteCopy h1 {
+  font-size: 8.7vw;
+  line-height: 0.84;
+  margin: 3vw 0;
+}
+.inviteCopy p {
+  max-width: 34ch;
+  margin: 0 0 30px;
+  font-size: clamp(17px, 1.4vw, 25px);
+}
+.inviteBook {
+  display: block;
+  position: relative;
+  background: #541747;
+  aspect-ratio: 0.92;
+  perspective: 1250px;
+  transform: rotate(5deg);
+  box-shadow: 12px 24px 40px #500c4633;
+}
+.inviteBook .pic,
+.inviteLeaf {
   position: absolute;
   inset: 0;
+  width: 100%;
   height: 100%;
-  z-index: -1;
-  filter: brightness(0.86);
 }
-.invite > div {
+.inviteLeaf {
   display: grid;
-  justify-items: center;
-  gap: 20px;
-  padding: 3.5vw;
-  background: #ad0052;
-  color: #fff2d2;
-  border-radius: 45% 45% 6px 6px;
-  box-shadow:
-    12px 13px #fcb426,
-    -10px -8px #ef96ab;
-  outline: 1px solid #ffcf6d;
-  outline-offset: -13px;
-  transform: rotate(-4deg);
+  place-content: center;
+  transform-origin: left;
+  transition: transform 0.85s cubic-bezier(0.24, 0.7, 0.21, 1);
+  backface-visibility: hidden;
+  background: #521840;
+  color: #fff6b2;
+  border: 10px solid #ffebae;
 }
-.invite h1 {
-  font-size: 7vw;
-  text-align: center;
-  line-height: 0.95;
+.inviteLeaf img {
+  opacity: 0.66;
 }
-.invite h1 i {
-  color: #ffcb68;
+.inviteLeaf b {
+  position: relative;
+  font-size: 7.2vw;
+  font-style: italic;
+  letter-spacing: -0.07em;
+  line-height: 0.76;
+  text-shadow: 0 3px 26px #30002a;
 }
-.invite .btn {
-  background: #ffce62;
-  color: #261338;
+.inviteLeaf em {
+  position: absolute;
+  left: -10%;
+  top: 32%;
+  font-size: 8vw;
+  line-height: 1;
+  font-style: normal;
+  color: #ffec94;
 }
-.parade #Occasions {
-  text-align: center;
+.inviteBook:hover .inviteLeaf {
+  transform: rotateY(-12deg);
 }
-.parade .three {
-  margin-block: 5vw;
+.invitation[data-open="true"] .inviteLeaf {
+  transform: rotateY(-150deg);
 }
-.parade .three a {
-  display: grid;
-  gap: 14px;
-  padding: 14px 14px 28px;
-  background: white;
-  box-shadow: 0 8px 24px #29173722;
-  transform: rotate(-3deg);
-  transition: 0.4s;
+.rsvp {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 700 14px "DM Sans Variable";
+  background: #fff4bc;
+  color: #4d1437;
+  padding: 14px 20px;
+  white-space: nowrap;
 }
-.parade .three a:nth-child(2) {
-  transform: rotate(4deg) translateY(10%);
+.emerald .farewell,
+.emerald footer,
+.publication.emerald .chapter {
+  background: #481640;
+  color: #ffe5f0;
 }
-.parade .three a:hover {
-  transform: rotate(0);
+.emerald .farewell a {
+  background: #ffedac;
+  color: #481640;
 }
-.parade #Planning,
-.parade #Gallery {
-  background: #211838;
-  color: #ffdf99;
+.publication.emerald .chapter .pic {
+  border-radius: 0;
+  transform: rotate(3deg);
+  border: 9px solid white;
 }
-.parade footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: #ffefdb;
-  background: #a40050;
+.emerald .catalog a:nth-child(2) {
+  margin-top: 5vw;
 }
-.parade #Story h1 {
-  font-size: 6vw;
+.emerald .catalog img {
+  aspect-ratio: 0.86;
 }
-.parade #Story img {
-  aspect-ratio: 0.9;
-  border-radius: 48% 48% 0 0;
+.emerald .notes > div {
+  border-top-style: dashed;
 }
-@media (max-width: 700px) {
-  .invite {
-    padding: 78px 0;
+.emerald .notes > div small {
+  font: italic 36px Georgia;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .inviteBook {
+      animation: swing linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 95%;
+    }
+    @keyframes swing {
+      to {
+        transform: rotate(-12deg) translateY(14%) scale(0.8);
+      }
+    }
   }
-  .invite > div {
-    width: 78%;
-    padding: 42px 12px;
+}
+@media (max-width: 740px) {
+  .invitation {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 40px 6vw 56px;
+    text-align: center;
   }
-  .invite h1 {
-    font-size: 14vw;
+  .inviteCopy h1 {
+    font-size: 16vw;
+    margin: 24px auto;
   }
-  .invite p {
-    font-size: 14px;
+  .inviteCopy p {
+    margin: 0 auto 20px;
   }
-  .parade .three {
-    gap: 46px;
-    margin-block: 42px;
+  .inviteBook {
+    width: 74vw;
   }
-  .parade .three a:nth-child(2) {
-    transform: rotate(2deg);
+  .inviteLeaf b {
+    font-size: 15vw;
   }
-  .parade .logo {
-    font-size: 18px;
-    gap: 4px;
+  .inviteLeaf em {
+    font-size: 16vw;
   }
-  .parade #Story h1 {
-    font-size: 13vw;
+  .emerald .catalog img {
+    aspect-ratio: 1.28;
   }
 }
