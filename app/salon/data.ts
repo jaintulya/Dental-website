@@ -61,6 +61,19 @@ export const config = {
       "Dry sculpting to keep the curl pattern visible.",
       "75 min · ₹2,100",
     ],
+    ["Styling", "Wash, blow-dry and finish.", "40 min · ₹850"],
+    [
+      "Colour",
+      "Single-tone root colour. Length changes the estimate.",
+      "90 min · from ₹2,800",
+    ],
+    ["Grooming", "Beard trim and neckline shaping.", "25 min · ₹500"],
+    ["Beauty", "Brow shaping and a light makeup finish.", "45 min · ₹1,250"],
+    [
+      "Bridal",
+      "Hair setting, makeup and draping. Trial quoted separately.",
+      "3 hours · from ₹8,500",
+    ],
   ],
   stories: {
     about:
@@ -77,8 +90,13 @@ export const config = {
   extras: [],
   folder: "details",
   spot: "Signature cuts",
-  subject: "Signature cuts",
+  subject: "Service",
   options: [
+    "Styling",
+    "Colour",
+    "Grooming",
+    "Beauty",
+    "Bridal",
     "Blunt bob · 45 min · ₹1,400",
     "Long layers · 60 min · ₹1,700",
     "Cloud curls · 75 min · ₹2,100",

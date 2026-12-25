@@ -906,3 +906,26 @@ dialog:has(.lightbox) {
     min-height: 44px;
   }
 }
+
+.film .delivery {
+  background: #321633;
+  color: #fff0d4;
+}
+.delivery p {
+  font-size: clamp(17px, 2vw, 36px);
+  border-bottom: 1px solid;
+  padding-block: 22px;
+}
+.delivery h2 {
+  margin-bottom: 24px;
+}
+.block .catalog small {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.rep .classline small {
+  font: 14px "DM Sans Variable";
+}
+.publication .disclosure {
+  line-height: 1.65;
+}

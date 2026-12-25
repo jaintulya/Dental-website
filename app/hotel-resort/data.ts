@@ -81,6 +81,10 @@ export const config = {
   ],
   faq: [
     [
+      "Which facilities are included?",
+      "Breakfast, pool towels, Wi-Fi and garden access are included for registered guests. Guided paddles and evening meals are separate.",
+    ],
+    [
       "What is included?",
       "Breakfast, pool access and taxes. A ₹600 service fee applies once per stay.",
     ],

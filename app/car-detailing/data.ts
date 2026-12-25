@@ -61,21 +61,44 @@ export const config = {
       "We inspect each surface before choosing pads or products and agree the scope before work begins.",
     services:
       "Each service includes an inspection and a walkthrough under the same lights at handover.",
-    packages: "Vehicle size and surface condition affect the final estimate.",
+    packages:
+      "Prices follow hatchback, sedan and SUV order. Surface repairs are separate. Read the sample warranty below.",
     gallery:
       "The before effect is a visual simulation. Drag the divider or use the arrow keys.",
   },
-  packages: [],
+  packages: [
+    [
+      "Ceramic coating",
+      "Hatchback / Sedan / SUV · one-day application",
+      "₹12,900 / ₹15,900 / ₹18,900",
+    ],
+    [
+      "Front PPF",
+      "Clear paint protection film on bonnet, bumper and mirrors. Allow two days.",
+      "₹24,000 / ₹29,000 / ₹34,000",
+    ],
+    [
+      "Full-body PPF",
+      "All painted exterior panels. Allow four days.",
+      "₹75,000 / ₹90,000 / ₹1,10,000",
+    ],
+  ],
   extras: [["Vehicle", ["Hatchback", "Sedan", "SUV"]]],
   folder: "details",
   spot: "Studio services",
   subject: "Studio services",
   options: [
+    "Front PPF",
+    "Full-body PPF",
     "Studio wash · 1 hour · ₹900",
     "Paint correction · 4 hours · ₹4,800",
     "Ceramic finish · 8 hours · ₹12,900",
   ],
   faq: [
+    [
+      "What does the sample warranty cover?",
+      "Ceramic coverage runs for 12 months against application defects. Film edges are covered against lifting for two years. Collision damage, stone impacts and abrasive washing are excluded. Keep the handover sheet for inspection.",
+    ],
     [
       "What changes the quote?",
       "Vehicle size, surface condition and the finish selected.",

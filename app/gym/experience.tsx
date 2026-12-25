@@ -16,6 +16,12 @@ function Schedule() {
   return (
     <section id="Schedule" className="wrap stack">
       <h2>On the floor</h2>
+      <noscript>
+        <p>
+          Sample sessions begin at 07:00, 12:30 and 18:00, Monday to Saturday.
+          Racks, conditioning, mobility and barbell classes rotate daily.
+        </p>
+      </noscript>
       <Picks
         label="Day"
         items={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]}
@@ -35,7 +41,20 @@ function Schedule() {
             <div key={t + day} className="classline">
               <span>{t}</span>
               <b>{["Rack basics", "Sled sprint", "Mobility", "Barbell"][n]}</b>
-              <span>{n % 2 ? "Intermediate" : "Starter"}</span>
+              <span>
+                {n % 2 ? "Intermediate" : "Starter"}
+                <br />
+                <small>
+                  {
+                    [
+                      "Strength coach",
+                      "Conditioning coach",
+                      "Movement coach",
+                      "Strength coach",
+                    ][n]
+                  }
+                </small>
+              </span>
               <span>45 MIN</span>
             </div>
           );

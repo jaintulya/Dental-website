@@ -11,7 +11,7 @@ import {
   Layers,
 } from "lucide-react";
 import { contact, sites, slugs, type Site } from "@/studio/registry";
-import { Enquire } from "@/studio/ui";
+import { Enquire, Pic } from "@/studio/ui";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "./portfolio.css";
 const covers = [
@@ -73,6 +73,13 @@ function Included() {
         <br />
         project <em>includes.</em>
       </h2>
+      <noscript>
+        {benefits.map(([topic, , body]) => (
+          <p key={topic}>
+            {topic} — {body}
+          </p>
+        ))}
+      </noscript>
       <div className="serviceBook">
         <div>
           {benefits.map(([topic], i) => (
@@ -110,7 +117,16 @@ function Included() {
     </section>
   );
 }
+const shelves: Record<string, readonly Site[]> = {
+  "All industries": slugs,
+  "Care & fitness": ["dentist", "gym", "salon", "spa"],
+  "Food & stays": ["restaurant", "hotel-resort", "hostel-pg"],
+  "Homes & interiors": ["real-estate", "interior-design"],
+  Celebrations: ["wedding-photography", "event-planner"],
+  "Learning & auto": ["coaching", "car-detailing"],
+};
 export default function Portfolio() {
+  const [shelf, chooseShelf] = useState("All industries");
   const [card, turn] = useState(1),
     [list, view] = useState(false),
     [last, select] = useState("");
@@ -173,14 +189,12 @@ export default function Portfolio() {
               <span /> TULYA JAIN　 /　 FULL STACK DEVELOPER
             </small>
             <h1>
-              Websites for
+              Websites with
               <br />
-              <em>real business.</em>
+              <em>character.</em>
             </h1>
             <p>
-              I design and build fast, multipage websites for businesses.
-              Explore 13 interactive examples, from a dental studio to a wedding
-              photographer.
+              I design and build fast, multipage websites for businesses. Explore 13 interactive examples, from a dental studio to a wedding photographer.
             </p>
             <a className="btn" href="#collection">
               Find your industry <ArrowDown size={19} />
@@ -189,7 +203,7 @@ export default function Portfolio() {
           <div className="exhibit">
             <div className="fan">
               {[-1, 1, 0].map((offset) => {
-                const [id, , name] =
+                const [id, photo, name] =
                   covers[(card + offset + covers.length) % covers.length];
                 return (
                   <a
@@ -199,12 +213,15 @@ export default function Portfolio() {
                     onClick={() => remember(id, list, card)}
                     className={"cover pos" + (offset + 1) + " " + id}
                   >
-                    <img
-                      src={"/preview/" + id + ".webp"}
-                      width="880"
-                      height="550"
-                      alt={name}
+                    <Pic
+                      hero
+                      src={photo}
+                      sizes="(max-width:700px) 42vw, 22vw"
                     />
+                    <b>{name}</b>
+                    <span>
+                      {sites[id][0]} <ArrowUpRight size={17} />
+                    </span>
                   </a>
                 );
               })}
@@ -253,8 +270,19 @@ export default function Portfolio() {
             Jain. All business details are illustrative. Explore my design and
             frontend development work.
           </p>
-          <div className={list ? "works compact" : "works"}>
-            {slugs.map((id, i) => {
+          <div className="shelves" role="group" aria-label="Browse by industry">
+            {Object.keys(shelves).map((k) => (
+              <button
+                key={k}
+                aria-pressed={shelf === k}
+                onClick={() => chooseShelf(k)}
+              >
+                {k}
+              </button>
+            ))}
+          </div>
+          <div key={shelf} className={list ? "works compact" : "works"}>
+            {shelves[shelf].map((id, i) => {
               const [category, name, feature] = sites[id];
               return (
                 <a

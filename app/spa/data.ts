@@ -82,6 +82,14 @@ export const config = {
     "Still water · 90 min · ₹3,400",
   ],
   faq: [
+    [
+      "How is the room prepared?",
+      "Fresh linen and towels are provided for every guest. The treatment surface, foot bath and reusable tools are cleaned between appointments.",
+    ],
+    [
+      "Can I choose my practitioner?",
+      "Request a practitioner and ask about training for your chosen ritual before confirming. This demo represents no individual or verified qualification.",
+    ],
     ["What should I bring?", "A robe, slippers and a locker are provided."],
     [
       "Can I choose a quiet session?",

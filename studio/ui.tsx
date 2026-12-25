@@ -118,6 +118,15 @@ export function Enquire({
   }
   return (
     <>
+      <noscript>
+        {wa ? (
+          <a className="btn" href={wa}>
+            Website development · WhatsApp Tulya
+          </a>
+        ) : (
+          <p>{message}</p>
+        )}
+      </noscript>
       <button
         className={site ? "ask" : "btn discuss"}
         onClick={() => {

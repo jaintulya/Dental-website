@@ -294,12 +294,15 @@ export function Book({
             prices
           ) : body === prices ? (
             index
-          ) : body === tool && g.id === "event-planner" ? (
+          ) : body === tool && ["event-planner", "salon"].includes(g.id) ? (
             prices
           ) : body === gallery ? (
             <Questions g={g} />
           ) : (
             index
+          )}
+          {(section === "packages" || section === "pricing") && (
+            <Questions g={g} />
           )}
           {!body && <Questions g={g} />}
         </>

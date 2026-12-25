@@ -46,6 +46,10 @@ const g: Guide = {
   ],
   faq: [
     [
+      "Who will see me?",
+      "The general dentist leads the first assessment. Ask the clinic for the treating dentist’s registration details and specialist qualifications before choosing care. No professional credentials are claimed by this demonstration.",
+    ],
+    [
       "Can I bring someone?",
       "Yes. There’s room for a companion beside the chair.",
     ],
@@ -65,11 +69,15 @@ const g: Guide = {
 };
 function Explorer() {
   const [n, set] = useState(0),
-    groups = ["All", "Routine care", "Appearance", "Repair"];
+    groups = ["All", "Routine care", "Appearance", "Repair", "Urgent"];
   return (
     <section className="wrap stack discover">
       <small>THE CARE GUIDE</small>
       <h2>What brings you in?</h2>
+      <p>
+        Consultation fees cover the visit only. Ask about the treating dentist’s
+        registration and relevant training before choosing care.
+      </p>
       <Picks label="Treatment type" items={groups} value={n} change={set} />
       <div aria-live="polite">
         {entries

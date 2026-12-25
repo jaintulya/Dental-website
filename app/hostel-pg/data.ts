@@ -72,12 +72,21 @@ export const config = {
   ],
   faq: [
     [
-      "What are the house rules?",
-      "Quiet hours from 10 pm and registered guests downstairs until 8 pm.",
+      "How do entry and visitors work?",
+      "Residents use individual entry passes. Visitors sign in at reception and use the common lounge until 8 pm. Quiet hours run from 10 pm to 7 am.",
     ],
     [
+      "Is a bed available?",
+      "Ask about your preferred occupancy and move-in date in XYZ City. The sample room list shows layouts and rates only.",
+    ],
+    [
+      "What comes with rent?",
+      "Breakfast and dinner, shared Wi-Fi, weekly cleaning and access to the study lounge. The deposit equals one month of rent.",
+    ],
+
+    [
       "How do I move out?",
-      "Give 30 days’ notice. The ₹5,000 deposit is returned after a room check less damage costs.",
+      "Give 30 days’ notice. The one-month deposit is returned after a room check less damage costs.",
     ],
   ],
   date: true,

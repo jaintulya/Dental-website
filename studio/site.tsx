@@ -367,7 +367,10 @@ export function Shell({
     root = "/" + g.id,
     contact = section === "contact";
   return (
-    <div className={g.theme + " publication"} data-section={detail ? "detail" : section || "home"}>
+    <div
+      className={g.theme + " publication"}
+      data-section={detail ? "detail" : section || "home"}
+    >
       <Nav
         id={g.id}
         mark={g.mark}

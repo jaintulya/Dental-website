@@ -6,6 +6,7 @@ export const entries = [
     img: "room0",
     extra:
       "A low bench takes the place of a second sofa. Shallow drawers below hold the household library.",
+    note: "Warm minimalism · seating plan, joinery and lighting. Illustrative fit-out ₹3–4 lakh.",
     photos: ["room0", "room3"],
     slug: "oak-sitting-room",
   },
@@ -16,6 +17,7 @@ export const entries = [
     img: "room1",
     extra:
       "Separate preparation and washing areas keep the central aisle clear. The stone returns up the wall as a splashback.",
+    note: "Contemporary stone · cabinetry, surfaces and task lighting. Illustrative fit-out ₹5–7 lakh.",
     photos: ["room1", "room3"],
     slug: "stone-kitchen",
   },
@@ -26,6 +28,7 @@ export const entries = [
     img: "room2",
     extra:
       "Sliding cane panels keep the bedside path clear. A ledge recessed into the headboard replaces the nightstand.",
+    note: "Natural textures · wardrobe, headboard and lighting. Illustrative fit-out ₹2–3 lakh.",
     photos: ["room2", "room3"],
     slug: "cane-bedroom",
   },

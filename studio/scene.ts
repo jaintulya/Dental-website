@@ -132,29 +132,47 @@ export function mount(host: HTMLElement, subject: Subject, lost: () => void) {
     }
   } else if (subject === "facade") {
     scene.background = new T.Color(0xc2dbf0);
-    const stone=0xf4efe4, timber=0x995333, glass=0x1a4054;
-    box(6.5,.16,4.9,stone,0,-1.84,0);
-    box(6,.08,4.4,0x88a47f,0,-1.72,0);
-    box(1.2,.06,1.9,stone,0,-1.66,1.4);
-    box(4.5,4.3,2.1,glass,0,.43,-.36);
-    for(let level=0; level<5;level++){
-      const y=-1.65+level*1.06;
-      box(5,.12,3.2,stone,0,y,0);
-      if(level===4)break;
-      for(const side of [-1,1]){
-        box(.16,1.06,2.6,stone,side*2.3,y+.53,-.18);
-        box(1.74,.28,.11,0x547884,side*1.24,y+.19,1.48);
-        box(1.74,.04,.14,stone,side*1.24,y+.36,1.48);
-        box(.08,1.06,.12,timber,side*1.2,y+.52,.72);
-        box(.65,.22,.35,stone,side*1.86,y+.13,1.32);
-        for(let j=0;j<3;j++)mesh(new T.IcosahedronGeometry(.16,0),0x386644,side*(1.7+j*.16),y+.3,1.3);
+    const stone = 0xf4efe4,
+      timber = 0x995333,
+      glass = 0x1a4054;
+    box(6.5, 0.16, 4.9, stone, 0, -1.84, 0);
+    box(6, 0.08, 4.4, 0x88a47f, 0, -1.72, 0);
+    box(1.2, 0.06, 1.9, stone, 0, -1.66, 1.4);
+    box(4.5, 4.3, 2.1, glass, 0, 0.43, -0.36);
+    for (let level = 0; level < 5; level++) {
+      const y = -1.65 + level * 1.06;
+      box(5, 0.12, 3.2, stone, 0, y, 0);
+      if (level === 4) break;
+      for (const side of [-1, 1]) {
+        box(0.16, 1.06, 2.6, stone, side * 2.3, y + 0.53, -0.18);
+        box(1.74, 0.28, 0.11, 0x547884, side * 1.24, y + 0.19, 1.48);
+        box(1.74, 0.04, 0.14, stone, side * 1.24, y + 0.36, 1.48);
+        box(0.08, 1.06, 0.12, timber, side * 1.2, y + 0.52, 0.72);
+        box(0.65, 0.22, 0.35, stone, side * 1.86, y + 0.13, 1.32);
+        for (let j = 0; j < 3; j++)
+          mesh(
+            new T.IcosahedronGeometry(0.16, 0),
+            0x386644,
+            side * (1.7 + j * 0.16),
+            y + 0.3,
+            1.3,
+          );
       }
-      for(let j=0;j<6;j++)box(.075,1,.18,timber,(level%2?-1.95:1.95)+.12*(j-2.5),y+.54,1);
+      for (let j = 0; j < 6; j++)
+        box(
+          0.075,
+          1,
+          0.18,
+          timber,
+          (level % 2 ? -1.95 : 1.95) + 0.12 * (j - 2.5),
+          y + 0.54,
+          1,
+        );
     }
-    box(.56,4.36,2.9,timber,0,.5,-.24);
-    box(.95,.9,.18,glass,0,-1.19,1.24);
-    box(1.26,.1,.86,stone,0,-.72,1.45);
-    box(1.25,.45,1.1,stone,.65,2.84,-.55);
+    box(0.56, 4.36, 2.9, timber, 0, 0.5, -0.24);
+    box(0.95, 0.9, 0.18, glass, 0, -1.19, 1.24);
+    box(1.26, 0.1, 0.86, stone, 0, -0.72, 1.45);
+    box(1.25, 0.45, 1.1, stone, 0.65, 2.84, -0.55);
   } else {
     const oak = 0xa66c3d,
       cream = 0xfff3d7;
@@ -195,7 +213,8 @@ export function mount(host: HTMLElement, subject: Subject, lost: () => void) {
         Math.cos(theta) * radius,
       );
     }
-    if(subject==="facade")camera.position.set(10*Math.sin(a),4.15,10*Math.cos(a))
+    if (subject === "facade")
+      camera.position.set(10 * Math.sin(a), 4.15, 10 * Math.cos(a));
     camera.lookAt(0, car || tooth ? 0 : 0.4, 0);
     spot.position.set(4 * Math.sin(a), 1, 3);
     renderer.render(scene, camera);

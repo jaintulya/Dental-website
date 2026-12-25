@@ -600,116 +600,8 @@
   grid-template-columns: 52% minmax(0, 1fr);
 }
 
-.folio {
-  --orange: #daff52;
-  --radius: 3px;
-  background: #fafaf7;
-  color: #11162d;
-}
-.folio > header,
-.folio .intro {
-  background: #131830;
-  color: #fafbff;
-}
-.folio > header {
-  border-color: #ffffff36;
-}
-.folio .wordmark svg,
-.folio .promise small span {
-  fill: #daff52;
-}
-.folio .intro {
-  overflow: clip;
-  padding: 6vw 5vw 5vw;
-  grid-template-columns: 49% 51%;
-  background-image:
-    linear-gradient(90deg, #131830 40%, transparent),
-    linear-gradient(#a5aff018 1px, transparent 1px),
-    linear-gradient(90deg, #a5aff018 1px, transparent 1px);
-  background-size:
-    auto,
-    4vw 4vw,
-    4vw 4vw;
-}
-.folio .promise h1 {
-  font-size: 6.65vw;
-  letter-spacing: -0.07em;
-}
-.folio .promise h1 em {
-  font-size: 0.98em;
-  letter-spacing: -0.07em;
-  color: #d8fa72;
-}
-.folio .promise p {
-  color: #e0e4ef;
-  max-width: 36ch;
-  margin-bottom: 2vw;
-}
-.folio .fan {
-  height: 30vw;
-  perspective: 1250px;
-}
-.folio .cover {
-  width: 83%;
-  height: auto;
-  aspect-ratio: 1.58;
-  left: 9%;
-  top: 11%;
-  padding: 0;
-  border: 1px solid #ffffff45;
-  border-radius: 5px;
-  box-shadow: 0 22px 42px #03021580;
-  transform: translate3d(var(--x, 0), var(--y, 0), var(--z, 0)) rotateY(-15deg)
-    rotateX(8deg) rotateZ(4deg);
-  transition: 0.62s cubic-bezier(0.2, 0.64, 0.2, 1);
-}
-.folio .cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.folio .cover:after {
-  display: none;
-}
-.folio .pos0 {
-  --x: 6%;
-  --y: -27%;
-  --z: -150px;
-}
-.folio .pos2 {
-  --x: -5%;
-  --y: 27%;
-  --z: -150px;
-}
-.folio .pos1 {
-  z-index: 3;
-}
-.folio .cover:hover,
-.folio .cover:focus-visible {
-  transform: scale(1.04);
-  z-index: 5;
-}
-.folio .slider {
-  margin-top: 2vw;
-}
-.folio .slider button:hover {
-  background: #daff52;
-  color: #131830;
-}
-.folio .frame,
-.folio .frame img {
-  border-radius: 0;
-}
-.folio .frame {
-  aspect-ratio: 1.6;
-  padding: 0;
-  box-shadow: 0 5px 16px #16183214;
-  border: 1px solid #17192e15;
-}
 .included {
-  background: #151a34;
-  color: #fff;
+  background: #fff;
 }
 .included h2 {
   font-size: clamp(40px, 6vw, 120px);
@@ -717,7 +609,7 @@
 }
 .included em,
 .included > small {
-  color: #daff52;
+  color: #aa3207;
 }
 .serviceBook {
   display: grid;
@@ -734,14 +626,14 @@
   gap: 20px;
   font-size: clamp(19px, 2vw, 40px);
   padding: 22px 0;
-  border-top: 1px solid #ffffff57;
+  border-top: 1px solid #d8d7d0;
   letter-spacing: -0.045em;
 }
 .serviceBook svg {
   margin-left: auto;
 }
 .serviceBook button[aria-pressed="true"] {
-  color: #daff52;
+  color: #aa3207;
 }
 .serviceBook h3 {
   font-size: clamp(30px, 3vw, 64px);
@@ -749,7 +641,7 @@
 }
 .included > p {
   max-width: 65ch;
-  border-left: 3px solid #daff52;
+  border-left: 3px solid #aa3207;
   padding-left: 18px;
 }
 .devicePair {
@@ -776,44 +668,7 @@
     clip-path: inset(25%);
   }
 }
-.folio #process {
-  background: #f6f6f0;
-}
-.folio .talk .btn {
-  background: #151a34;
-  color: white;
-}
-.folio .talk {
-  background: #daff52;
-  color: #151a34;
-}
-.folio footer {
-  background: #151a34;
-  color: white;
-}
 @media (max-width: 700px) {
-  .folio .intro {
-    padding: 36px 6vw 24px;
-    background-size:
-      auto,
-      36px 36px,
-      36px 36px;
-  }
-  .folio .promise h1 {
-    font-size: 12.8vw;
-    margin-block: 20px;
-  }
-  .folio .promise p {
-    margin-bottom: 24px;
-  }
-  .folio .fan {
-    height: 61vw;
-    margin: 8vw 0 4vw;
-  }
-  .folio .cover {
-    width: 91%;
-    left: 4%;
-  }
   .serviceBook {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -825,44 +680,13 @@
   .included h2 {
     margin-bottom: 24px;
   }
-  .folio .exhibit {
-    padding-top: 0;
-  }
-  .folio .slider {
-    margin-top: 5vw;
-  }
 }
 
-.folio .promise .btn,
-.folio .discuss {
-  background: #daff52;
-  color: #151a34;
-}
-.folio .slider {
-  position: relative;
-  z-index: 4;
-  margin-top: 4vw;
-}
-.folio .slider button {
-  background: #131830;
-}
-.folio .slider button:hover {
-  background: #daff52;
-}
-.folio .talk .discuss {
-  background: #151a34;
-  color: white;
-}
 .folio .serviceBook button small {
   font-family: monospace;
 }
 .folio .works:not(.compact) a:hover img {
   transform: scale(1.025);
-}
-@media (max-width: 700px) {
-  .folio .slider {
-    margin-top: 8vw;
-  }
 }
 
 .folio .serviceBook button {
@@ -873,8 +697,91 @@
 }
 .folio .promise .btn:hover,
 .folio > header .discuss:hover {
-  background: #e9ffa3;
+  color: #171715;
+  background: #ff784e;
 }
 .folio .frame a:focus-visible {
   outline-offset: 4px;
+}
+
+.shelves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  border-block: 1px solid #13183044;
+  padding: 8px 0;
+  margin-bottom: 42px;
+}
+.shelves button {
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.shelves button[aria-pressed="true"] {
+  text-decoration: underline 3px;
+  text-underline-offset: 7px;
+}
+.shelves button:hover {
+  color: #aa3207;
+}
+@media (min-width: 961px) {
+  .folio .works:not(.compact) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4vw 2vw;
+  }
+  .folio .works:not(.compact) a {
+    grid-column: span 4;
+  }
+  .folio .works:not(.compact) a:nth-child(5n + 1) {
+    grid-column: span 7;
+  }
+  .folio .works:not(.compact) a:nth-child(5n + 2) {
+    grid-column: span 5;
+    align-self: center;
+  }
+  .folio .works:not(.compact) a:last-child {
+    grid-column: 1/-1;
+    margin-top: 0;
+  }
+  .folio .works:not(.compact) a:nth-child(5n + 3):nth-last-child(2) {
+    grid-column: 1/-1;
+    max-width: 70%;
+  }
+  .folio .works:not(.compact) a:nth-child(5n + 1):nth-last-child(2) {
+    grid-column: 1/-1;
+    max-width: 72%;
+  }
+  .folio .works:not(.compact) a:only-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 700px) {
+  .shelves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 25px;
+    gap: 2px 10px;
+  }
+  .shelves button {
+    text-align: left;
+    font-size: 14px;
+  }
+
+}
+
+@media (min-width: 961px) {
+  .folio .works:not(.compact) a:first-child:nth-last-child(2) {
+    grid-column: span 6;
+    max-width: none;
+  }
+  .folio .works:not(.compact) a:nth-child(2):last-child {
+    display: block;
+    grid-column: span 6;
+  }
+  .folio .works:not(.compact) a:nth-child(2):last-child h3 {
+    font-size: 2vw;
+  }
+  .folio .works:not(.compact) a:nth-child(2):last-child p {
+    font-size: 16px;
+  }
 }

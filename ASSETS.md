@@ -21,7 +21,7 @@ Created for this project with OpenAI ImageGen by Codex under the user's directio
 | living | Occupancy examples and canteen |
 | party, events | Three celebration settings, guest and decor views |
 
-Portfolio cover art reuses the corresponding sample art. public/preview contains Chrome screenshots of this implementation, exported as WebP for catalogue entries and JPEG for sharing. Brand lettering, TJ monogram, lesson triangle, architectural diagrams and four procedural model designs are original project code. The models use built-in geometry and local materials. They are illustrative, not engineering plans.
+Portfolio cover art reuses the corresponding sample art. public/preview contains Chrome screenshots of this implementation, exported as WebP for catalogue entries and JPEG for sharing. Brand lettering, TJ monogram, lesson triangle, architectural diagrams custom site marks and five procedural model designs are original project code. The models use built-in geometry and local materials. They are illustrative, not engineering plans.
 
 ## Fonts and symbols
 
@@ -32,4 +32,6 @@ Lucide icons by Lucide contributors, ISC and included Feather notices. Three.js 
 
 ## Portfolio expansion
 
-Original generated project imagery includes smile and clinic for dentistry, studio for hair and fitness, supper and table for food, venue for events, retreat for hospitality, study for classrooms and housing, and vows, vow, sun and two for the three photographic stories. The films page presents still storyboards. No music, commercial footage or external embeds are used. Medium WebP derivatives of the portrait, food and wedding lead images reduce mobile transfer. The tooth, paint panel, resort and apartment are illustrative Three.js geometry. Two sites use the apartment scene. The interior comparison starts with a drawn empty room.
+Original generated project imagery includes smile and clinic for dentistry, studio for hair and fitness, supper and table for food, venue for events, retreat for hospitality, study for classrooms and housing, and vows, vow, sun and two for the three photographic stories. The films page presents still storyboards. No music, commercial footage or external embeds are used. Medium WebP derivatives of the portrait, food and wedding lead images reduce mobile transfer. The tooth, paint panel, resort, residential facade and apartment are illustrative Three.js geometry. Property listings use the facade. Interiors use the furnished apartment. The interior comparison starts with a drawn empty room.
+
+The wedding cover (veil.webp and the -sm and -md derivatives) is original OpenAI ImageGen artwork for this portfolio, depicting a fictional scene. The portfolio and industry icons are project SVG designs.

@@ -164,7 +164,17 @@ const offerings = [
 export default function Page({ section = "", detail = -1 }: Props) {
   const item = entries[detail];
   const services = <Notes title="Behind the camera" rows={offerings} />;
-  const prices = <Notes title="Choose your coverage" rows={g.plans} />;
+  const prices = (
+    <>
+      <Notes title="Choose your coverage" rows={g.plans} />
+      <div className="wrap delivery">
+        <h2>After the day</h2>
+        <p>Week 1　 /　 Preview photographs</p>
+        <p>Weeks 4–6　 /　 Edited gallery and full-resolution downloads</p>
+        <p>Weeks 8–10　 /　 Highlight film with combined coverage</p>
+      </div>
+    </>
+  );
   const portrait = (
     <Feature
       title="Two points of view."

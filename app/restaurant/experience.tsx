@@ -79,7 +79,11 @@ function Menu() {
   );
   return (
     <section className="wrap stack">
+      <small>XYZ CITY　 /　 LUNCH 12–3 PM　 /　 DINNER 6–11 PM</small>
       <h2>What looks good?</h2>
+      <a className="lineLink" href={"/" + g.id + "/contact"}>
+        Enquire about a table ↗
+      </a>
       <label>
         Search the menu
         <input

@@ -1,7 +1,7 @@
 export const entries = [
   {
     name: "Board maths",
-    desc: "Eight weeks of algebra, geometry and trigonometry.",
+    desc: "Class 10 · Eight weeks of algebra, geometry and trigonometry.",
     price: "₹6,000",
     img: "study2",
     extra:
@@ -11,7 +11,7 @@ export const entries = [
   },
   {
     name: "Foundation physics",
-    desc: "Twelve weeks covering vectors, motion and mechanics.",
+    desc: "Class 11 · Twelve weeks covering vectors, motion and mechanics.",
     price: "₹9,500",
     img: "study3",
     extra:
@@ -21,7 +21,7 @@ export const entries = [
   },
   {
     name: "Geometry lab",
-    desc: "Four weeks of construction and proof.",
+    desc: "Classes 8–9 · Four weeks of construction and proof.",
     price: "₹3,500",
     img: "more2",
     extra:
@@ -67,7 +67,10 @@ export const config = {
       "Morning sessions meet in the classroom twice a week. Afternoon sessions meet online on three weekdays.",
   },
   packages: [],
-  extras: [["Batch", ["Morning", "Afternoon"]]],
+  extras: [
+    ["Request", ["Demo class", "Admission", "Syllabus"]],
+    ["Batch", ["Morning", "Afternoon"]],
+  ],
   folder: "details",
   spot: "Courses",
   subject: "Courses",

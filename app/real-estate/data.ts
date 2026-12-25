@@ -5,6 +5,8 @@ const catalogue = [
     areaSqFt: 620,
     priceLakh: 48,
     published: true,
+    status: "Ready to move",
+    neighbourhood: "Market quarter · cycle room",
     img: "home0",
     extra:
       "A covered balcony spans the living room. Shared bike storage below.",
@@ -17,6 +19,8 @@ const catalogue = [
     areaSqFt: 960,
     priceLakh: 76,
     published: true,
+    status: "Under construction",
+    neighbourhood: "Park edge · shared terrace",
     img: "home1",
     extra:
       "Sliding doors open to a timber terrace above a shared reading room.",
@@ -29,6 +33,8 @@ const catalogue = [
     areaSqFt: 1400,
     priceLakh: 113,
     published: true,
+    status: "Ready to move",
+    neighbourhood: "Civic quarter · courtyard",
     img: "home2",
     extra: "Two bedrooms face the courtyard. A third doubles as a study.",
     photos: ["home2", "room2"],
@@ -40,6 +46,8 @@ const catalogue = [
     areaSqFt: 720,
     priceLakh: 59,
     published: true,
+    status: "Ready to move",
+    neighbourhood: "Garden district · parking",
     img: "home3",
     extra: "A compact villa with a private lawn and a shared entrance gate.",
     photos: ["home3", "room0"],
@@ -51,6 +59,8 @@ const catalogue = [
     areaSqFt: 1090,
     priceLakh: 91,
     published: true,
+    status: "Under construction",
+    neighbourhood: "School quarter · reading lounge",
     img: "more0",
     extra:
       "Deep windows look into the tree canopy above the residents’ garden.",
@@ -63,6 +73,8 @@ const catalogue = [
     areaSqFt: 1580,
     priceLakh: 138,
     published: true,
+    status: "Under construction",
+    neighbourhood: "Central district · lift access",
     img: "more1",
     extra:
       "A corner living room with two exposures and lift access from the garage.",
@@ -74,6 +86,7 @@ export const entries = catalogue
   .filter((x) => x.published)
   .map((x) => ({
     ...x,
+    note: x.status + " · XYZ City · " + x.neighbourhood,
     price: "₹" + x.priceLakh + " lakh",
     desc: x.beds + " bed · " + x.areaSqFt + " sq ft",
   }));

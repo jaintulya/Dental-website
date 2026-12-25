@@ -92,6 +92,10 @@ export const config = {
   ],
   faq: [
     [
+      "When do we receive the work?",
+      "A small preview within seven days, the edited digital gallery in four to six weeks and a highlight film in eight to ten weeks when included. Printed albums follow proof approval.",
+    ],
+    [
       "Do you direct portraits?",
       "We offer simple prompts and leave the rest of the day candid.",
     ],

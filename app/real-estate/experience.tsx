@@ -60,7 +60,8 @@ function Finder() {
           key={i}
           onClick={() => choose(pair.filter((n) => n !== i))}
         >
-          {entries[i].name} · {entries[i].desc} · {entries[i].price} ×
+          {entries[i].name} · {entries[i].desc} · {entries[i].price} ·{" "}
+          {entries[i].status} ×
         </button>
       ))}
       <div className="catalog">
@@ -70,6 +71,9 @@ function Finder() {
               <Pic hero={x.i === 0} src={x.img} alt={x.name} />
               <h3>{x.name} ↗</h3>
               {x.desc}
+              <small>
+                {x.status} · {x.neighbourhood}
+              </small>
               <p>{x.price}</p>
             </a>
             <button
@@ -129,8 +133,8 @@ export default function Page(props: Props) {
           <div>
             <h2>Floor study</h2>
             <p>
-              See how the rooms connect in this illustrative layout. Switch to
-              a sample apartment exterior to compare balcony depth, privacy
+              See how the rooms connect in this illustrative layout. Switch to a
+              sample apartment exterior to compare balcony depth, privacy
               screens and sight lines from the street.
             </p>
           </div>

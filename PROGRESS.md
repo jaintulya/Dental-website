@@ -27,10 +27,15 @@ Base 83a8138. Preserve prior uncommitted components, data and planning. Previous
 3. Inspected desktop and mobile entry and internal screenshots. Fixed disclosure landmarks, heading order, several zoom layouts and restaurant and event chapter contrast. Replaced cross-document animation after a fast navigation test exposed an aborted transition. Added medium hero files for mobile.
 4. Verified the static export, lint, typecheck, three Node tests, 14 entry routes, 113 internal routes, 127 local links, unique titles and noindex, eight widths, the 13 sample journeys, portfolio return, Back and nested reload, five WebGL views, keyboard and touch, clipboard and reduced-motion fallback. Local desktop Chrome only. See QA.md for scores and limits. No public release, bookings or messages.
 
-## Resume
-
-Use npm start after npm run build. The review server ran at http://127.0.0.1:3218. Local evidence lives in qa-output/, including portfolio.jpg and chapters-390.jpg. No application dependency upgrades. Live verification requires a deployment origin, real device access and explicit publishing instructions. Keep fictional sites noindex. Production optimisation candidates are dining, dentistry, events and resort LCP. Real estate and interiors use the same illustrative furnished apartment model and some room photos. Wedding film presentations are storyboards.
-
 ## Creative redesign pass
 
-Reviewed all 14 prior home captures. Repeated arches, side-by-side sections and uniform gallery blocks suppress brand differences. Wedding concepts considered were a monochrome contact sheet, a book with physical page turns and a cinematic sky with stills. Chose the sky composition with an interactive book inside. Prioritise industry-specific reading order, navigation, motion and lower pages. Fresh wedding artwork generated locally. Preserve static contact separation and existing functionality. Prior verification results below the previous heading are historical until rerun.
+Reviewed all 14 prior home captures. Repeated arches, side-by-side sections and uniform gallery blocks suppress brand differences. Wedding concepts considered were a monochrome contact sheet, a book with physical page turns and a cinematic sky with stills. Chose the sky composition with an interactive book inside. Prioritise industry-specific reading order, navigation, motion and lower pages. Fresh wedding artwork generated with ImageGen. Preserve static contact separation and existing functionality. Prior verification results below the previous heading are historical until rerun.
+Customer decision pass. Audited 14 experiences and recorded alternatives, selected concepts and gaps in DIRECTION.md. Retain current URLs and static scope. Verify new content, no-script fallbacks and final screenshots.
+
+Implemented industry filtering, varied preview sizes, matching desktop and phone captures, the cross-site switcher, original site icons, business-specific content and the scroll and album sequences. Added six pages. Production export, lint, TypeScript, three unit tests, entry and internal sweeps, journeys, static entry checks and identity checks passed. All 133 content pages were covered. Mobile Lighthouse performance 94–100. Resort and wedding exceeded the LCP target. See QA.md for results and limits.
+
+## Resume · 25 December 2026
+
+The review server uses port 3221. See README.md for retesting and QA.md for coverage. Evidence includes qa-output/summary-1440.jpg, summary-390.jpg, focus/, pages/ and lab.json. The property facade and furnished apartment are separate models. All samples remain fictional and noindex. No deployment or real messages. Next validation requires physical devices and a deployment origin.
+
+Restored the warm white portfolio from 3430b46 with its orange accents, original headline and photo covers. Kept the service explorer, filters and current project previews. Production build, dashboard browser checks, 13 dashboard links, static checks, industry filters and all 13 journeys passed after restoration. Refreshed desktop and mobile previews. Dashboard mobile Lighthouse performance and accessibility both measured 100.
