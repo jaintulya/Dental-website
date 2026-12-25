@@ -102,3 +102,88 @@
     display: none;
   }
 }
+
+.tide .lagoon {
+  height: clamp(520px, 78svh, 950px);
+}
+.tide .lagoon .row {
+  position: absolute;
+  bottom: 6%;
+  gap: 0;
+  background: #053642dd;
+  padding: 4px;
+  border-radius: 60px;
+}
+.lagoon .row .outline {
+  border: 0;
+  background: transparent;
+  color: white;
+}
+.lagoon .row .outline[aria-pressed="true"] {
+  background: #fff9ec;
+  color: #073e4c;
+}
+.tide .lagoon > img {
+  animation: drift 1.2s both;
+}
+.lagoon > div:not(.row) {
+  padding-bottom: 4vw;
+}
+@keyframes drift {
+  from {
+    scale: 1.16;
+    clip-path: inset(12% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.tide .directory {
+  background: #073e4c;
+  color: #fffaee;
+}
+.tide .catalog a img {
+  aspect-ratio: 0.9;
+}
+.tide .catalog a:nth-child(2) {
+  margin-top: 5vw;
+}
+.tide .catalog a h3 {
+  font-style: italic;
+}
+.tide .prints button:nth-child(3n) {
+  grid-column: 1/-1;
+}
+.tide .prints button:nth-child(3n) img {
+  aspect-ratio: 2.8;
+}
+.tide .brandHead nav a {
+  font: 17px Georgia;
+}
+.tide .feature h2 {
+  font-style: italic;
+}
+@media (max-width: 700px) {
+  .tide .lagoon h1 {
+    font-size: 16vw;
+  }
+  .lagoon .row .outline {
+    padding: 10px 14px;
+  }
+  .tide .catalog a img {
+    aspect-ratio: 1.5;
+  }
+  .tide .lagoon > img {
+    object-position: 43% center;
+  }
+  .tide .lagoon {
+    min-height: 500px;
+  }
+}
+
+.tide .prints button:last-child:nth-child(3n + 1) {
+  grid-column: 1/-1;
+}
+.tide .prints button:last-child:nth-child(3n + 1) img {
+  aspect-ratio: 2.8;
+}
