@@ -107,3 +107,164 @@
   display: grid;
   place-items: center;
 }
+
+.block .catalog article {
+  padding-bottom: 20px;
+}
+.block .catalog .outline {
+  margin-top: 14px;
+}
+.block .criteria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 3vw;
+}
+.block .criteria .row {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.block .criteria button {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.block .catalog img {
+  margin-bottom: 5px;
+}
+.block .catalog h3 {
+  font-size: clamp(26px, 2.4vw, 54px);
+}
+.block #Homes h2 {
+  font-size: 24px;
+}
+.block .finder {
+  background:
+    linear-gradient(90deg, #1235c7 38%, #153ad555),
+    url(/art/home0.webp) center right/57% auto no-repeat,
+    #1235c7;
+}
+
+.block .finder {
+  background: #1235c7;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  padding: 0;
+  align-items: end;
+}
+.finder h1,
+.finder p {
+  padding-left: 4vw;
+}
+.finder h1 {
+  font-size: 8.2vw;
+  line-height: 0.87;
+  padding-top: 3vw;
+}
+.finder h1 span {
+  color: #dfff87;
+}
+.finder p {
+  padding-bottom: 3vw;
+  align-self: center;
+}
+.spotHome {
+  grid-column: 2;
+  grid-row: 1/3;
+  position: relative;
+  overflow: hidden;
+}
+.spotHome img {
+  height: 32vw;
+  transition: transform 0.7s;
+}
+.spotHome:hover img {
+  transform: scale(1.06);
+}
+.spotHome strong {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 16px 28px;
+  background: #e7fcad;
+  color: #112774;
+}
+.block .brandHead nav a {
+  font-family: monospace;
+  text-transform: uppercase;
+}
+.block .catalog article {
+  position: relative;
+}
+.block #Homes .catalog article:hover {
+  border-bottom: 3px solid;
+}
+.block .catalog article a {
+  max-width: none;
+}
+.block .catalog article button {
+  border-radius: 0;
+}
+.block .catalog article img {
+  aspect-ratio: 1.3;
+}
+.block .chapter,
+.block .item {
+  border-bottom: 2px solid;
+}
+.block .feature {
+  border-top: 1px solid;
+}
+.block .feature figure img {
+  aspect-ratio: 1.9;
+}
+@media (max-width: 700px) {
+  .block .finder {
+    display: block;
+  }
+  .finder h1 {
+    font-size: 15vw;
+    padding: 24px 5vw;
+  }
+  .finder h1 br {
+    display: none;
+  }
+  .finder h1 br:after {
+    content: " ";
+  }
+  .spotHome {
+    display: block;
+  }
+  .spotHome img {
+    height: 51vw;
+  }
+  .spotHome strong {
+    font-size: 14px;
+    padding: 11px;
+  }
+  .finder p {
+    padding: 14px 5vw;
+  }
+  .block .criteria {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .block .criteria button {
+    padding: 9px 8px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .spotHome img {
+      animation: buildUp linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes buildUp {
+      to {
+        scale: 1.22;
+        object-position: 50% 90%;
+      }
+    }
+  }
+}
