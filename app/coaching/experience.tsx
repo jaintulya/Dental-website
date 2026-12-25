@@ -1,203 +1,129 @@
 "use client";
 import { useState } from "react";
+
+import { Pic, Picks } from "@/studio/ui";
+
+import { Book, type Edition } from "@/studio/edition";
+import { type Props } from "@/studio/site";
+import { pages } from "./sections";
+import { entries, config } from "./data";
 import "@fontsource-variable/space-grotesk";
 import "./brand.css";
-import { Nav, Pic, Flow, FAQs, Picks, Select, useReady } from "@/studio/ui";
-import { day, money, pretty } from "@/studio/math";
-const tracks = ["Class 10 boards", "JEE foundation"],
-  batches = ["After school", "Morning lab"];
-export default function Page() {
-  const [answer, solve] = useState(-1),
-    [goal, choose] = useState(0),
-    [batch, pick] = useState(0),
-    [open, set] = useState(false);
-  const ready = useReady(),
-    date = (n: number) => (ready ? pretty(day(n ? 5 : 3)) : "Upcoming");
-  const fees = [6000, 9500],
-    times = ["4 pm", "8 am"];
+const g = { ...config, items: entries, pages } as unknown as Edition;
+function Quiz() {
+  const [i, set] = useState(-1);
   return (
-    <div className="proof">
-      <Nav
-        id="coaching"
-        mark="∴ Proofroom Academy"
-        links={["Lesson", "Courses", "Mentors", "FAQ"]}
-        action={
-          <a className="btn" href="#Courses">
-            Demo class
-          </a>
-        }
+    <figure className="stack">
+      <strong>01　/　Find the missing side</strong>
+      <svg
+        viewBox="0 0 280 144"
+        role="img"
+        aria-label="Right triangle, legs three and four"
+      >
+        {i === 0 && (
+          <g className="answerGrid">
+            {Array.from({ length: 25 }, (_, n) => (
+              <rect
+                x={198 + 14 * (n % 5)}
+                y={12 + 14 * Math.floor(n / 5)}
+                width="12"
+                height="12"
+                key={n}
+                fill={n < 9 ? "#6435d7" : "#f3b60b"}
+              />
+            ))}
+          </g>
+        )}
+        <path
+          className="tri"
+          d="M60 15V120H200Z M60 105h15v15"
+          stroke="currentColor"
+          fill="#eeeafa"
+          strokeWidth="3"
+        />
+        <text x="34" y="75">
+          3
+        </text>
+        <text x="125" y="140">
+          4
+        </text>
+        <text x="148" y="60">
+          {i === 0 ? "5" : "?"}
+        </text>
+      </svg>
+      <Picks
+        label="Hypotenuse"
+        items={["5", "6", "7"]}
+        value={i}
+        change={set}
       />
-      <main id="main">
+      <p role="status">
+        {i < 0
+          ? "Choose a length."
+          : i
+            ? "Try again. Square each leg, then add."
+            : "Exactly! 3² + 4² = 25 = 5²."}
+      </p>
+    </figure>
+  );
+}
+function Time() {
+  const [i, set] = useState(0);
+  return (
+    <section className="wrap stack" id="Batches">
+      <h2>After school or before?</h2>
+      <Picks
+        label="Batch"
+        items={["Classroom", "Online"]}
+        value={i}
+        change={set}
+      />
+      <h3>{i ? "Mon / Wed / Fri · 16:30" : "Tue / Thu · 07:00"}</h3>
+      <p>
+        {i
+          ? "40 minutes · live group and shared whiteboard"
+          : "60 minutes · ten desks and a practical bench"}
+      </p>
+    </section>
+  );
+}
+export default function Page(props: Props) {
+  return (
+    <Book
+      {...props}
+      g={g}
+      hero={
         <section id="Lesson" className="wrap duo">
           <div className="stack">
-            <small>01 / GEOMETRY　 ✎　 TRY A LESSON</small>
+            <small>SMALL GROUP TUITION</small>
             <h1>
-              Find the <mark>missing</mark> side.
+              Work it
+              <br />
+              <mark>out.</mark>
             </h1>
-            <p>
-              The short sides of a right triangle measure 3 and 4 units. How
-              long is the longest side?
-            </p>
-            <Picks
-              label="Your answer"
-              items={["5 units", "7 units", "12 units"]}
-              value={answer}
-              change={solve}
-            />
-            <div role="status">
-              {answer >= 0 && (
-                <p>
-                  {answer === 0 ? "Exactly!" : "Try squaring first."} The square
-                  on the longest side has area 3² + 4² = 25. Its side is √25 = 5
-                  units.
-                </p>
-              )}
-            </div>
-            {answer >= 0 && (
-              <button className="bare" onClick={() => solve(-1)}>
-                Try again ↺
-              </button>
-            )}
+            <p>Maths and physics, one worked example at a time.</p>
+            <a className="btn" href="#Batches">
+              Explore batches ↓
+            </a>
           </div>
-          <figure>
-            <svg
-              viewBox="0 0 360 300"
-              role="img"
-              aria-label="Right triangle with height 3 and base 4"
-            >
-              <path
-                className="tri"
-                d="M40 238V58L280 238Z"
-                fill="#ebe5ff"
-                stroke="#5026cd"
-                strokeWidth="4"
-              />
-              <path
-                d="M40 214H64V238"
-                fill="none"
-                stroke="#5026cd"
-                strokeWidth="3"
-              />
-              <g fontSize="24" fill="#361a88">
-                <text x="13" y="150">
-                  3
-                </text>
-                <text x="154" y="268">
-                  4
-                </text>
-                <text x="182" y="129">
-                  {answer >= 0 ? "5" : "?"}
-                </text>
-              </g>
-            </svg>
-            <figcaption>Fig. 01 / Pythagoras’ theorem</figcaption>
-          </figure>
+          <Quiz />
         </section>
-        <section id="Courses" className="wrap stack">
-          <h2>Find your batch.</h2>
-          <Picks
-            label="Learning goal"
-            items={tracks}
-            value={goal}
-            change={choose}
-          />
-          <p aria-live="polite">
-            {goal
-              ? "12 weeks · Functions, vectors, kinematics and mechanics"
-              : "8 weeks · Algebra, geometry, trigonometry and past papers"}{" "}
-            · {money(fees[goal])} including workbooks.
-          </p>
-          <div className="duo">
-            {batches.map((x, n) => (
-              <article key={x} className="stack">
-                <h3>{x}</h3>
-                <p>
-                  Starts {date(n)} · {times[n]} – {n ? "9 am" : "5 pm"}
-                  <br />
-                  {n
-                    ? "Two studio sessions each week"
-                    : "Three online sessions each week"}
-                </p>
-                <button
-                  className="btn"
-                  onClick={() => {
-                    pick(n);
-                    set(true);
-                  }}
-                >
-                  Try {x.toLowerCase()} ↗
-                </button>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className="wrap stack" id="Mentors">
-          <h2>Meet your mentors</h2>
-          <div className="duo">
-            {["Kabir · Geometry & algebra", "Roshni · Applied physics"].map(
-              (x, n) => (
-                <figure key={x}>
-                  <Pic src={"more" + (n + 2)} alt={x} />
-                  <figcaption>{x}</figcaption>
-                </figure>
-              ),
-            )}
-          </div>
-        </section>
-        <section id="FAQ" className="wrap duo">
-          <h2>Quick questions</h2>
+      }
+      tool={<Time />}
+      where="batches"
+      second={
+        <section className="wrap duo">
+          <Pic src="study3" alt="Geometry workbook" />
           <div>
-            <FAQs
-              items={[
-                [
-                  "What happens in a demo?",
-                  "Join the first 30 minutes for a worked example and a practice round. It’s free.",
-                ],
-                [
-                  "Can I change batches?",
-                  "Switch once during the first week if space is available.",
-                ],
-              ]}
-            />
+            <h2>In the workbook</h2>
+            <p>
+              Sketch a right triangle, calculate its longest side, then check
+              with a ruler. The next exercise hides a shorter side instead.
+            </p>
           </div>
         </section>
-      </main>
-      <footer>∴ Proofroom Academy · Kothrud study rooms, Pune & online</footer>
-      {open && (
-        <Flow
-          title="Demo class"
-          reset={() => {
-            pick(0);
-            choose(0);
-          }}
-          close={() => set(false)}
-          summary={
-            tracks[goal] +
-            " · " +
-            batches[batch] +
-            "\n" +
-            date(batch) +
-            " · " +
-            times[batch] +
-            " · 30 min · Free\nFull course " +
-            money(fees[goal])
-          }
-          result="No class was booked."
-        >
-          <Select
-            label="Goal"
-            options={tracks}
-            value={tracks[goal]}
-            change={(x) => choose(tracks.indexOf(x))}
-          />
-          <Select
-            label="Batch"
-            options={batches}
-            value={batches[batch]}
-            change={(x) => pick(batches.indexOf(x))}
-          />
-        </Flow>
-      )}
-    </div>
+      }
+      other="courses"
+    />
   );
 }

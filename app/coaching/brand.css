@@ -91,3 +91,99 @@
     padding: 10px;
   }
 }
+
+.proof #Batches {
+  background: #ffef79;
+  padding-block: 4vw;
+}
+.proof #Lesson {
+  padding-block: 5vw;
+}
+.proof #Lesson figure {
+  margin-block: 18px;
+}
+
+.proof .brandHead {
+  border-bottom: 2px solid;
+}
+.proof .brandHead nav {
+  gap: 8px;
+}
+.proof .brandHead nav a {
+  padding: 9px 14px;
+}
+.proof .brandHead nav a:hover {
+  background: #fff15f;
+  color: #321978;
+}
+.proof .btn {
+  box-shadow: 4px 4px 0 #241444;
+  border-radius: 4px;
+}
+.proof #Lesson {
+  background-color: #efedff;
+}
+.proof #Lesson mark {
+  display: inline-block;
+  transform: rotate(-4deg);
+  padding: 0 0.13em;
+}
+.proof #Lesson figure {
+  position: relative;
+}
+.proof #Lesson figure:before {
+  content: "";
+  background: #ffdf4fc9;
+  width: 25%;
+  height: 30px;
+  position: absolute;
+  top: -11px;
+  left: 35%;
+  rotate: -8deg;
+}
+.proof .answerGrid rect {
+  animation: units 0.75s both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes units {
+  from {
+    scale: 0;
+    rotate: 90deg;
+  }
+}
+.proof .directory {
+  background: #311b77;
+  color: white;
+}
+.proof .catalog a {
+  border-top: 2px solid;
+  padding-top: 16px;
+}
+.proof .catalog a img {
+  order: 4;
+  aspect-ratio: 1.75;
+}
+.proof .catalog a small {
+  color: #ffef79;
+}
+.proof .catalog a:hover h3 {
+  color: #fff15f;
+}
+.proof #Batches {
+  border-block: 2px solid;
+}
+@media (min-width: 900px) {
+  .proof #Batches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .proof #Batches h2 {
+    grid-row: 1/4;
+    align-self: center;
+  }
+  .proof #Batches > *:not(h2) {
+    grid-column: 2;
+  }
+}
