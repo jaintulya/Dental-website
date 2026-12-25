@@ -1,16 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- pre-rendered WebP sizes for static hosting */
-import {
-  useEffect,
-  useLayoutEffect,
-  useState,
-  useRef,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { useLayoutEffect, useState, useRef, type ReactNode } from "react";
 import { ArrowUpRight, LayoutGrid, Menu, X } from "lucide-react";
 import { contact, draft, sites, slugs, type Site } from "./registry";
-import { day, pretty, run } from "./math";
 
 export function Pic({
   src,
@@ -33,13 +25,21 @@ export function Pic({
       alt={alt}
       src={"/art/" + src + ".webp"}
       srcSet={
-        "/art/" +
-        src +
-        "-sm.webp 400w, /art/" +
-        src +
-        ".webp " +
-        (["dental0","smile0","vows0","supper0"].includes(src) ? 1200 : 750) +
-        "w"
+        src === "veil"
+          ? "/art/veil-sm.webp 450w, /art/veil-md.webp 880w, /art/veil.webp 1672w"
+          : "/art/" +
+            src +
+            "-sm.webp 400w, " +
+            (["supper0", "vows0", "smile0"].includes(src)
+              ? "/art/" + src + "-md.webp 768w, "
+              : "") +
+            "/art/" +
+            src +
+            ".webp " +
+            (["dental0", "smile0", "vows0", "supper0"].includes(src)
+              ? 1200
+              : 750) +
+            "w"
       }
       sizes={sizes}
       loading={hero ? "eager" : "lazy"}
@@ -47,12 +47,14 @@ export function Pic({
     />
   );
 }
-export function Modal({ keys,
+export function Modal({
+  keys,
   title,
   close,
   children,
 }: {
-  title: string; keys?:(key:string)=>void;
+  title: string;
+  keys?: (key: string) => void;
   close: () => void;
   children: ReactNode;
 }) {
@@ -68,7 +70,8 @@ export function Modal({ keys,
   }, []);
   return (
     <dialog
-      ref={ref} onKeyDown={e=>keys?.(e.key)}
+      ref={ref}
+      onKeyDown={(e) => keys?.(e.key)}
       aria-labelledby="dialog-title"
       onCancel={(e) => {
         e.preventDefault();
@@ -196,28 +199,86 @@ export function Enquire({
     </>
   );
 }
+function Switch({ id }: { id: Site }) {
+  const [open, toggle] = useState(false),
+    [index, turn] = useState((slugs.indexOf(id) + 1) % slugs.length);
+  const current = slugs[index];
+  function move(offset: number) {
+    turn((index + offset + slugs.length) % slugs.length);
+  }
+  return (
+    <>
+      <button
+        aria-label="Switch website"
+        className="switcher"
+        onClick={() => toggle(true)}
+      >
+        <LayoutGrid size={17} />
+        <span>Switch demo</span>
+      </button>
+      {open && (
+        <Modal
+          title="Explore websites"
+          close={() => toggle(false)}
+          keys={(key) => {
+            if (key === "ArrowRight") move(1);
+            if (key === "ArrowLeft") move(-1);
+          }}
+        >
+          <div className="switchDeck">
+            <a
+              key={current}
+              href={"/" + current}
+              style={{ backgroundImage: "url(/preview/" + current + ".webp)" }}
+              aria-label={"Visit " + sites[current][0]}
+            ></a>
+            <div>
+              <button aria-label="Previous website" onClick={() => move(-1)}>
+                ←
+              </button>
+              <a href={"/" + current} aria-live="polite">
+                {sites[current][0]} ↗
+              </a>
+              <button aria-label="Next website" onClick={() => move(1)}>
+                →
+              </button>
+            </div>
+            <Select
+              value={current}
+              label="Jump to an industry"
+              options={slugs}
+              display={(v) => sites[v as Site][0]}
+              change={(v) => turn(slugs.indexOf(v as Site))}
+            />
+          </div>
+        </Modal>
+      )}
+    </>
+  );
+}
 export function SiteBar({ id }: { id: Site }) {
   return (
     <aside className="sitebar" aria-label="Portfolio">
       <span>Demo Website · Tulya Jain</span>
       {/* Native navigation reloads the document-specific static CSP. */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-      <a href="/#collection">
-        <LayoutGrid size={14} /> Explore All Websites
-      </a>
+      <a href="/#collection">Explore All Websites</a>
+      <Switch id={id} />
       <Enquire site={id} />
     </aside>
   );
 }
-export function Nav({ active,
+export function Nav({
+  active,
   id,
   mark,
   links,
   action,
 }: {
   id: Site;
-  mark: ReactNode; active?:string;
-  links: (string|[string,string])[];
+  mark: ReactNode;
+  active?: string;
+  links: (string | [string, string])[];
   action?: ReactNode;
 }) {
   const [open, set] = useState(false);
@@ -236,16 +297,32 @@ export function Nav({ active,
         }}
       >
         <a className="logo" href={"/" + id}>
+          {id !== "dentist" && (
+            <i
+              className="sigil"
+              aria-hidden="true"
+              style={{ backgroundImage: "url(/" + id + "/icon.svg)" }}
+            />
+          )}
           {mark}
         </a>
         <nav aria-label={sites[id][1]} className={open ? "shown" : ""}>
           {links.map((link) => (
             <a
-              key={String(link)} aria-current={typeof link!=="string"&&link[0]===active?"page":undefined}
-              href={typeof link==="string"?"#"+link.replaceAll(" ","-"):"/"+id+"/"+link[0]}
+              key={String(link)}
+              aria-current={
+                typeof link !== "string" && link[0] === active
+                  ? "page"
+                  : undefined
+              }
+              href={
+                typeof link === "string"
+                  ? "#" + link.replaceAll(" ", "-")
+                  : "/" + id + "/" + link[0]
+              }
               onClick={() => set(false)}
             >
-              {typeof link==="string"?link:link[1]}
+              {typeof link === "string" ? link : link[1]}
             </a>
           ))}
         </nav>
@@ -314,131 +391,6 @@ export function Picks({
     </div>
   );
 }
-const subscribe = () => () => {};
-export const useReady = () =>
-  useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-export function dates(n = 5) {
-  return run(n).map((i) => pretty(day(i + 1)));
-}
-export function useSlot(times = ["10 am", "2 pm", "4 pm"], blocked = -1) {
-  const [d, set] = useState(0),
-    [t, pick] = useState(0);
-  const ready = useReady(),
-    days = ready ? dates() : ["Tomorrow"];
-  const error =
-    d === blocked ? "Fully booked. Choose " + days[d + 1] + " instead." : "";
-  return {
-    reset: () => {
-      set(0);
-      pick(0);
-    },
-    error,
-    summary: days[d] + " · " + times[t],
-    fields: (
-      <>
-        <Select
-          label="Day"
-          value={days[d]}
-          options={days}
-          change={(x) => set(days.indexOf(x))}
-          display={(x) => x + (days.indexOf(x) === blocked ? " · Full" : "")}
-        />
-        {error ? (
-          <button className="outline" onClick={() => set(d + 1)}>
-            Try {days[d + 1]}
-          </button>
-        ) : (
-          <Select
-            label="Time"
-            value={times[t]}
-            options={times}
-            change={(x) => pick(times.indexOf(x))}
-          />
-        )}
-      </>
-    ),
-  };
-}
-type FlowProps = {
-  title: string; keys?:(key:string)=>void;
-  children: ReactNode;
-  summary: ReactNode;
-  reset: () => void;
-  close: () => void;
-  error?: string;
-  result?: string;
-};
-export function Flow({
-  title,
-  children,
-  summary,
-  reset,
-  close,
-  error,
-  result = "No appointment was booked.",
-}: FlowProps) {
-  const [step, set] = useState(0);
-  const start = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    start.current?.focus();
-    start.current?.closest("dialog")?.scrollTo(0, 0);
-  }, [step]);
-  return (
-    <Modal
-      title={
-        step === 0 ? title : step === 1 ? "Review · " + title : "Demo complete"
-      }
-      close={close}
-    >
-      <div ref={start} tabIndex={-1} className="step">
-        {step === 2 ? (
-          <p role="status">{result}</p>
-        ) : (
-          <small>Sample only · No real booking, payment or message</small>
-        )}
-        {step === 0 && children}
-        {error ? (
-          <p role="alert">{error}</p>
-        ) : (
-          <div className="receipt" aria-live="polite">
-            {summary}
-          </div>
-        )}
-        <div className="row">
-          {step === 0 && (
-            <button className="btn" disabled={!!error} onClick={() => set(1)}>
-              Review
-            </button>
-          )}
-          {step === 1 && (
-            <>
-              <button className="btn" onClick={() => set(2)}>
-                Finish demo
-              </button>
-              <button className="outline" onClick={() => set(0)}>
-                Edit
-              </button>
-            </>
-          )}
-          <button
-            className="bare"
-            onClick={() => {
-              reset();
-              set(0);
-              if (step === 2) close();
-            }}
-          >
-            Reset
-          </button>
-        </div>
-      </div>
-    </Modal>
-  );
-}
 export function FAQs({ items }: { items: string[][] }) {
   return items.map(([q, a]) => (
     <details key={q}>
@@ -447,4 +399,3 @@ export function FAQs({ items }: { items: string[][] }) {
     </details>
   ));
 }
-

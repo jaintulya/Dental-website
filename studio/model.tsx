@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-export type Subject = "retreat" | "apartment" | "paint";
+export type Subject = "tooth" | "retreat" | "apartment" | "paint" | "facade";
 export function Model({
   subject,
   children,

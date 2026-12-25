@@ -1,6 +1,6 @@
 import { createGzip } from "node:zlib";
 import { createServer } from "node:http";
-import { readFileSync, readdirSync, createReadStream } from "node:fs";
+import { statSync, readFileSync, readdirSync, createReadStream } from "node:fs";
 import { extname } from "node:path";
 const manifest = () =>
   new Set(
@@ -23,6 +23,7 @@ const types = {
   ".json": "application/json",
 };
 const port = Number(process.env.PORT || 3218);
+let stamp, files, headers;
 createServer((req, res) => {
   let path = "";
   try {
@@ -31,8 +32,12 @@ createServer((req, res) => {
         .slice(1)
         .replace(/\/$/, "") || "index";
   } catch {}
-  const files = manifest();
-  const headers = policies();
+  const current = statSync("out/policies.json").mtimeMs;
+  if (current !== stamp) {
+    files = manifest();
+    headers = policies();
+    stamp = current;
+  }
   const key = files.has(path + ".html")
     ? path + ".html"
     : files.has(path)
