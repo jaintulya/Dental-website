@@ -141,3 +141,126 @@
 .surface .row {
   max-width: 100%;
 }
+
+.still #pause img {
+  border-radius: 50% 50% 0 0;
+}
+
+.still .surface > div {
+  position: relative;
+  background: #f7ffefeb;
+  backdrop-filter: none;
+}
+.surface {
+  overflow: clip;
+}
+.ripple,
+.ripple:after,
+.ripple:before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  pointer-events: none;
+}
+.ripple:after {
+  inset: -8%;
+}
+.ripple:before {
+  inset: -17%;
+}
+.still .surface > div:hover .ripple {
+  scale: 1.07;
+}
+.ripple {
+  transition: scale 1.6s;
+}
+.still #pause img {
+  border-radius: 0;
+  aspect-ratio: 1;
+  animation: soak 0.8s both;
+}
+.still .brandHead nav {
+  font: italic 18px Georgia;
+}
+.still .catalog {
+  display: flex;
+  flex-direction: column;
+}
+.still .catalog a {
+  display: grid;
+  grid-template-columns: 21% 1fr;
+  gap: 7px 6vw;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid;
+}
+.still .catalog a img {
+  grid-row: 1/4;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.still .catalog a h3 {
+  font-size: clamp(34px, 4vw, 70px);
+}
+.still .notes {
+  background: #e1e7d5;
+}
+.still .feature figure .pic {
+  aspect-ratio: 1;
+}
+.still .feature h2 {
+  font-style: italic;
+}
+.still .farewell {
+  background: #45283e;
+  color: white;
+}
+.still .farewell a {
+  background: #f4e6c4;
+  color: #45283e;
+}
+@keyframes soak {
+  from {
+    clip-path: circle(14%);
+  }
+  to {
+    clip-path: circle(73%);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ripple {
+      animation: rings linear both;
+      animation-timeline: view();
+    }
+    @keyframes rings {
+      from {
+        transform: scale(0.8);
+      }
+      to {
+        transform: scale(1.6);
+      }
+    }
+  }
+}
+@media (max-width: 700px) {
+  .still .surface > div {
+    border-radius: 50%;
+    width: 83vw;
+    padding: 0;
+  }
+  .still .surface {
+    padding: 17vw 4vw;
+  }
+  .still .catalog a {
+    grid-template-columns: 26% 1fr;
+  }
+  .still .catalog a p {
+    grid-column: 1/-1;
+  }
+  .still .catalog a img {
+    grid-row: 1/3;
+  }
+}
