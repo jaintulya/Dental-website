@@ -114,6 +114,250 @@
     margin-left: auto;
   }
 }
-.mint .brandHead,.dentalhero{background:#e2f5eb}.dentalhero{display:grid;grid-template-columns:46% 52%;align-items:center;gap:2%;padding:1.5vw 5vw 4vw 7vw}.dentalhero h1{font-size:7.6vw;letter-spacing:-.08em;font-weight:600;line-height:1}.dentalhero h1 em{font-family:Georgia,serif;font-weight:400}.dentalhero p{max-width:37ch;font-size:clamp(17px,1.4vw,26px)}.dentalhero figure{position:relative}.dentalhero figure img{height:40vw;border-radius:50% 50% 8% 50%;object-position:50% 50%}.dentalhero figure span{position:absolute;left:-6%;bottom:1%;font-size:12vw;line-height:1;color:#fc6727}.mint .strip{font-weight:700;gap:12px}.mint .discover{background:#fff1e2}.discover a,.walk button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;padding:23px 0;border-top:1px solid;flex-wrap:wrap}.discover a b{font-size:clamp(24px,3vw,60px);letter-spacing:-.055em}.discover a:hover b{text-decoration:underline}.walk button[aria-pressed=true]{font-weight:800;text-decoration:underline;text-decoration-color:#fa712d;text-decoration-thickness:3px}.mint :is(.feature,.walk,.chapter) img,.mint figure{border-radius:30px}.mint .anatomy{background:#d7f6ed;padding-block:2vw}.anatomy img{mask-image:radial-gradient(ellipse,black 63%,transparent 72%)}.mint .feature figure{border-radius:45% 45% 30px 30px}.mint .chapter{background:#e2f5eb}.mint .btn{background:#ff8b47;color:#103832}.mint .request .btn{background:#004e47;color:white}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.dentalhero figure span,.anatomy img{animation:toothSpin linear both;animation-timeline:view()}@keyframes toothSpin{from{rotate:-18deg}to{rotate:20deg}}.anatomy{overflow:clip}}}
-@media(max-width:700px){.dentalhero{grid-template-columns:1fr;gap:26px;padding:32px 6vw}.dentalhero h1{font-size:14.4vw}.dentalhero figure img{height:75vw}.dentalhero figure span{font-size:23vw}.mint .anatomy{padding-bottom:42px}.mint .strip{font-size:13px}.mint .brandHead .logo{gap:5px}.mint .brandHead .logo svg{max-width:20px}}
+.mint .brandHead,
+.dentalhero {
+  background: #e2f5eb;
+}
+.dentalhero {
+  display: grid;
+  grid-template-columns: 46% 52%;
+  align-items: center;
+  gap: 2%;
+  padding: 1.5vw 5vw 4vw 7vw;
+}
+.dentalhero h1 {
+  font-size: 7.6vw;
+  letter-spacing: -0.08em;
+  font-weight: 600;
+  line-height: 1;
+}
+.dentalhero h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.dentalhero p {
+  max-width: 37ch;
+  font-size: clamp(17px, 1.4vw, 26px);
+}
+.dentalhero figure {
+  position: relative;
+}
+.dentalhero figure img {
+  height: 40vw;
+  border-radius: 50% 50% 8% 50%;
+  object-position: 50% 50%;
+}
+.dentalhero figure span {
+  position: absolute;
+  left: -6%;
+  bottom: 1%;
+  font-size: 12vw;
+  line-height: 1;
+  color: #fc6727;
+}
+.mint .strip {
+  font-weight: 700;
+  gap: 12px;
+}
+.mint .discover {
+  background: #fff1e2;
+}
+.discover a,
+.walk button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  padding: 23px 0;
+  border-top: 1px solid;
+  flex-wrap: wrap;
+}
+.discover a b {
+  font-size: clamp(24px, 3vw, 60px);
+  letter-spacing: -0.055em;
+}
+.discover a:hover b {
+  text-decoration: underline;
+}
+.walk button[aria-pressed="true"] {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #fa712d;
+  text-decoration-thickness: 3px;
+}
+.mint :is(.feature, .walk, .chapter) img,
+.mint figure {
+  border-radius: 30px;
+}
+.mint .anatomy {
+  background: #d7f6ed;
+  padding-block: 2vw;
+}
+.anatomy img {
+  mask-image: radial-gradient(ellipse, black 63%, transparent 72%);
+}
+.mint .feature figure {
+  border-radius: 45% 45% 30px 30px;
+}
+.mint .chapter {
+  background: #e2f5eb;
+}
+.mint .btn {
+  background: #ff8b47;
+  color: #103832;
+}
+.mint .request .btn {
+  background: #004e47;
+  color: white;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dentalhero figure span,
+    .anatomy img {
+      animation: toothSpin linear both;
+      animation-timeline: view();
+    }
+    @keyframes toothSpin {
+      from {
+        rotate: -18deg;
+      }
+      to {
+        rotate: 20deg;
+      }
+    }
+    .anatomy {
+      overflow: clip;
+    }
+  }
+}
+@media (max-width: 700px) {
+  .dentalhero {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 32px 6vw;
+  }
+  .dentalhero h1 {
+    font-size: 14.4vw;
+  }
+  .dentalhero figure img {
+    height: 75vw;
+  }
+  .dentalhero figure span {
+    font-size: 23vw;
+  }
+  .mint .anatomy {
+    padding-bottom: 42px;
+  }
+  .mint .strip {
+    font-size: 13px;
+  }
+  .mint .brandHead .logo {
+    gap: 5px;
+  }
+  .mint .brandHead .logo svg {
+    max-width: 20px;
+  }
+}
+
+.mint .dentalhero,
+.mint .brandHead {
+  background: #edf9f5;
+}
+.mint .dentalhero {
+  padding: 2vw 4vw 4vw 7vw;
+  grid-template-columns: 42% 56%;
+}
+.dentalhero h1 {
+  line-height: 0.99;
+  font-size: 8vw;
+}
+.dentalhero h1 em {
+  font-size: 1.15em;
+  color: #087469;
+}
+.mint .dentalhero figure {
+  border-radius: 0;
+}
+.mint .dentalhero figure > .pic {
+  height: 41vw;
+  object-position: center;
+  border-radius: 0 0 0 20%;
+}
+.anatomyPin {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 5%;
+  left: -14%;
+  gap: 12px;
+  background: white;
+  font-weight: 800;
+  line-height: 1.15;
+  padding: 12px 24px 12px 10px;
+  border-radius: 90px;
+  box-shadow: 0 9px 26px #1346381a;
+}
+.dentalhero .anatomyPin img {
+  width: clamp(60px, 6vw, 112px);
+  height: auto;
+  border-radius: 100%;
+  transition: rotate 0.55s;
+}
+.anatomyPin:hover img {
+  rotate: -24deg;
+}
+.mint .discover {
+  background: #fffaf2;
+}
+.mint .discover a {
+  display: grid;
+  grid-template-columns: 15% 1fr auto;
+  gap: 3vw;
+}
+.mint .discover img {
+  aspect-ratio: 1.4;
+  border-radius: 12px;
+}
+.mint .discover a p {
+  margin-top: 8px;
+  max-width: 43ch;
+}
+.mint .discover a:hover {
+  color: #087469;
+}
+.mint .feature figure {
+  border-radius: 0;
+}
+.mint .brandHead nav {
+  padding: 0 24px;
+  background: white;
+  border-radius: 50px;
+}
+@media (max-width: 700px) {
+  .mint .dentalhero {
+    grid-template-columns: 1fr;
+    padding: 26px 6vw;
+  }
+  .mint .dentalhero figure > .pic {
+    height: 66vw;
+  }
+  .mint .dentalhero h1 {
+    font-size: 14vw;
+  }
+  .anatomyPin {
+    left: -3%;
+    font-size: 14px;
+    padding: 6px 18px 6px 6px;
+  }
+  .mint .discover a {
+    grid-template-columns: 26% 1fr;
+  }
+  .mint .discover a span {
+    grid-column: 2;
+  }
+  .mint .discover a img {
+    aspect-ratio: 0.8;
+  }
+}
