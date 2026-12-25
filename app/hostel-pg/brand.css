@@ -118,3 +118,135 @@
 .availability button {
   min-width: min(200px, 100%);
 }
+
+.roomtour {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  align-items: center;
+  background: #fff39c;
+}
+.roomtour div {
+  padding: 5vw;
+}
+.roomtour img {
+  height: 36vw;
+}
+.availability button[aria-pressed="true"] {
+  background: #111f35;
+  color: white;
+}
+@media (max-width: 700px) {
+  .roomtour {
+    display: block;
+  }
+  .roomtour img {
+    height: 68vw;
+  }
+  .availability button {
+    padding: 10px 2vw;
+    min-width: 0;
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .availability button {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px 5vw;
+  }
+}
+
+.common .station {
+  padding-block: 3vw;
+}
+.common .station h1 br {
+  display: none;
+}
+.common .station h1 {
+  word-spacing: 0.04em;
+}
+.station h1 {
+  font-size: 8.4vw;
+}
+.common .availability button {
+  padding-block: 1.4vw;
+  grid-template-columns: auto auto;
+  align-items: center;
+}
+.availability small {
+  text-align: right;
+}
+.common .availability span {
+  grid-column: 1/-1;
+}
+.availability b {
+  font-size: 2.5vw;
+}
+.common .btn {
+  box-shadow: 4px 4px 0 #111f35;
+}
+.common .brandHead nav a {
+  border-right: 1px solid;
+  padding: 4px 1.5vw 4px 0;
+  font-weight: 800;
+}
+.roomtour {
+  overflow: hidden;
+}
+.roomtour img {
+  animation: liftDoor 0.55s both;
+}
+@keyframes liftDoor {
+  from {
+    clip-path: inset(0 40% 0 40%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.common .directory {
+  border-block: 3px solid;
+}
+.common .catalog a {
+  border: 2px solid;
+  padding: 15px;
+  background: #fff;
+}
+.common .catalog a:nth-child(2) {
+  background: #98dcff;
+}
+.common .catalog a:nth-child(3) {
+  background: #fff39c;
+}
+.common .catalog a:hover {
+  box-shadow: 6px 6px 0 #111f35;
+}
+.common .catalog img {
+  aspect-ratio: 1.7;
+}
+@media (max-width: 700px) {
+  .common .station {
+    padding-block: 28px;
+  }
+  .common .station h1 {
+    font-size: 15vw;
+  }
+  .common .station h1 br:first-child {
+    display: block;
+  }
+  .common .availability button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 5vw;
+  }
+  .common .availability button b {
+    font-size: 18px;
+  }
+  .common .availability small {
+    margin-right: auto;
+  }
+  .common .station div {
+    font-size: 15px;
+  }
+}
