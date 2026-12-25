@@ -129,3 +129,101 @@
 .hood small {
   text-shadow: 0 1px 5px #000;
 }
+
+.coat input[type="range"] {
+  width: 100%;
+  display: block;
+  min-height: 44px;
+}
+
+.coat .hood {
+  min-height: 72svh;
+}
+.coat .hood label {
+  background: #121212c9;
+  padding: 16px;
+  border-left: 3px solid #ff4e3d;
+}
+.coat .brandHead nav a {
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.coat .btn {
+  font-style: italic;
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+.coat .polish {
+  background: #25272b;
+}
+.coat .directory {
+  background: #d7dbdf;
+  color: #121315;
+}
+.coat .directory .catalog {
+  display: block;
+}
+.coat .catalog a {
+  display: grid;
+  max-width: none;
+  grid-template-columns: 22% 1fr 28%;
+  align-items: center;
+  padding-block: 24px;
+  border-block: 1px solid;
+}
+.coat .catalog img {
+  height: 10vw;
+  grid-row: 1/3;
+}
+.coat .catalog h3 {
+  grid-column: 2;
+  font-size: clamp(28px, 4vw, 68px);
+  font-style: italic;
+}
+.coat .catalog p {
+  grid-column: 3;
+  grid-row: 1/3;
+}
+.coat .catalog a:hover img {
+  filter: saturate(1.5);
+}
+@media (max-width: 700px) {
+  .coat .hood {
+    min-height: 0;
+  }
+  .coat .hood label {
+    padding: 8px;
+  }
+  .coat .catalog a {
+    grid-template-columns: 28% 1fr;
+  }
+  .coat .catalog p {
+    grid-area: auto;
+    grid-column: 1/-1;
+  }
+  .coat .catalog img {
+    height: 25vw;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .coat .hood > .pic {
+      animation: sweep linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes sweep {
+      to {
+        scale: 1.32;
+        translate: 8% 0;
+      }
+    }
+  }
+}
