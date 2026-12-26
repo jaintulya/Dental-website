@@ -1,13 +1,13 @@
 export const pages = {
-  about: [
-    "About",
-    "A warehouse floor built around training in small groups.",
-    "sport3",
-  ],
   programs: [
     "Programs",
     "Choose a goal to see the movements and pace of a class.",
     "sport2",
+  ],
+  schedule: [
+    "Schedule",
+    "Pick a training day and level to explore a sample week.",
+    "studio3",
   ],
   plans: [
     "Membership",
@@ -15,14 +15,14 @@ export const pages = {
     "sport3",
   ],
   facilities: [
-    "Coaches & gym",
+    "Facilities",
     "Meet the roles behind each session and tour the floor.",
     "studio2",
   ],
-  schedule: [
-    "Timetable",
-    "Pick a training day and level to explore a sample week.",
-    "studio3",
+  about: [
+    "About",
+    "A warehouse floor built around training in small groups.",
+    "sport3",
   ],
   contact: [
     "Try a class",

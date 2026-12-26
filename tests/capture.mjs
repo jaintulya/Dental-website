@@ -1,7 +1,7 @@
 import { chromium } from "playwright-core";
 import sharp from "sharp";
 import { slugs } from "../studio/registry.ts";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, copyFileSync, existsSync } from "node:fs";
 mkdirSync("public/preview", { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -9,7 +9,11 @@ try {
     viewport: { width: 1440, height: 960 },
     reducedMotion: "reduce",
   });
-  for (const key of [...slugs, "index"]) {
+  for (const key of process.argv.includes("--campaign")
+    ? ["gym", "salon"]
+    : process.argv.includes("--dental")
+      ? ["dentist"]
+      : [...slugs, "index"]) {
     await p.goto(
       (process.env.QA_BASE_URL || "http://localhost:3000") +
         "/" +
@@ -29,7 +33,7 @@ try {
       );
     });
     await p.waitForTimeout(350);
-    const y = key === "index" ? 0 : 44;
+    const y = 0;
     const file = "public/preview/" + key;
     const buf = await p.screenshot({
       clip: { x: 0, y, width: 1440, height: 900 },
@@ -51,6 +55,9 @@ try {
       .webp({ quality: 84 })
       .toFile(file + "-phone.webp");
     await p.setViewportSize({ width: 1440, height: 960 });
+    if (existsSync("out/preview"))
+      for (const suffix of [".webp", "-phone.webp", ".jpg"])
+        copyFileSync(file + suffix, "out/preview/" + key + suffix);
     console.log(key);
   }
 } finally {

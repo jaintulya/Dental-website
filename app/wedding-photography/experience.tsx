@@ -60,7 +60,7 @@ function Cover() {
       <Pic
         key={n}
         hero
-        sizes="100vw"
+        sizes="(max-width: 480px) 480px, 100vw"
         src={["veil", "sun2", "two2"][n]}
         alt={
           [

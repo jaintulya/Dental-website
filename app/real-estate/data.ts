@@ -10,7 +10,7 @@ const catalogue = [
     img: "home0",
     extra:
       "A covered balcony spans the living room. Shared bike storage below.",
-    photos: ["home0", "room0"],
+    photos: ["home0", "residence0"],
     slug: "the-balcony",
   },
   {
@@ -24,7 +24,7 @@ const catalogue = [
     img: "home1",
     extra:
       "Sliding doors open to a timber terrace above a shared reading room.",
-    photos: ["home1", "room1"],
+    photos: ["home1", "residence1"],
     slug: "wood-terrace",
   },
   {
@@ -37,7 +37,7 @@ const catalogue = [
     neighbourhood: "Civic quarter · courtyard",
     img: "home2",
     extra: "Two bedrooms face the courtyard. A third doubles as a study.",
-    photos: ["home2", "room2"],
+    photos: ["home2", "residence2"],
     slug: "brick-court",
   },
   {
@@ -50,7 +50,7 @@ const catalogue = [
     neighbourhood: "Garden district · parking",
     img: "home3",
     extra: "A compact villa with a private lawn and a shared entrance gate.",
-    photos: ["home3", "room0"],
+    photos: ["home3", "residence3"],
     slug: "garden-villa",
   },
   {
@@ -64,7 +64,7 @@ const catalogue = [
     img: "more0",
     extra:
       "Deep windows look into the tree canopy above the residents’ garden.",
-    photos: ["more0", "room1"],
+    photos: ["more0", "residence4"],
     slug: "tree-house",
   },
   {
@@ -78,7 +78,7 @@ const catalogue = [
     img: "more1",
     extra:
       "A corner living room with two exposures and lift access from the garage.",
-    photos: ["more1", "room2"],
+    photos: ["more1", "residence5"],
     slug: "tower-six",
   },
 ];
@@ -86,7 +86,7 @@ export const entries = catalogue
   .filter((x) => x.published)
   .map((x) => ({
     ...x,
-    note: x.status + " · XYZ City · " + x.neighbourhood,
+    note: x.status + " · " + x.neighbourhood,
     price: "₹" + x.priceLakh + " lakh",
     desc: x.beds + " bed · " + x.areaSqFt + " sq ft",
   }));

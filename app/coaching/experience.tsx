@@ -64,6 +64,11 @@ function Quiz() {
             ? "Try again. Square each leg, then add."
             : "Exactly! 3² + 4² = 25 = 5²."}
       </p>
+      {i === 0 && (
+        <a className="lineLink" href={"/" + g.id + "/details/geometry-lab"}>
+          Explore the geometry lab ↗
+        </a>
+      )}
     </figure>
   );
 }

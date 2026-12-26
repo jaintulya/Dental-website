@@ -77,7 +77,7 @@ export const config = {
     ],
     [
       "Is a bed available?",
-      "Ask about your preferred occupancy and move-in date in XYZ City. The sample room list shows layouts and rates only.",
+      "Ask about your preferred occupancy and move-in date. The sample room list shows layouts and rates only.",
     ],
     [
       "What comes with rent?",

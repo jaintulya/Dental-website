@@ -34,7 +34,7 @@ export const config = {
   id: "gym",
   theme: "rep",
   mark: "Strength Club",
-  action: "Try a class",
+  action: "Join now ↗",
   hours: "Daily 6 am – 10 pm",
   close: "Find your first session.",
   album: [
@@ -60,14 +60,14 @@ export const config = {
   ],
   stories: {
     about:
-      "Start with an orientation. The coach shows you where to warm up, how sessions run and where equipment goes.",
+      "Learn the lift before adding weight. Start with a coach, repeat it on the open floor and bring your questions to the next session.",
     programs:
       "Every session begins with a coached warm-up and finishes with time to practise.",
     plans: "Membership runs monthly. No automatic renewal or joining fee.",
     facilities:
       "Strength coaches lead the racks. Conditioning coaches set the pace on sleds and ropes. Showers and day lockers are included.",
     schedule:
-      "Each class runs for 45 minutes. Arrive ten minutes early for the equipment briefing.",
+      "Classes run for 30, 45 or 60 minutes. Arrive ten minutes early for the equipment briefing.",
   },
   packages: [],
   extras: [],
@@ -75,6 +75,7 @@ export const config = {
   spot: "Memberships",
   subject: "Memberships",
   options: [
+    "Trial class · orientation included",
     "Open floor · ₹1,800 / month",
     "Group training · ₹2,800 / month",
     "Personal coaching · ₹5,400 / month",
@@ -83,6 +84,10 @@ export const config = {
     [
       "How does a trial work?",
       "Try one coached class with an orientation at no cost.",
+    ],
+    [
+      "Can I train outside class times?",
+      "Every membership includes open floor access. The coach can show you the platform and rack settings at orientation.",
     ],
     ["What should I bring?", "Indoor shoes, water and a towel."],
   ],

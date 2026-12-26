@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- pre-rendered WebP sizes for static hosting */
 import { useLayoutEffect, useState, useRef, type ReactNode } from "react";
+import posters from "./posters.json";
 import { ArrowUpRight, LayoutGrid, Menu, X } from "lucide-react";
 import { contact, draft, sites, slugs, type Site } from "./registry";
 
@@ -20,26 +21,53 @@ export function Pic({
   return (
     <img
       className={"pic " + cls}
+      style={
+        hero && Object.hasOwn(posters, src)
+          ? {
+              backgroundImage: posters[src as keyof typeof posters],
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }
+          : undefined
+      }
       width="768"
-      height={src === "dental0" ? 768 : 512}
+      height={["dental0", "section", "enamel"].includes(src) ? 768 : 512}
       alt={alt}
       src={"/art/" + src + ".webp"}
       srcSet={
-        src === "veil"
-          ? "/art/veil-sm.webp 450w, /art/veil-md.webp 880w, /art/veil.webp 1672w"
-          : "/art/" +
+        src === "section" || src === "enamel"
+          ? "/art/" +
             src +
-            "-sm.webp 400w, " +
-            (["supper0", "vows0", "smile0"].includes(src)
-              ? "/art/" + src + "-md.webp 768w, "
-              : "") +
-            "/art/" +
+            "-sm.webp " +
+            (src === "section" ? 420 : 450) +
+            "w, /art/" +
             src +
-            ".webp " +
-            (["dental0", "smile0", "vows0", "supper0"].includes(src)
-              ? 1200
-              : 750) +
-            "w"
+            ".webp 850w"
+          : ["stay0", "party0"].includes(src) && hero
+            ? "/art/" +
+              src +
+              "-sm.webp 400w, /art/" +
+              src +
+              "-md.webp 724w, /art/" +
+              src +
+              ".webp 750w"
+            : src === "feast"
+              ? "/art/feast-sm.webp 450w, /art/feast-md.webp 750w, /art/feast.webp 1440w"
+              : src === "veil"
+                ? "/art/veil-sm.webp 450w, /art/veil-md.webp 880w, /art/veil.webp 1672w"
+                : "/art/" +
+                  src +
+                  "-sm.webp 400w, " +
+                  (["supper0", "vows0", "smile0"].includes(src)
+                    ? "/art/" + src + "-md.webp 768w, "
+                    : "") +
+                  "/art/" +
+                  src +
+                  ".webp " +
+                  (["dental0", "smile0", "vows0", "supper0"].includes(src)
+                    ? 1200
+                    : 750) +
+                  "w"
       }
       sizes={sizes}
       loading={hero ? "eager" : "lazy"}
@@ -208,72 +236,60 @@ export function Enquire({
     </>
   );
 }
-function Switch({ id }: { id: Site }) {
-  const [open, toggle] = useState(false),
-    [index, turn] = useState((slugs.indexOf(id) + 1) % slugs.length);
-  const current = slugs[index];
-  function move(offset: number) {
-    turn((index + offset + slugs.length) % slugs.length);
-  }
-  return (
-    <>
-      <button
-        aria-label="Switch website"
-        className="switcher"
-        onClick={() => toggle(true)}
-      >
-        <LayoutGrid size={17} />
-        <span>Switch demo</span>
-      </button>
-      {open && (
-        <Modal
-          title="Explore websites"
-          close={() => toggle(false)}
-          keys={(key) => {
-            if (key === "ArrowRight") move(1);
-            if (key === "ArrowLeft") move(-1);
-          }}
-        >
-          <div className="switchDeck">
-            <a
-              key={current}
-              href={"/" + current}
-              style={{ backgroundImage: "url(/preview/" + current + ".webp)" }}
-              aria-label={"Visit " + sites[current][0]}
-            ></a>
-            <div>
-              <button aria-label="Previous website" onClick={() => move(-1)}>
-                ←
-              </button>
-              <a href={"/" + current} aria-live="polite">
-                {sites[current][0]} ↗
-              </a>
-              <button aria-label="Next website" onClick={() => move(1)}>
-                →
-              </button>
-            </div>
-            <Select
-              value={current}
-              label="Jump to an industry"
-              options={slugs}
-              display={(v) => sites[v as Site][0]}
-              change={(v) => turn(slugs.indexOf(v as Site))}
-            />
-          </div>
-        </Modal>
-      )}
-    </>
-  );
-}
 export function SiteBar({ id }: { id: Site }) {
   return (
-    <aside className="sitebar" aria-label="Portfolio">
-      <span>Demo Website · Tulya Jain</span>
-      {/* Native navigation reloads the document-specific static CSP. */}
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-      <a href="/#collection">Explore All Websites</a>
-      <Switch id={id} />
-      <Enquire site={id} />
+    <aside className="sitebar portfolioDock dentalDock" aria-label="Portfolio">
+      <button
+        className="switcher"
+        popoverTarget="demoHub"
+        aria-label="Portfolio · Switch website"
+      >
+        <LayoutGrid size={16} /> Portfolio
+      </button>
+      <div id="demoHub" className="demoHub" popover="auto">
+        <button
+          aria-label="Close portfolio"
+          popoverTarget="demoHub"
+          popoverTargetAction="hide"
+        >
+          ×
+        </button>
+        <strong>Tulya Jain</strong>
+        <p>Full Stack Developer</p>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a className="portfolioHome" href="/#collection">
+          Explore All Websites ↗
+        </a>
+        <label>
+          Switch demo
+          <select
+            defaultValue={id}
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- load the destination document CSP
+            onChange={(e) => location.assign("/" + e.target.value)}
+          >
+            {slugs.map((x) => (
+              <option key={x} value={x}>
+                {sites[x][0]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <Enquire site={id} />
+      </div>
+      <noscript>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- navigation without JavaScript */}
+        <a href="/#collection">Explore All Websites</a>
+        {draft(id).wa && (
+          <a href={draft(id).wa || undefined}>
+            Website development · WhatsApp Tulya
+          </a>
+        )}
+        <style>
+          {
+            ".publication .sitebar.portfolioDock.dentalDock{position:static;inset:auto;width:100%;padding:8px}"
+          }
+        </style>
+      </noscript>
     </aside>
   );
 }

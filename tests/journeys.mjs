@@ -40,7 +40,8 @@ try {
   await click("List view");
   assert.equal(await page.locator(".compact a").count(), 13);
   await page.locator("#work-gym").click();
-  await page.locator(".sitebar a").click();
+  await page.locator(".portfolioDock .switcher").click();
+  await page.locator("#demoHub .portfolioHome").click();
   await page.locator(".compact #work-gym[data-last=true]").waitFor();
   await click("Grid view");
   await click("Discuss a website on WhatsApp");
@@ -54,9 +55,8 @@ try {
   await click("Turn the page →");
   await text("Lights on the dance floor");
   await click("← Previous spread");
-  await click("Switch website");
-  await page.locator(".switchDeck select").selectOption("restaurant");
-  await page.locator(".switchDeck>a").click();
+  await page.locator(".portfolioDock .switcher").click();
+  await page.locator("#demoHub select").selectOption("restaurant");
   await page.waitForURL("**/restaurant");
   await page.goto(base + "/wedding-photography/portfolio");
   await click("Weddings");
@@ -90,11 +90,9 @@ try {
           "Portfolio demonstration by Tulya Jain.",
         ),
       );
-      await click("Switch website");
-      await click("Next website");
-      assert.equal(await page.locator(".switchDeck select option").count(), 13);
-      await esc();
-      await page.locator("button.ask").click();
+      await page.locator(".portfolioDock .switcher").click();
+      assert.equal(await page.locator("#demoHub option").count(), 13);
+      await page.locator("#demoHub button.ask").click();
       assert.equal(
         await page
           .locator('dialog a[href^="https://wa.me/"]')
@@ -110,6 +108,7 @@ try {
       }
       switch (id) {
         case "dentist":
+          await page.goto(base + "/dentist/treatments");
           await click("Appearance");
           await click("Pulp");
           await text("branching");
@@ -229,6 +228,7 @@ try {
       configurable: true,
     }),
   );
+  await page.locator(".dentalDock .switcher").click();
   await page.locator("button.ask").click();
   await click("Copy draft");
   await page

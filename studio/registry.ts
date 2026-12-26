@@ -8,13 +8,13 @@ export const sites = {
   gym: [
     "Gym",
     "Strength Club",
-    "Compare training plans and weekly classes",
+    "Turn the weight plate to compare classes",
     "class schedules and membership options",
   ],
   salon: [
     "Hair salon",
-    "Hair Studio",
-    "Match a look to its price and chair time",
+    "Élan Salon",
+    "Explore hairstyles in a scrolling lookbook",
     "a lookbook with services and pricing",
   ],
   restaurant: [

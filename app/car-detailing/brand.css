@@ -216,7 +216,7 @@
   @media (prefers-reduced-motion: no-preference) {
     .coat .hood > .pic {
       animation: sweep linear both;
-      animation-timeline: view();
+      animation-timeline: --cover;
       animation-range: exit 0% exit 100%;
     }
     @keyframes sweep {

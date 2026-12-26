@@ -23,10 +23,15 @@ function Hood() {
         }
       }}
     >
-      <Pic hero src="motor0" alt="Car under inspection lighting" />
+      <Pic
+        hero
+        sizes="100vw"
+        src="motor0"
+        alt="Car under inspection lighting"
+      />
       <span className="beam" style={{ left: x - 9 + "%" }} />
       <div>
-        01 / SURFACE CARE　 ·　 XYZ CITY
+        01 / SURFACE CARE
         <h1>
           Detail
           <br />

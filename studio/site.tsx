@@ -333,7 +333,9 @@ export function Shell({
   section = "",
   children,
   detail = false,
+  opening,
 }: {
+  opening?: ReactNode;
   g: Guide;
   section?: string;
   children: ReactNode;
@@ -385,23 +387,24 @@ export function Shell({
         }
       />
       <main id="main">
-        {page && (
-          <section className="chapter">
-            <div className="stack">
-              <a className="lineLink" href={root}>
-                ← {sites[g.id][1]}
-              </a>
-              <h1>{page[0]}</h1>
-              <p>{contact ? guidance[g.id] || page[1] : page[1]}</p>
-            </div>
-            <Pic src={page[2]} hero alt={page[0]} />
-          </section>
-        )}
+        {opening ??
+          (page && (
+            <section className="chapter">
+              <div className="stack">
+                <a className="lineLink" href={root}>
+                  ← {sites[g.id][1]}
+                </a>
+                <h1>{page[0]}</h1>
+                <p>{contact ? guidance[g.id] || page[1] : page[1]}</p>
+              </div>
+              <Pic src={page[2]} hero alt={page[0]} />
+            </section>
+          ))}
         {contact ? (
           <>
             <section className="wrap duo correspondence">
               <div className="stack">
-                <small>XYZ CITY　 /　 ILLUSTRATIVE HOURS</small>
+                <small>ILLUSTRATIVE HOURS</small>
                 <h2>{g.hours}</h2>
                 <p>{g.close}</p>
               </div>

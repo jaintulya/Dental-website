@@ -1,0 +1,486 @@
+/* Native scroll timelines leave the document in control of navigation. */
+.publication .roomStudy {
+  background: #eee4d5;
+}
+.publication .roomStudy h2 {
+  font-size: clamp(42px, 6vw, 110px);
+  line-height: 0.95;
+}
+.publication .elevationStudy {
+  background: #dfe7f8;
+}
+.publication .elevationStudy h2 {
+  font-size: clamp(38px, 5vw, 98px);
+}
+.publication .sitebar .switchActions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.publication .sitebar .switchActions a {
+  font-size: 14px;
+  text-decoration: underline;
+}
+.publication .model .original {
+  display: inline-flex;
+  margin-left: 16px;
+  text-decoration: underline;
+  font-size: 14px;
+}
+.publication .modelStage canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+.modelStage[data-touring="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(var(--turn, 0));
+}
+.publication .model[data-subject="apartment"] .modelStage,
+.publication .model[data-subject="facade"] .modelStage {
+  background: #f3e8d6;
+}
+.publication .model[data-subject="facade"] .modelStage {
+  background: #c2dbf0;
+}
+.modelStage:empty {
+  background: transparent !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes modelArrive {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  .modelStage canvas {
+    animation: modelArrive 0.55s ease-out;
+  }
+  .folio .fan {
+    transform-style: preserve-3d;
+  }
+  .folio .fan .cover {
+    animation: deal 0.85s cubic-bezier(0.19, 0.91, 0.24, 1) backwards;
+    transition:
+      transform 0.42s ease,
+      box-shadow 0.35s;
+  }
+  .folio .fan .pos0 {
+    animation-delay: 55ms;
+  }
+  .folio .fan .pos2 {
+    animation-delay: 115ms;
+  }
+  .folio .fan .cover:hover,
+  .folio .fan .cover:focus-visible {
+    transform: translate(var(--dx, 0), -5%) translateZ(40px)
+      rotate(var(--angle, -3deg));
+    box-shadow: 0 22px 38px #33150342;
+  }
+  .folio .fan .cover:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      112deg,
+      transparent 27%,
+      #fff4 46%,
+      transparent 65%
+    );
+    background-size: 240% 100%;
+    background-position: var(--shine, 0%) center;
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+  }
+  @keyframes deal {
+    from {
+      transform: translate(0, 6%) rotate(-3deg) rotateY(-24deg) scale(0.86);
+    }
+  }
+  .folio .intro .promise h1 em {
+    display: inline-block;
+    transform-origin: 0 100%;
+    animation: inkRoll 0.74s ease-out;
+  }
+  @keyframes inkRoll {
+    from {
+      transform: perspective(700px) rotateX(-42deg) translateY(0.12em);
+    }
+  }
+  .publication .btn,
+  .folio .btn {
+    transition:
+      translate 0.21s,
+      box-shadow 0.21s,
+      background-color 0.21s;
+  }
+  .publication .btn:hover,
+  .folio .btn:hover {
+    translate: 0 -3px;
+    box-shadow: 0 7px 15px #12121220;
+  }
+  .publication .btn:active,
+  .folio .btn:active {
+    translate: 0 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(
+      .fan,
+      .devicePair,
+      .inviteBook,
+      .binding,
+      .proof #Lesson figure,
+      .courses,
+      .mint .anatomyPin,
+      .paper .looks a,
+      .spotHome,
+      .grain #Projects a,
+      .roomtour,
+      .surface > div,
+      .prints button,
+      .folio .works:not(.compact) .frame
+    ) {
+      transition:
+        rotate 0.45s ease,
+        scale 0.4s,
+        box-shadow 0.4s;
+    }
+    [data-tilting] {
+      transition-duration: 0.14s !important;
+    }
+    .fan,
+    .devicePair,
+    .inviteBook,
+    .binding,
+    .proof #Lesson figure,
+    .courses,
+    .mint .anatomyPin,
+    .paper .looks a,
+    .spotHome,
+    .grain #Projects a,
+    .roomtour,
+    .surface > div,
+    .prints button,
+    .folio .works:not(.compact) .frame {
+      rotate: var(--rx, 1) var(--ry, 0) 0 var(--degrees, 0deg);
+    }
+    .folio .exhibit,
+    .folio .works > a,
+    .paper .looks,
+    .grain #Projects,
+    .publication .prints,
+    .publication .spread,
+    .publication .invitation,
+    .publication .finder,
+    .proof #Lesson {
+      perspective: 1300px;
+    }
+    .publication .prints button:hover {
+      scale: 1.025;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .folio .intro,
+    .mint .dentalhero,
+    .coat .hood,
+    .proof #Lesson,
+    .still .surface,
+    .rep .poster,
+    .tide .lagoon,
+    .supper .fire,
+    .film .sky,
+    .emerald .invitation,
+    .paper .looks,
+    .common .roomtour,
+    .block .finder,
+    .grain .journal {
+      view-timeline: --cover block;
+    }
+    .folio .intro .fan,
+    .mint .dentalhero figure,
+    .rep .poster .pic,
+    .proof #Lesson figure,
+    .still .surface > .pic,
+    .tide .lagoon > img,
+    .film .skytype,
+    .emerald .inviteLeaf em,
+    .grain .journal i,
+    .common .roomtour img,
+    .block .spotHome img,
+    .supper .fire figure .pic,
+    .paper .looks a:first-child,
+    .paper .looks a:last-child {
+      animation: var(--exit) linear both;
+      animation-timeline: --cover;
+      animation-range: exit 0% exit 90%;
+    }
+    .folio .intro .fan {
+      --exit: foldAway;
+    }
+    .folio .exhibit {
+      perspective: 1300px;
+    }
+    @keyframes foldAway {
+      to {
+        translate: 0 19%;
+        scale: 0.8;
+        transform: rotateZ(-12deg);
+      }
+    }
+    .mint .dentalhero figure {
+      --exit: smileFloat;
+    }
+    @keyframes smileFloat {
+      to {
+        translate: 0 11%;
+        scale: 0.92;
+      }
+    }
+    .rep .poster .pic {
+      --exit: pushWeight;
+      transform-origin: 70% 38%;
+    }
+    @keyframes pushWeight {
+      to {
+        scale: 1.26;
+        translate: 1% 8%;
+      }
+    }
+    .proof #Lesson {
+      overflow: clip;
+    }
+    .proof #Lesson figure {
+      --exit: turnNote;
+    }
+    @keyframes turnNote {
+      to {
+        translate: 0 16%;
+        rotate: 1 1 0 38deg;
+        scale: 0.87;
+      }
+    }
+    .still .surface,
+    .tide .lagoon,
+    .block .spotHome,
+    .grain .journal {
+      overflow: clip;
+    }
+    .still .surface > .pic {
+      --exit: pool;
+    }
+    @keyframes pool {
+      to {
+        scale: 1.25;
+        rotate: 6deg;
+      }
+    }
+    .tide .lagoon > img {
+      --exit: horizon;
+      transform-origin: 50% 38%;
+    }
+    @keyframes horizon {
+      to {
+        scale: 1.3;
+        translate: 0 10%;
+      }
+    }
+    .film .skytype {
+      --exit: skyLift;
+    }
+    @keyframes skyLift {
+      to {
+        translate: 0 -26%;
+        scale: 0.79;
+      }
+    }
+    .emerald .inviteLeaf em {
+      --exit: star;
+    }
+    @keyframes star {
+      to {
+        rotate: 170deg;
+        scale: 1.36;
+      }
+    }
+    .grain .journal i {
+      --exit: journalOut;
+    }
+    @keyframes journalOut {
+      to {
+        translate: 15% 0;
+        letter-spacing: 0.015em;
+      }
+    }
+    .common .roomtour img {
+      --exit: walkIn;
+    }
+    @keyframes walkIn {
+      to {
+        object-position: 45% center;
+        clip-path: inset(0 6% 0 6%);
+        scale: 0.95;
+      }
+    }
+    .block .spotHome img {
+      --exit: riseTower;
+      transform-origin: center bottom;
+    }
+    @keyframes riseTower {
+      to {
+        scale: 1.2;
+        translate: 0 8%;
+      }
+    }
+    .supper .fire figure .pic {
+      --exit: spice;
+      transform-origin: center;
+    }
+    @keyframes spice {
+      to {
+        scale: 1.28;
+        rotate: 12deg;
+      }
+    }
+    .paper .looks a:first-child {
+      --exit: portraitOne;
+    }
+    .paper .looks a:last-child {
+      --exit: portraitThree;
+    }
+    @keyframes portraitOne {
+      to {
+        translate: 0 12%;
+        rotate: y 16deg;
+      }
+    }
+    @keyframes portraitThree {
+      to {
+        translate: 0 -8%;
+        rotate: y -16deg;
+      }
+    }
+    .publication .feature figure,
+    .folio .devicePair,
+    .publication .notes > div,
+    .folio #process .stack:nth-child(2) h3,
+    .publication .classline,
+    .paper .looks a,
+    .publication .plate,
+    .publication .roomStudy,
+    .publication .elevationStudy,
+    .supper .courses,
+    .film .binding,
+    .publication .questions details {
+      view-timeline: --reveal block;
+    }
+    .publication .feature figure,
+    .folio .devicePair,
+    .publication .notes > div,
+    .folio #process .stack:nth-child(2) h3,
+    .publication .plate,
+    .supper .courses,
+    .film .binding,
+    .publication .questions details {
+      animation: liftRow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes liftRow {
+      from {
+        translate: 0 22px;
+      }
+    }
+    .folio .devicePair img:last-child {
+      animation: phoneForward linear both;
+      animation-timeline: --reveal;
+      animation-range: entry 0% cover 64%;
+    }
+    @keyframes phoneForward {
+      from {
+        translate: -94% 20%;
+        rotate: y -55deg;
+        scale: 0.74;
+      }
+      to {
+        translate: 0 0;
+        rotate: y 0deg;
+        scale: 1;
+      }
+    }
+    .publication .feature figure {
+      overflow: clip;
+    }
+    .publication .feature figure .pic {
+      animation: windowLight linear both;
+      animation-timeline: --reveal;
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes windowLight {
+      from {
+        scale: 1.17;
+        translate: 0 -5%;
+      }
+      to {
+        scale: 1.17;
+        translate: 0 5%;
+      }
+    }
+    .supper .courses {
+      animation-name: openMenu;
+      animation-range: entry 0% cover 48%;
+    }
+    @keyframes openMenu {
+      from {
+        transform: perspective(1100px) rotateX(32deg) rotateY(-25deg)
+          scale(0.78);
+      }
+    }
+    .rep .classline b {
+      animation: repSlide linear both;
+      animation-timeline: --reveal;
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes repSlide {
+      from {
+        translate: min(8%, 3vw) 0;
+      }
+    }
+    .publication .prints button {
+      animation: galleryEnter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+      transform-origin: center bottom;
+    }
+    @keyframes galleryEnter {
+      from {
+        transform: perspective(1100px) rotateX(18deg) scale(0.92);
+      }
+    }
+    .film .binding {
+      animation-name: openBook;
+      animation-range: entry 0% cover 45%;
+    }
+    @keyframes openBook {
+      from {
+        transform: perspective(1400px) rotateX(28deg) rotateZ(-5deg) scale(0.86);
+      }
+    }
+    .publication .farewell h2,
+    .folio .talk h2 {
+      animation: finalLine linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+    @keyframes finalLine {
+      from {
+        translate: 0 0.5em;
+        letter-spacing: -0.085em;
+      }
+    }
+  }
+}

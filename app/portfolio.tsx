@@ -16,8 +16,8 @@ import "@fontsource-variable/fraunces/wght-italic.css";
 import "./portfolio.css";
 const covers = [
   ["hotel-resort", "stay0", "Island"],
-  ["salon", "style0", "Hair Studio"],
-  ["gym", "sport0", "Strength Club"],
+  ["salon", "cp-layers", "Élan Salon"],
+  ["gym", "cp-lift", "Strength Club"],
   ["restaurant", "supper0", "Supper"],
   ["interior-design", "room0", "Interiors"],
   ["wedding-photography", "vows0", "Wedding Stories"],
@@ -194,14 +194,16 @@ export default function Portfolio() {
               <em>character.</em>
             </h1>
             <p>
-              I design and build fast, multipage websites for businesses. Explore 13 interactive examples, from a dental studio to a wedding photographer.
+              I design and build fast, multipage websites for businesses.
+              Explore 13 interactive examples, from a dental studio to a wedding
+              photographer.
             </p>
             <a className="btn" href="#collection">
               Find your industry <ArrowDown size={19} />
             </a>
           </div>
           <div className="exhibit">
-            <div className="fan">
+            <div className="fan" key={card}>
               {[-1, 1, 0].map((offset) => {
                 const [id, photo, name] =
                   covers[(card + offset + covers.length) % covers.length];

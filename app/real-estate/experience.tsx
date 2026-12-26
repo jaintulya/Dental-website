@@ -116,16 +116,38 @@ export default function Page(props: Props) {
               <strong>01 / Featured　 {entries[0].name} ↗</strong>
             </a>
           )}
-          <p>{entries.length} residences　 /　 XYZ City</p>
+          <p>{entries.length} residences</p>
         </section>
       }
       tool={<Finder />}
       where="listings"
       second={
-        <section className="wrap stack">
-          <h2>Outdoor living</h2>
-          <Album photos={g.album.slice(0, 3)} />
-        </section>
+        <>
+          <section className="wrap duo elevationStudy">
+            <Model subject="facade">
+              <Pic src="home0" alt="Balconies shaded by trees" />
+            </Model>
+            <div className="stack">
+              <small>BUILDING STUDY　 /　 SECTION 01</small>
+              <h2>Beyond the facade</h2>
+              <p>
+                Trace the balconies and timber screens as the floors come
+                together. The model is illustrative. Explore the residence to
+                see its floor plan.
+              </p>
+              <a
+                className="lineLink"
+                href={"/" + g.id + "/properties/the-balcony"}
+              >
+                See The Balcony ↗
+              </a>
+            </div>
+          </section>
+          <section className="wrap stack">
+            <h2>Outdoor living</h2>
+            <Album photos={g.album.slice(0, 3)} />
+          </section>
+        </>
       }
       other="featured"
       tail={

@@ -47,7 +47,7 @@ export default function Page(props: Props) {
             Living.
           </h1>
           <div>
-            XYZ City · Furnished rooms
+            Furnished rooms
             <br />
             Meals included ↓
           </div>

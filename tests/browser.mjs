@@ -70,7 +70,7 @@ try {
                 ))
               )
                 problems.push("hash " + target);
-            } else if(target.startsWith("/")) links.add(target);
+            } else if (target.startsWith("/")) links.add(target);
           assert.equal(await page.locator("h1").count(), 1);
           if (n)
             assert.match(
@@ -115,9 +115,9 @@ try {
           }
           if (width === 390 && n) {
             await page.locator("button.menu").click();
-            assert(await page.locator("nav").isVisible());
+            assert(await page.locator(".brandHead nav").isVisible());
             await page.keyboard.press("Escape");
-            assert(!(await page.locator("nav").isVisible()));
+            assert(!(await page.locator(".brandHead nav").isVisible()));
           }
         }
         await page.waitForTimeout(90);
@@ -192,4 +192,3 @@ try {
 } finally {
   await browser.close();
 }
-

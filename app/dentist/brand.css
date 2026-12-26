@@ -1,363 +1,362 @@
-.mint {
-  --accent: #004e47;
-  --radius: 40px;
-  color: #004e47;
-  background: #fffdf6;
+.publication.mint {
+  --accent: #142747;
+  --on: #fff;
+  --radius: 5px;
+  --pad: 6vw;
+  background: #f8f5ee;
+  color: #142747;
   font-family: "Manrope Variable", sans-serif;
 }
-.mint .brandHead,
-.tooth {
-  background: #d7f6ed;
-}
-.tooth {
-  padding: 1vw 5vw 3vw 7vw;
-  gap: 0;
-}
-.tooth .pic {
-  mask-image: radial-gradient(ellipse, black 59%, transparent 72%);
-}
-.tooth h1 {
-  font-weight: 650;
-  font-size: clamp(42px, 6.5vw, 120px);
-  letter-spacing: -0.075em;
-}
-.tooth em {
-  font-style: normal;
-  color: #08766a;
-}
-.tooth p {
-  font-size: clamp(16px, 1.36vw, 23px);
-  max-width: 38ch;
-}
-.tooth small i {
-  display: inline-block;
-  background: #ff762e;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  margin-right: 6px;
-}
-.tooth .btn {
-  background: #ff843d;
-  color: #142f2b;
-  padding: 16px 24px;
-}
-.mint .strip,
-.mint footer {
-  background: #004e47;
-  color: white;
-}
-.mint .strip {
-  justify-content: space-evenly;
-  padding: 20px;
-}
-.mint .phase,
-.mint .service {
-  width: 100%;
-  text-align: left;
-  padding: 22px;
-  border-radius: 22px;
-  background: #d7f6ed;
-  font-size: 20px;
-}
-.mint .phase[aria-pressed="true"] {
-  background: #004e47;
-  color: white;
-}
-.phase span {
-  display: block;
-  font-size: 16px;
-  margin-top: 8px;
-}
-.mint #Treatments {
-  background: #ffebda;
-}
-.mint .service {
-  background: #fffdf6;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  font-weight: 700;
-}
-.mint .service span {
-  margin-left: auto;
-  font-weight: 500;
-  font-size: 16px;
-}
-.mint .service:hover {
-  background: #ffcfaa;
-}
-@media (max-width: 700px) {
-  .tooth {
-    padding: 36px 6vw 0;
-    gap: 0;
-  }
-  .tooth .pic {
-    max-width: 340px;
-    margin: auto;
-  }
-  .mint .strip {
-    font-size: 14px;
-  }
-  .mint .logo {
-    font-size: 18px;
-    gap: 4px;
-  }
-  .mint .logo svg {
-    width: 24px;
-  }
-  .mint .service span {
-    margin: 0;
-  }
-  .mint .service svg {
-    margin-left: auto;
-  }
-}
-.mint .brandHead,
-.dentalhero {
-  background: #e2f5eb;
-}
-.dentalhero {
-  display: grid;
-  grid-template-columns: 46% 52%;
-  align-items: center;
-  gap: 2%;
-  padding: 1.5vw 5vw 4vw 7vw;
-}
-.dentalhero h1 {
-  font-size: 7.6vw;
-  letter-spacing: -0.08em;
-  font-weight: 600;
-  line-height: 1;
-}
-.dentalhero h1 em {
-  font-family: Georgia, serif;
-  font-weight: 400;
-}
-.dentalhero p {
-  max-width: 37ch;
-  font-size: clamp(17px, 1.4vw, 26px);
-}
-.dentalhero figure {
-  position: relative;
-}
-.dentalhero figure img {
-  height: 40vw;
-  border-radius: 50% 50% 8% 50%;
-  object-position: 50% 50%;
-}
-.dentalhero figure span {
-  position: absolute;
-  left: -6%;
-  bottom: 1%;
-  font-size: 12vw;
-  line-height: 1;
-  color: #fc6727;
-}
-.mint .strip {
-  font-weight: 700;
-  gap: 12px;
-}
-.mint .discover {
-  background: #fff1e2;
-}
-.discover a,
-.walk button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  width: 100%;
-  padding: 23px 0;
-  border-top: 1px solid;
-  flex-wrap: wrap;
-}
-.discover a b {
-  font-size: clamp(24px, 3vw, 60px);
-  letter-spacing: -0.055em;
-}
-.discover a:hover b {
-  text-decoration: underline;
-}
-.walk button[aria-pressed="true"] {
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-color: #fa712d;
-  text-decoration-thickness: 3px;
-}
-.mint :is(.feature, .walk, .chapter) img,
-.mint figure {
-  border-radius: 30px;
-}
-.mint .anatomy {
-  background: #d7f6ed;
-  padding-block: 2vw;
-}
-.anatomy img {
-  mask-image: radial-gradient(ellipse, black 63%, transparent 72%);
-}
-.mint .feature figure {
-  border-radius: 45% 45% 30px 30px;
-}
-.mint .chapter {
-  background: #e2f5eb;
-}
-.mint .btn {
-  background: #ff8b47;
-  color: #103832;
-}
-.mint .request .btn {
-  background: #004e47;
-  color: white;
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .dentalhero figure span,
-    .anatomy img {
-      animation: toothSpin linear both;
-      animation-timeline: view();
-    }
-    @keyframes toothSpin {
-      from {
-        rotate: -18deg;
-      }
-      to {
-        rotate: 20deg;
-      }
-    }
-    .anatomy {
-      overflow: clip;
-    }
-  }
-}
-@media (max-width: 700px) {
-  .dentalhero {
-    grid-template-columns: 1fr;
-    gap: 26px;
-    padding: 32px 6vw;
-  }
-  .dentalhero h1 {
-    font-size: 14.4vw;
-  }
-  .dentalhero figure img {
-    height: 75vw;
-  }
-  .dentalhero figure span {
-    font-size: 23vw;
-  }
-  .mint .anatomy {
-    padding-bottom: 42px;
-  }
-  .mint .strip {
-    font-size: 13px;
-  }
-  .mint .brandHead .logo {
-    gap: 5px;
-  }
-  .mint .brandHead .logo svg {
-    max-width: 20px;
-  }
-}
-
-.mint .dentalhero,
 .mint .brandHead {
-  background: #edf9f5;
+  border-bottom: 1px solid #14274725;
+  background: #f8f5ee;
+}
+.mint .brandHead .logo {
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  gap: 6px;
+}
+.mint .brandHead > .btn,
+.mint .farewell > .btn {
+  background: #f17861;
+  color: #142747;
+  font-weight: 850;
+}
+.mint .btn:hover {
+  box-shadow: 0 4px 0 #c5ccf5;
+}
+.mint main :is(h1, h2, h3) {
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.03;
+}
+.mint main small {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  font-weight: 800;
 }
 .mint .dentalhero {
-  padding: 2vw 4vw 4vw 7vw;
-  grid-template-columns: 42% 56%;
+  display: grid;
+  grid-template-columns: 47% 53%;
+  padding: 3vw 5vw 4vw 6vw;
+  align-items: center;
 }
-.dentalhero h1 {
-  line-height: 0.99;
-  font-size: 8vw;
+.mint .dentalhero h1 {
+  font-size: 8.05vw;
+  line-height: 0.96;
+  letter-spacing: -0.065em;
+  margin: 1.7vw 0;
 }
-.dentalhero h1 em {
-  font-size: 1.15em;
-  color: #087469;
+.mint .dsCopy small:before {
+  content: "";
+  display: inline-block;
+  background: #f17861;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+.mint .dsCopy span {
+  color: #f17861;
+}
+.mint .dsCopy p {
+  max-width: 34ch;
+  font-size: clamp(16px, 1.31vw, 23px);
+  line-height: 1.55;
+}
+.mint .dsCopy .row {
+  margin-top: 2vw;
+  gap: 2vw;
+  font-weight: 750;
+}
+.mint .dsCopy a + a,
+.mint .care div a {
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 .mint .dentalhero figure {
-  border-radius: 0;
+  position: relative;
+  animation: none;
 }
 .mint .dentalhero figure > .pic {
-  height: 41vw;
-  object-position: center;
-  border-radius: 0 0 0 20%;
+  height: 44vw;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 50% 50% 0 0 / 48% 48% 0 0;
 }
-.anatomyPin {
-  display: flex;
-  align-items: center;
+.mint .pedestal {
   position: absolute;
-  bottom: 5%;
-  left: -14%;
-  gap: 12px;
-  background: white;
-  font-weight: 800;
-  line-height: 1.15;
-  padding: 12px 24px 12px 10px;
-  border-radius: 90px;
-  box-shadow: 0 9px 26px #1346381a;
+  width: 39%;
+  left: -13%;
+  bottom: -4%;
+  filter: drop-shadow(0 12px 10px #14274722);
 }
-.dentalhero .anatomyPin img {
-  width: clamp(60px, 6vw, 112px);
+.mint .pedestal img {
   height: auto;
-  border-radius: 100%;
-  transition: rotate 0.55s;
+  transition: transform 0.5s;
 }
-.anatomyPin:hover img {
-  rotate: -24deg;
+.mint .pedestal:hover img {
+  transform: translateY(-6px);
 }
-.mint .discover {
-  background: #fffaf2;
+.mint .dsStrip {
+  display: flex;
+  justify-content: space-between;
+  background: #c5ccf5;
+  padding: 1.5vw 6vw;
+  font-weight: 750;
+  align-items: center;
+}
+.mint .dsStrip > * + * {
+  border-left: 1px solid #14274755;
+  padding-left: 5vw;
+}
+.mint .care {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2vw;
+}
+.mint .care > div {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+.mint .care small {
+  grid-column: 1/-1;
+}
+.mint .care img {
+  aspect-ratio: 1;
+  transition: transform 0.4s;
+}
+.mint .care > a:hover img {
+  transform: translateY(-6px);
+}
+.mint .care h3 {
+  font-size: clamp(21px, 2vw, 42px);
+  margin: 20px 0 10px;
+}
+.mint .anatomy,
+.mint .chapter,
+.mint .walk {
+  background: #e2e5fa;
+}
+.mint .anatomy .model {
+  max-width: 420px;
+  justify-self: center;
+}
+.mint .anatomy .model img {
+  height: auto;
+}
+.mint .walk button,
+.mint .discover a {
+  padding: 18px 0;
+  border-top: 1px solid #14274744;
+  text-align: left;
+  font-weight: 750;
+}
+.mint .walk button[aria-pressed="true"] {
+  border-left: 5px solid #f17861;
+  padding-left: 12px;
 }
 .mint .discover a {
   display: grid;
-  grid-template-columns: 15% 1fr auto;
+  grid-template-columns: 13% 1fr auto;
+  align-items: center;
   gap: 3vw;
 }
-.mint .discover img {
-  aspect-ratio: 1.4;
-  border-radius: 12px;
+.mint .discover a b {
+  font-size: clamp(20px, 2vw, 40px);
 }
 .mint .discover a p {
-  margin-top: 8px;
-  max-width: 43ch;
+  font-weight: 450;
+}
+.mint .discover img {
+  aspect-ratio: 1.3;
 }
 .mint .discover a:hover {
-  color: #087469;
+  background: #e2e5fa;
 }
-.mint .feature figure {
-  border-radius: 0;
+.mint .feature figure,
+.mint main > .duo > .pic,
+.mint .chapter > .pic {
+  border-radius: 0 6vw 0 0;
+  overflow: hidden;
 }
-.mint .brandHead nav {
-  padding: 0 24px;
-  background: white;
-  border-radius: 50px;
+.mint .farewell,
+.mint footer {
+  background: #142747;
+  color: #f8f5ee;
 }
-@media (max-width: 700px) {
-  .mint .dentalhero {
-    grid-template-columns: 1fr;
-    padding: 26px 6vw;
+.mint .disclosure {
+  padding-bottom: 82px;
+}
+.mint .sitebar dialog span {
+  color: inherit;
+}
+.mint .sitebar dialog a.btn {
+  color: white;
+}
+.mint .publication,
+.mint .notes > div,
+.mint .feature figure,
+.mint .feature figure img,
+.mint .questions details,
+.mint .farewell h2,
+.mint .prints button {
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mint .dsCopy,
+  .mint .walk > .pic {
+    animation: dsRise 0.6s ease-out;
+  }
+  @keyframes dsRise {
+    from {
+      transform: translateY(12px);
+    }
   }
   .mint .dentalhero figure > .pic {
-    height: 66vw;
+    animation: dsFocus 1s ease-out;
+  }
+  @keyframes dsFocus {
+    from {
+      object-position: center 5%;
+    }
+  }
+}
+@media (max-width: 950px) {
+  .mint .care {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mint .dsCopy p {
+    max-width: 28ch;
+  }
+  .mint .dsCopy .row {
+    font-size: 14px;
+  }
+  .mint .dsStrip {
+    font-size: 14px;
+  }
+  .mint .dsStrip > * + * {
+    padding-left: 2vw;
+  }
+  .mint .pedestal {
+    left: -5%;
+  }
+}
+@media (max-width: 700px) {
+  .mint .brandHead {
+    padding-inline: 4vw;
+  }
+  .mint .brandHead .logo {
+    font-size: 4.6vw;
+    gap: 3px;
+  }
+  .mint .brandHead .logo svg {
+    width: 23px;
+  }
+  .mint .brandHead > .btn {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .mint .dentalhero {
+    display: block;
+    padding: 29px 0 0;
+  }
+  .mint .dsCopy {
+    padding: 0 6vw;
+  }
+  .mint main small {
+    font-size: 10px;
   }
   .mint .dentalhero h1 {
-    font-size: 14vw;
+    font-size: 12.2vw;
+    margin: 14px 0;
+    line-height: 1;
   }
-  .anatomyPin {
-    left: -3%;
+  .mint .dentalhero h1 br:first-child {
+    display: none;
+  }
+  .mint .dsCopy p {
+    font-size: 15px;
+    max-width: 39ch;
+  }
+  .mint .dsCopy .row {
+    margin: 18px 0;
+    gap: 5vw;
+  }
+  .mint .dsCopy .btn {
+    padding: 11px 15px;
     font-size: 14px;
-    padding: 6px 18px 6px 6px;
+  }
+  .mint .dentalhero figure {
+    margin-left: 15vw;
+  }
+  .mint .dentalhero figure > .pic {
+    height: 70vw;
+    border-radius: 38vw 0 0 0;
+    object-position: center 28%;
+  }
+  .mint .pedestal {
+    left: -14%;
+    bottom: 3%;
+    width: 40%;
+  }
+  .mint .dsStrip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-size: 13px;
+    gap: 14px 0;
+    padding: 18px 5vw;
+  }
+  .mint .dsStrip > *:nth-child(odd) {
+    border: none;
+    padding: 0;
+  }
+  .mint .dsStrip > *:nth-child(even) {
+    padding-left: 4vw;
+  }
+  .mint .care {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 14px;
+  }
+  .mint .care > div {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .mint .care h3 {
+    font-size: 20px;
+    margin-top: 12px;
+  }
+  .mint .care p {
+    font-size: 14px;
   }
   .mint .discover a {
-    grid-template-columns: 26% 1fr;
+    grid-template-columns: 24% 1fr;
   }
   .mint .discover a span {
     grid-column: 2;
   }
-  .mint .discover a img {
+  .mint .discover img {
     aspect-ratio: 0.8;
+  }
+}
+
+@media (max-width: 390px) {
+  .mint .brandHead {
+    gap: 4px;
+    padding-left: 3vw;
+  }
+  .mint .brandHead .logo {
+    font-size: 4.15vw;
+  }
+  .mint .brandHead > .btn {
+    padding-inline: 7px;
+    font-size: 11px;
+  }
+  .mint .brandHead .menu {
+    padding: 0;
+    min-width: 32px;
   }
 }

@@ -15,7 +15,7 @@ function Invitation() {
   return (
     <section className="invitation" data-open={open}>
       <div className="inviteCopy">
-        <small>EVENT PLANNING　 /　 XYZ CITY</small>
+        <small>EVENT PLANNING</small>
         <h1>
           Make it
           <br />

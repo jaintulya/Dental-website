@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages -- static documents each require their own CSP response headers */
 import { Model } from "@/studio/model";
 import { useState } from "react";
 import {
@@ -25,19 +26,27 @@ const g: Guide = {
     <>
       <svg width="35" viewBox="0 0 40 42" aria-hidden>
         <path
-          fill="currentColor"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
           d="M20 4C-6-8 1 22 7 36Q13 47 17 28Q20 19 23 28Q27 47 33 36C39 22 46-8 20 4"
+        />
+        <path
+          d="M12 15Q20 24 28 15"
+          fill="none"
+          stroke="#F17861"
+          strokeWidth="3"
         />
       </svg>
       Dental Studio
     </>
   ),
-  action: "Plan a visit",
+  action: "Appointment",
   subject: "Treatment",
   options: entries.map((t) => t.name),
   date: true,
   hours: "Daily · 9 am – 6 pm",
-  close: "Tell us what you’d like to explore.",
+  close: "Let’s plan your first visit.",
   album: [
     ["clinic2", "The welcome desk"],
     ["clinic0", "Daylight in the surgery"],
@@ -67,6 +76,53 @@ const g: Guide = {
     ],
   ],
 };
+/* eslint-disable @next/next/no-img-element -- responsive local artwork */
+function Art({
+  name,
+  alt = "",
+  hero = false,
+}: {
+  name: string;
+  alt?: string;
+  hero?: boolean;
+}) {
+  const size = name === "dsface" ? 1024 : name === "dsmodel" ? 620 : 512;
+  return (
+    <img
+      className="pic"
+      src={"/art/" + name + ".webp"}
+      srcSet={
+        "/art/" + name + "-sm.webp 400w, /art/" + name + ".webp " + size + "w"
+      }
+      sizes={
+        hero ? "(max-width:700px) 100vw, 48vw" : "(max-width:700px) 44vw, 25vw"
+      }
+      alt={alt}
+      width={size}
+      height={size}
+      loading={hero ? "eager" : "lazy"}
+      fetchPriority={hero ? "high" : "auto"}
+    />
+  );
+}
+function Care() {
+  return (
+    <section className="care wrap" id="care">
+      <div>
+        <small>01 / TREATMENTS</small>
+        <h2>Care for your smile.</h2>
+        <a href="/dentist/treatments">All treatments ↗</a>
+      </div>
+      {[0, 1, 5, 6].map((n, i) => (
+        <a key={n} href={"/dentist/treatments/" + entries[n].slug}>
+          <Art name={"dsart" + i} />
+          <h3>{entries[n].name} ↗</h3>
+          <p>{entries[n].desc}</p>
+        </a>
+      ))}
+    </section>
+  );
+}
 function Explorer() {
   const [n, set] = useState(0),
     groups = ["All", "Routine care", "Appearance", "Repair", "Urgent"];
@@ -137,7 +193,7 @@ function Tooth() {
   return (
     <section id="anatomy" className="anatomy duo wrap">
       <Model subject="tooth">
-        <Pic src="dental0" alt="Cutaway illustration of tooth layers" />
+        <Pic src="section" alt="Cutaway illustration of tooth layers" />
       </Model>
       <div className="stack">
         <small>INSIDE A TOOTH</small>
@@ -192,7 +248,15 @@ export default function Page({ section = "", detail = -1 }: Props) {
               <p>{t.prep}</p>
               <Ask g={g} item={t.name} />
             </div>
-            <Pic src={t.img} alt={t.name} hero />
+            {[0, 1, 5, 6].includes(detail) ? (
+              <Art
+                name={"dsart" + [0, 1, 5, 6].indexOf(detail)}
+                alt={t.name}
+                hero
+              />
+            ) : (
+              <Pic src={t.img} alt={t.name} hero />
+            )}
           </section>
           <Walk />
           <Questions g={g} />
@@ -259,38 +323,47 @@ export default function Page({ section = "", detail = -1 }: Props) {
       ) : !section ? (
         <>
           <section className="dentalhero">
-            <div className="stack">
-              <small>FAMILY DENTISTRY</small>
+            <div className="dsCopy">
+              <small>FAMILY & COSMETIC DENTISTRY</small>
               <h1>
-                Let’s talk
-                <br />
-                <em>smiles.</em>
+                A better <br />
+                reason <br />
+                to smile<span>.</span>
               </h1>
               <p>
-                Meet the team, explore your options and see the fees before your
-                first visit.
+                Gentle dental care for the whole family, from your first
+                check-up to a smile you feel at home in.
               </p>
-              <a href={"/" + g.id + "/treatments"} className="btn">
-                Explore treatments ↗
-              </a>
+              <div className="row">
+                <a className="btn" href="/dentist/contact">
+                  Book a visit ↗
+                </a>
+                <a href="#care">Our treatments ↓</a>
+              </div>
             </div>
             <figure>
-              <Pic hero src="smile0" alt="A candid smile in warm sunlight" />
-              <a className="anatomyPin" href="#anatomy">
-                <Pic src="dental0" alt="" />
-                Explore a tooth
-                <br />
-                in 3D ↘
+              <Art
+                name="dsface"
+                alt="Smiling patient in the sunlit studio"
+                hero
+              />
+              <a
+                href="#anatomy"
+                aria-label="Explore a tooth in 3D"
+                className="pedestal"
+              >
+                <Art name="dsmodel" hero />
               </a>
             </figure>
           </section>
-          <div className="strip row">
-            <span>First check-up · ₹600</span>
-            <span>30 minutes</span>
-            <span>Open daily</span>
-          </div>
+          <nav className="dsStrip" aria-label="Visit information">
+            <a href="/dentist/patients">First visit · ₹600 ↗</a>
+            <span>Daily · 9 am – 6 pm</span>
+            <a href="/dentist/about">The studio ↗</a>
+            <a href="#anatomy">Explore in 3D ↓</a>
+          </nav>
+          <Care />
           <Tooth />
-          <Explorer />
           {intro}
           <Walk />
           <Feature
@@ -301,6 +374,7 @@ export default function Page({ section = "", detail = -1 }: Props) {
             href="/dentist/gallery"
             label="Tour the rooms"
           />
+          <Gallery g={g} title="Inside the studio" />
           <Questions g={g} />
         </>
       ) : null}

@@ -212,6 +212,23 @@
     filter: brightness(0.6);
   }
 }
+.sky[data-slide="0"] > .pic {
+  animation: veilDrift 1.75s cubic-bezier(0.23, 0.65, 0.22, 1) backwards;
+}
+.sky[data-slide="0"] h1 {
+  animation: titleRise 0.9s cubic-bezier(0.23, 0.65, 0.22, 1) backwards;
+}
+@keyframes veilDrift {
+  from {
+    transform: scale(1.085) translateX(-1.6%);
+  }
+}
+@keyframes titleRise {
+  from {
+    translate: 0 0.18em;
+    scale: 0.96;
+  }
+}
 @keyframes ink {
   from {
     letter-spacing: -0.13em;

@@ -266,3 +266,47 @@
 .grain .journal i {
   display: inline-block;
 }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grain[data-section="home"] #Projects a:first-child {
+      view-timeline: --room block;
+      overflow: clip;
+    }
+    .grain[data-section="home"] #Projects a:first-child img {
+      animation: openRoom linear both;
+      animation-timeline: --room;
+      animation-range: entry 0% exit 95%;
+      transform-origin: center;
+    }
+    @keyframes openRoom {
+      from {
+        clip-path: inset(0 18%);
+        transform: perspective(1300px) rotateX(12deg) scale(0.99);
+      }
+      36% {
+        clip-path: inset(0);
+        transform: perspective(1300px) rotateX(0deg) scale(1);
+      }
+      to {
+        clip-path: inset(0 0 5%);
+        transform: scale(1.14) translateY(3%);
+      }
+    }
+    .grain #Projects a:not(:first-child) {
+      animation: staggerRooms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 58%;
+    }
+    @keyframes staggerRooms {
+      from {
+        translate: 0 6vw;
+        scale: 0.91;
+      }
+    }
+  }
+}
+.grain #Projects a span {
+  position: relative;
+  background: #faf7f0;
+}

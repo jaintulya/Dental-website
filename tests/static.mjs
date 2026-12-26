@@ -12,7 +12,7 @@ try {
     await p.goto(base + "/" + id);
     if (
       !(await p.locator("h1").isVisible()) ||
-      !(await p.locator('a[href^="https://wa.me/"]').first().isVisible())
+      !(await p.locator('a[href^="https://wa.me/"]:visible').count())
     )
       issues.push([id, "static action"]);
     if (id && !(await p.locator("nav a").first().isVisible()))

@@ -34,7 +34,9 @@ function Fire() {
           alt={plate.name}
         />
         <figcaption>
-          {plate.name}　/　{plate.price}
+          <a href={"/" + g.id + "/dishes/" + plate.slug}>
+            {plate.name}　/　{plate.price} ↗
+          </a>
         </figcaption>
       </figure>
       <div className="seasoning">
@@ -79,7 +81,7 @@ function Menu() {
   );
   return (
     <section className="wrap stack">
-      <small>XYZ CITY　 /　 LUNCH 12–3 PM　 /　 DINNER 6–11 PM</small>
+      <small>LUNCH 12–3 PM　 /　 DINNER 6–11 PM</small>
       <h2>What looks good?</h2>
       <a className="lineLink" href={"/" + g.id + "/contact"}>
         Enquire about a table ↗
@@ -101,7 +103,11 @@ function Menu() {
             key={x.slug}
             href={"/" + g.id + "/dishes/" + x.slug}
           >
-            <Pic src={x.img} alt={x.name} />
+            <Pic
+              src={x.img}
+              alt={x.name}
+              sizes="(max-width: 700px) 22vw, 13vw"
+            />
             <div>
               <h3>{x.name}</h3>
               {x.desc}
@@ -152,7 +158,11 @@ function Tasting() {
                 zIndex: i === n ? 2 : 1,
               }}
             >
-              <Pic src={x.img} alt={x.name} />
+              <Pic
+                src={x.img}
+                alt={x.name}
+                sizes="(max-width: 700px) 49vw, 24vw"
+              />
             </button>
           );
         })}

@@ -3,20 +3,20 @@ export const entries = [
     name: "Blunt bob",
     desc: "A clean jaw-length line with a precise fringe.",
     price: "45 min · ₹1,400",
-    img: "style0",
+    img: "cp-bob",
     extra:
       "We set the front length while your hair is dry, then cut the perimeter and check how the fringe falls. Allow a little daily styling time for the sharp edge.",
-    photos: ["style0", "style1"],
+    photos: ["cp-bob", "style0"],
     slug: "blunt-bob",
   },
   {
     name: "Long layers",
     desc: "Face framing layers with a round-brush finish.",
     price: "60 min · ₹1,700",
-    img: "style1",
+    img: "cp-layers",
     extra:
       "The shortest pieces can start at the cheekbone or below the chin. Tell the stylist if the layers need to tie back for work.",
-    photos: ["style1", "style2"],
+    photos: ["cp-layers", "cp-bangs"],
     slug: "long-layers",
   },
   {
@@ -33,16 +33,19 @@ export const entries = [
 export const config = {
   id: "salon",
   theme: "paper",
-  mark: "Hair Studio",
-  action: "Ask a stylist",
+  mark: "Élan Salon",
+  action: "Book appointment ↗",
   hours: "Tue–Sun · 10 am – 7 pm",
   close: "Which cut caught your eye?",
   album: [
+    ["cp-bob", "Sleek bob"],
+    ["cp-bangs", "Curtain bangs"],
+    ["cp-layers", "Textured layers"],
     ["style0", "Blunt bob"],
     ["style1", "Long layers"],
     ["style2", "Cloud curls"],
     ["style3", "The stylists"],
-    ["studio0", "The mirror wall"],
+    ["cp-studio", "The mirror wall"],
     ["studio1", "Precision work"],
   ],
   plans: [
@@ -67,6 +70,9 @@ export const config = {
       "Single-tone root colour. Length changes the estimate.",
       "90 min · from ₹2,800",
     ],
+    ["Conditioning treatment", "Wash, mask and finish.", "35 min · ₹950"],
+    ["Hydrating facial", "Cleanse, warm towels and a mask.", "45 min · ₹1,500"],
+    ["Manicure", "File, buff and polish.", "30 min · ₹800"],
     ["Grooming", "Beard trim and neckline shaping.", "25 min · ₹500"],
     ["Beauty", "Brow shaping and a light makeup finish.", "45 min · ₹1,250"],
     [
@@ -93,6 +99,12 @@ export const config = {
   subject: "Service",
   options: [
     "Styling",
+    "Textured layers",
+    "Curtain bangs",
+    "Sleek bob",
+    "Hydrating facial",
+    "Manicure",
+    "Conditioning treatment",
     "Colour",
     "Grooming",
     "Beauty",
@@ -105,6 +117,10 @@ export const config = {
     [
       "How should I arrive?",
       "For dry cutting, arrive with your usual texture and no styling product.",
+    ],
+    [
+      "How do I keep a fringe in shape?",
+      "Dry the roots first, brushing from side to side, then curve the ends away from your face.",
     ],
     ["Can I change my time?", "Please allow 24 hours for changes."],
   ],

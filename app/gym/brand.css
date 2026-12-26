@@ -1,230 +1,1012 @@
 .rep {
-  --accent: #edff20;
-  --on: #121315;
-  background: #121315;
-  color: #fafafa;
+  --accent: #ff570e;
+  --on: #080808;
   --radius: 0;
-  --pad: 4vw;
+  --pad: 5vw;
+  --chalk: #ece4da;
+  color: var(--chalk);
+  background: #111110;
 }
-.rep .logo,
-.rep h1,
-.rep main h2,
-.classline b {
-  font-family: Anton, Impact, sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
+.rep .brandHead {
+  background: #080808;
+  color: #fff;
+  padding: 1.1vw 4vw;
+}
+.rep[data-section="home"] .brandHead {
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(#0009, transparent);
+}
+.rep .brandHead .logo,
+.rep footer .logo {
+  font: 400 clamp(22px, 2vw, 42px)/1 Anton;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transform: skew(-10deg);
 }
-.rep .logo {
-  font-size: 36px;
-  color: var(--accent);
-  transform: skew(-9deg);
+.rep .logo .sigil {
+  width: 1.55em;
+  transform: skew(10deg);
 }
-.poster {
-  position: relative;
-  isolation: isolate;
-  padding: 1vw 4vw 2vw;
-  background: #111;
-  overflow: hidden;
+.rep .logo small {
+  display: block;
+  text-align: center;
+  font: 600 0.4em/1.35 "DM Sans Variable";
+  letter-spacing: 0.4em;
 }
-.poster .pic {
-  position: absolute;
-  right: 0;
-  top: 0;
-  z-index: -1;
-  width: 66%;
-  height: 100%;
-  object-position: center 40%;
-  mask-image: linear-gradient(90deg, transparent, #000 35%);
+.rep .brandHead nav {
+  font-size: clamp(13px, 0.9vw, 19px);
+  text-transform: uppercase;
+  gap: 2vw;
 }
-.poster h1 {
-  font-size: 14vw;
-  color: var(--accent);
-  line-height: 1.03;
-  animation: repIn 0.5s both;
-}
-.poster > b {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  background: #193ef4;
-  padding: 1vw 3vw;
-  letter-spacing: 0.1em;
-}
-.rep #Schedule {
-  padding: 32px 4vw 64px;
-}
-.rep #Schedule > div:first-child {
-  border-bottom: 3px solid;
-  padding-bottom: 20px;
-  align-items: end;
-  gap: 24px;
-}
-.rep main h2 {
-  margin-right: auto;
-  animation: repIn 0.4s both;
-}
-.rep select {
-  padding: 10px;
-}
-.classline {
-  display: grid;
-  grid-template-columns: 18% 1fr 24% 15%;
-  align-items: center;
-  text-align: left;
-  width: 100%;
-  padding: 20px 0;
-  border-bottom: 1px solid #777;
-}
-.classline b {
-  font-size: clamp(26px, 3.3vw, 65px);
-}
-.classline span:last-child {
-  text-align: right;
-  color: var(--accent);
-  font-weight: bold;
-}
-.classline:hover,
-.rep #Training {
-  background: #183ccf;
-}
-.rep figure {
-  margin-top: 25px;
-}
-.rep figcaption {
-  padding-top: 14px;
-}
-.rep #Plans {
-  background: var(--accent);
-  color: #121315;
-}
-.rep #Plans .btn {
-  background: #121315;
+.rep .brandHead nav.shown {
+  background: #101010;
   color: white;
 }
-.rep footer {
+.rep .btn {
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  font-weight: 850;
+  padding: 12px 2vw;
+  font-size: clamp(14px, 1vw, 20px);
+}
+.rep .btn:hover {
+  background: #fff;
+  color: #111;
+}
+.rep :is(h1, h2, h3),
+.rep .classline b,
+.rep .wheel button {
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  line-height: 1.04;
+}
+.rep .clubCover {
+  position: relative;
+  isolation: isolate;
+  min-height: 39vw;
+  overflow: clip;
+  background: #080808;
+}
+.rep .lift {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -1;
+}
+.rep .clubType {
+  padding: 7.5vw 0 6vw 6.8vw;
+  width: 43vw;
+  transform: skew(-5deg);
+}
+.rep .clubType small {
+  font-size: clamp(12px, 0.9vw, 20px);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.rep .clubType i {
+  color: var(--accent);
+  margin: 0 0.55em;
+}
+.rep .clubType h1 {
+  font-size: 7.55vw;
+  line-height: 0.99;
+  transform: skew(-6deg);
+  margin: 0.65vw 0 0.9vw 0.7vw;
+}
+.clubType h1 span {
+  display: block;
+  width: fit-content;
+  color: var(--chalk);
+}
+.clubType h1 span + span {
+  font-size: 1.12em;
+  color: var(--accent);
+}
+.clubType p,
+.clubType .row {
+  transform: skew(5deg);
+}
+.clubType p {
+  font-size: clamp(16px, 1.22vw, 24px);
+  max-width: 32ch;
+  color: #dad6cf;
+  line-height: 1.45;
+}
+.clubType .row {
+  gap: 2vw;
+  margin-top: 1.6vw;
+}
+.clubType a + a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(14px, 1vw, 22px);
+  font-weight: 650;
+}
+.clubType svg {
+  width: 2.1em;
+  height: auto;
+  stroke-width: 1.2;
+}
+.rep .iron {
+  position: relative;
+  isolation: isolate;
+  background: var(--chalk);
+  color: #111;
+  display: grid;
+  grid-template-columns: 22% 30% 27% 21%;
+  padding: 0 3vw 1vw 5.5vw;
+  align-items: center;
+  scroll-margin-top: 8vw;
+}
+.rep .iron:before {
+  content: "";
+  background-image: url(/art/cp-grain.svg);
+  position: absolute;
+  inset: -7vw 0 0;
+  background-color: var(--chalk);
+  clip-path: polygon(0 22%, 6% 22%, 8% 15%, 100% 0, 100% 100%, 0 100%);
+  z-index: -2;
+}
+.rep .iron:after {
+  content: "";
+  position: absolute;
+  inset: -2.5vw 0 2vw 39%;
+  background: linear-gradient(125deg, #242423, #0c0c0b);
+  clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 95%);
+  z-index: -1;
+}
+.ironTitle small,
+.readout small,
+.miniWeek :is(strong, a) {
+  color: var(--accent);
   font-weight: 800;
 }
-@keyframes repIn {
-  from {
-    transform: translateY(12px);
-    clip-path: inset(0 0 50%);
-  }
-  to {
-    clip-path: inset(0);
+.ironTitle small {
+  font: italic 1.4vw Anton;
+  color: #b73700;
+}
+.rep .ironTitle h2 {
+  font-size: 4.1vw;
+  transform: skew(-10deg);
+  margin: 0.5vw 0 1vw;
+}
+.iron p {
+  font-size: clamp(14px, 1.02vw, 22px);
+  line-height: 1.45;
+}
+.ironTitle p {
+  max-width: 24ch;
+}
+.machine {
+  width: 25.5vw;
+  position: relative;
+  aspect-ratio: 1;
+  margin: -5.6vw 0 0.8vw 0.5vw;
+  filter: drop-shadow(8px 15px 12px #0008);
+  perspective: 960px;
+}
+.rep .plateRotor,
+.wheel {
+  position: absolute;
+  inset: 0;
+}
+.wheel {
+  transition: transform 0.74s cubic-bezier(0.18, 0.78, 0.24, 1);
+  border-radius: 50%;
+  background: #111;
+  box-shadow:
+    0 4px #333,
+    0 8px #111;
+}
+.wheel img,
+.spoke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.spoke button {
+  pointer-events: auto;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  position: absolute;
+  top: 9%;
+  left: 32%;
+  width: 36%;
+  height: 25%;
+  gap: 0.35vw;
+  transition:
+    transform 0.74s cubic-bezier(0.18, 0.78, 0.24, 1),
+    color 0.3s;
+  color: #eee4d8;
+  font-size: clamp(12px, 1.2vw, 24px);
+  text-shadow: 1px 2px 1px #000;
+}
+.spoke button svg {
+  width: 1.45em;
+  height: 1.45em;
+}
+.spoke button[aria-pressed="true"] {
+  color: #ff7836;
+}
+@media (hover: hover) {
+  .spoke button:hover {
+    filter: brightness(1.18);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
-@media (max-width: 700px) {
-  .poster {
-    padding: 30vw 4vw 4vw;
+.indicator,
+.indicator:before,
+.indicator:after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.indicator:before {
+  content: "";
+  background: conic-gradient(from -44deg, #fd5700 88deg, transparent 88deg);
+  mask: radial-gradient(
+    closest-side,
+    transparent 92%,
+    black 93%,
+    black 97%,
+    transparent 98%
+  );
+}
+.indicator:after {
+  content: "";
+  inset: 5% 47% auto;
+  height: 5%;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 0;
+}
+.readout,
+.miniWeek {
+  color: var(--chalk);
+  margin-top: -2.6vw;
+}
+.readout {
+  padding: 0 2vw 0 0.7vw;
+}
+.readout small,
+.miniWeek b {
+  text-transform: uppercase;
+  font-size: clamp(12px, 0.83vw, 18px);
+}
+.rep .readout h3 {
+  transform: skew(-10deg);
+  font-size: 2.65vw;
+  margin: 0.65vw 0;
+}
+.readout > div,
+.readout span {
+  display: flex;
+  align-items: center;
+  gap: 0.35vw;
+  font-size: clamp(11px, 0.8vw, 17px);
+  font-weight: 650;
+}
+.readout > div {
+  margin-top: 1.1vw;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.readout svg {
+  width: 1.2em;
+}
+.miniWeek {
+  border-left: 1px solid #ffffff55;
+  padding-left: 2.4vw;
+  font-size: clamp(12px, 0.84vw, 19px);
+}
+.miniWeek div {
+  display: grid;
+  grid-template-columns: 21% 26% 1fr;
+  margin: 0.7vw 0;
+}
+.miniWeek a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline-block;
+  margin-top: 0.4vw;
+}
+.rep #Schedule {
+  background: #111;
+}
+.rep .classline {
+  display: grid;
+  grid-template-columns: 15% 1fr 20% 12%;
+  gap: 1%;
+  align-items: center;
+  padding: 22px 0;
+  border-block-start: 1px solid #ffffff55;
+}
+.rep .classline b {
+  font-size: clamp(25px, 3vw, 55px);
+}
+.rep .classline span:last-child {
+  color: #ff773f;
+  text-align: right;
+}
+.rep .directory,
+.rep #Training,
+.rep .notes {
+  background: var(--chalk);
+  color: #111;
+}
+.rep .directory .outline[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+}
+.rep.publication .item,
+.rep.publication .chapter {
+  background: #121211;
+  color: var(--chalk);
+  border: none;
+}
+.rep .chapter h1,
+.rep .item h1,
+.rep #Schedule h2 {
+  color: var(--accent);
+  transform: skew(-7deg);
+}
+.rep .farewell {
+  background: var(--accent);
+  color: #080808;
+}
+.rep .farewell .btn {
+  background: #111;
+  color: white;
+}
+.rep .notes > div {
+  border-color: #1115;
+}
+.rep .feature figure,
+.rep #Training img {
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .indicator {
+    animation: engage 0.58s ease-out;
   }
-  .poster h1 {
-    font-size: 21vw;
+  @keyframes engage {
+    from {
+      opacity: 0.5;
+      rotate: -35deg;
+    }
+    65% {
+      rotate: 2deg;
+    }
   }
-  .poster .pic {
-    width: 100%;
-    mask-image: linear-gradient(transparent, #000 15%, #000 60%, transparent);
+  .clubType h1 span,
+  .readout {
+    animation: powerIn 0.54s cubic-bezier(0.16, 0.8, 0.2, 1) backwards;
   }
-  .poster > b {
-    top: 0;
-    bottom: auto;
-    font-size: 11px;
-    padding: 8px;
+  .clubType h1 span + span {
+    animation-delay: 0.09s;
   }
-  .rep #Schedule > div:first-child {
-    gap: 10px;
+  .clubType :is(p, .row) {
+    animation: powerIn 0.55s 0.15s backwards;
   }
-  .classline {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    font-size: 14px;
+  @keyframes powerIn {
+    from {
+      clip-path: inset(0 20% 0 0);
+      translate: -14px 0;
+    }
+    to {
+      clip-path: inset(-20%);
+    }
   }
-  .classline b {
-    text-align: right;
-  }
-  .rep #Schedule .outline {
-    font-size: 13px;
-    padding-inline: 9px;
-  }
-  .rep #Schedule label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  @supports (animation-timeline: view()) {
+    .rep .clubCover {
+      view-timeline: --lift;
+    }
+    .lift {
+      animation: pullBack linear both;
+      animation-timeline: --lift;
+      animation-range: exit 0% exit 95%;
+    }
+    @keyframes pullBack {
+      to {
+        scale: 1.13;
+        translate: 0 4%;
+      }
+    }
+    .iron {
+      view-timeline: --iron;
+    }
+    .machine,
+    .ironTitle {
+      animation: seat linear both;
+      animation-timeline: --iron;
+      animation-range: entry 0% cover 30%;
+    }
+    .ironTitle {
+      animation-name: forge;
+    }
+    @keyframes forge {
+      from {
+        translate: -15px 6px;
+        opacity: 0.72;
+      }
+    }
+    @keyframes seat {
+      from {
+        transform: perspective(1050px) rotateX(22deg) translateY(12%);
+        filter: drop-shadow(0 3px 4px #0005) brightness(0.76);
+      }
+    }
   }
 }
 
-.rep .brandHead {
-  border-bottom: 2px solid #edff20;
-}
 .rep .brandHead nav {
-  font-family: Anton;
-  letter-spacing: 0.035em;
-  font-size: 17px;
-  text-transform: uppercase;
-  font-weight: 400;
+  margin-right: auto;
+  margin-left: 3vw;
 }
-.rep .poster h1 {
-  transform: skew(-7deg);
-  width: fit-content;
+.rep .brandHead .logo {
+  flex-shrink: 0;
 }
-.rep .poster h1 span {
-  display: inline-block;
+.rep .clubType h1 {
+  transform: skew(-6deg) scaleX(1.16);
+  transform-origin: left;
 }
-.rep .poster h1 span + br + span {
-  color: white;
+.rep .clubCover .lift {
+  object-position: 50% 6%;
+  height: 104%;
 }
-.rep .poster .btn,
-.rep .brandHead .btn {
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-  padding-inline: 24px;
+.rep .clubType h1 span {
+  background:
+    repeating-linear-gradient(21deg, transparent 0 1px, #0000000c 1px 2px),
+    currentColor;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.07em;
 }
-.rep .classline {
-  animation: setChange 0.45s both;
+.rep .readout h3,
+.rep .ironTitle h2 {
+  letter-spacing: -0.01em;
 }
-.rep .classline:nth-child(2) {
-  animation-delay: 0.06s;
+.rep .classline small {
+  color: #f6eee4;
 }
-.rep .classline:nth-child(3) {
-  animation-delay: 0.12s;
+.rep .item .sampleAction {
+  background: var(--accent);
+  color: #111;
 }
-@keyframes setChange {
-  from {
-    transform: rotateX(80deg);
+.rep .feature figure {
+  box-shadow: 10px 10px var(--accent);
+}
+.rep .feature h2:before,
+.rep .directory h2:before {
+  content: "/// ";
+  color: #ff540b;
+}
+.rep .notes,
+.rep .directory {
+  border-block: 1px solid #1114;
+}
+.rep .notes strong {
+  font: 400 1.5em Anton;
+}
+.rep .catalog img {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
+}
+.rep .catalog a:hover h3 {
+  color: #923100;
+}
+.rep .item a,
+.rep .chapter a {
+  color: #ff854f;
+}
+.rep .chapter .pic,
+.rep .item > .pic {
+  max-height: 34vw;
+}
+.rep .menu {
+  color: #fff;
+}
+@media (min-width: 1121px) and (max-width: 1470px) {
+  .rep .brandHead nav {
+    gap: 1.4vw;
+    margin-left: 3vw;
+    font-size: 12px;
   }
 }
-.rep .directory {
-  background: #edff20;
-  color: #131315;
+@media (max-width: 1120px) {
+  .rep .brandHead {
+    padding-block: 10px;
+  }
+  .rep .clubType {
+    padding-top: 9vw;
+    padding-bottom: 9vw;
+    width: 47vw;
+  }
+  .rep .clubType h1 {
+    font-size: 7.8vw;
+  }
+  .rep .clubType small {
+    font-size: 11px;
+  }
+  .rep .clubType p {
+    max-width: 30ch;
+  }
+  .rep .clubType .row {
+    gap: 10px;
+  }
+  .rep .iron {
+    grid-template-columns: 24% 35% 41%;
+    padding-block: 3vw 6vw;
+  }
+  .rep .iron:after {
+    inset: -2vw 0 0 41%;
+    clip-path: polygon(0 4%, 100% 0, 100% 100%, 0 100%);
+  }
+  .rep .machine {
+    width: 31vw;
+  }
+  .rep .readout {
+    padding-left: 2vw;
+  }
+  .rep .miniWeek {
+    grid-column: 3;
+    margin: 0;
+    padding: 10px 2vw 0;
+    border: 0;
+  }
+  .rep .ironTitle,
+  .rep .machine {
+    grid-row: 1/3;
+  }
+  .rep .ironTitle h2 {
+    font-size: 4.5vw;
+  }
+  .rep .readout h3 {
+    font-size: 4vw;
+  }
+  .rep .readout {
+    margin: 0;
+  }
+  .rep .spoke button {
+    font-size: 1.5vw;
+  }
 }
-.rep .directory .catalog img {
-  filter: grayscale(1);
-  aspect-ratio: 0.86;
+@media (max-width: 700px) {
+  .rep .clubCover {
+    height: auto;
+    min-height: 0;
+  }
+  .rep .clubCover .lift {
+    height: 105vw;
+    object-position: 63% center;
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+  .rep .clubType {
+    padding: 74vw 5vw 16vw 7vw;
+    width: 100%;
+    background: linear-gradient(transparent 34%, #080808b3 54%, #080808 68%);
+    transform: none;
+  }
+  .rep .clubType small {
+    font-size: 10px;
+    color: white;
+  }
+  .rep .clubType h1 {
+    font-size: 16.3vw;
+    transform: skew(-10deg) scaleX(1.13);
+    margin: 2vw 0 4vw 2vw;
+  }
+  .rep .clubType p,
+  .rep .clubType .row {
+    transform: none;
+    font-size: 15px;
+    max-width: 40ch;
+  }
+  .rep .clubType .row {
+    margin-top: 5vw;
+    gap: 12px;
+    max-width: none;
+  }
+  .rep .clubType a + a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .rep .clubType .row .btn {
+    padding-inline: 14px;
+  }
+  .rep .btn {
+    padding: 12px 18px;
+  }
+  .rep .brandHead .logo {
+    font-size: 20px;
+  }
+  .rep .brandHead > .btn {
+    padding: 10px 16px;
+  }
+  .rep .iron {
+    display: flex;
+    flex-direction: column;
+    padding: 6vw 6vw 9vw;
+    align-items: stretch;
+    gap: 6vw;
+  }
+  .rep .iron:before {
+    inset: -8vw 0 auto;
+    height: 10vw;
+    clip-path: polygon(0 65%, 10% 65%, 14% 45%, 100% 0, 100% 100%, 0 100%);
+  }
+  .rep .iron:after {
+    inset: 76vw 0 0;
+    clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+  }
+  .rep .ironTitle {
+    display: grid;
+    grid-template-columns: 50% 1fr;
+    align-items: center;
+    gap: 2vw;
+  }
+  .rep .ironTitle h2 {
+    font-size: 9vw;
+  }
+  .rep .ironTitle small {
+    display: none;
+  }
+  .rep .machine {
+    margin: 0 auto;
+    width: 76vw;
+  }
+  .rep .spoke button {
+    font-size: 3.8vw;
+    gap: 4px;
+  }
+  .rep .readout h3 {
+    font-size: 10vw;
+    margin: 2vw 0;
+  }
+  .rep .readout > div {
+    margin-top: 4vw;
+  }
+  .rep .readout span,
+  .rep .miniWeek {
+    font-size: 14px;
+  }
+  .rep .miniWeek div {
+    margin: 12px 0;
+  }
+  .rep .classline {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .rep .classline b {
+    text-align: right;
+    font-size: 23px;
+  }
+  .rep .classline span {
+    font-size: 14px;
+  }
+  .rep #Schedule .outline {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .rep .chapter .pic,
+  .rep .item > .pic {
+    max-height: none;
+  }
 }
-.rep .directory a:hover img {
+
+.publication.rep {
+  overflow-x: clip;
+}
+.publication.rep .wrap.item {
+  background: #121211;
+  color: var(--chalk);
+}
+.rep .fieldnote h2 {
+  font-size: clamp(28px, 3.4vw, 65px);
+  line-height: 1.16;
+}
+.rep .item .lineLink span small {
+  font: inherit;
+  margin-left: 0.3em;
+}
+.rep .wrap.item .sampleAction {
+  background: var(--accent);
+  color: #111;
+}
+.rep .clubType h1 {
+  width: fit-content;
+}
+.rep .brandHead .btn {
+  white-space: nowrap;
+}
+.rep .iron {
+  overflow: visible;
+}
+.rep .spoke button:focus-visible {
+  outline: 3px solid #ff7d38;
+}
+@media (max-width: 700px) {
+  .rep .clubType p {
+    font-size: 14px;
+  }
+  .rep .clubType .row a {
+    white-space: nowrap;
+  }
+  .rep .clubType small {
+    letter-spacing: 0.08em;
+  }
+  .rep .machine {
+    width: min(76vw, 370px);
+  }
+  .rep .iron:after {
+    top: min(76vw, 410px);
+  }
+}
+
+.rep .btn:is(.sampleAction, .farewell a) svg {
+  display: none;
+}
+.rep .btn:focus-visible {
+  outline: 3px solid #101010;
+  outline-offset: -6px;
+  background: white;
+  color: #101010;
+}
+.rep .farewell .btn:focus-visible {
+  outline-color: white;
+}
+.rep[data-section="plans"] .chapter,
+.rep[data-section="about"] .chapter {
+  background: var(--chalk) url(/art/cp-grain.svg);
+  color: #111;
+}
+.rep:is([data-section="plans"], [data-section="about"]) .chapter :is(h1, p) {
+  color: #111;
+}
+.rep:is([data-section="plans"], [data-section="about"]) .chapter a {
+  color: #8b3300;
+}
+.rep[data-section="plans"] .chapter h1:after {
+  content: ".";
+  color: #ff5200;
+}
+.rep[data-section="facilities"] .chapter .pic {
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 82% 100%, 0 100%);
+}
+.rep .fieldnote {
+  border-top: 3px solid #ff570e;
+}
+.rep .wrap.item img {
+  border-radius: 0;
+}
+.rep .notes > div {
+  padding-block: 2.3vw;
+}
+.rep .clubType h1 span + span {
+  color: #ff5308;
+}
+.rep .brandHead .logo small {
+  padding-left: 0.4em;
+}
+@media (min-width: 701px) and (max-width: 920px) {
+  .rep .clubType {
+    width: 51vw;
+    background: linear-gradient(90deg, #08080899, #08080844 88%, transparent);
+  }
+  .rep .clubType .row a {
+    font-size: 13px;
+  }
+  .rep .clubType a + a {
+    gap: 4px;
+  }
+}
+@media (min-width: 901px) {
+  .rep[data-section="facilities"] .chapter,
+  .rep[data-section="about"] .chapter {
+    grid-template-columns: 50% 1fr;
+  }
+  .rep:is([data-section="facilities"], [data-section="about"]) .chapter .pic {
+    order: -1;
+  }
+}
+@media (max-width: 700px) {
+  .rep .clubType {
+    padding-top: 79vw;
+  }
+  .rep .clubType small {
+    text-shadow: 1px 1px 4px #000;
+  }
+  .rep .clubCover .lift {
+    top: 14px;
+  }
+  .rep .notes > div {
+    padding-block: 26px;
+  }
+}
+
+.rep .clubCover .lift {
+  background-size: cover;
+  background-position: center 6%;
+}
+@media (max-width: 700px) {
+  .rep .clubCover .lift {
+    background-position: 63% center;
+  }
+}
+
+.rep .programTrack {
+  position: relative;
+  margin-top: -7vw;
+  scroll-margin-top: -64px;
+  background: #111;
+}
+.rep .programScreen {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 7vw;
+}
+.rep .programTrack {
+  background: linear-gradient(transparent 7vw, #111 7vw);
+}
+.rep .programTravel {
+  height: clamp(540px, 98svh, 1060px);
+}
+.rep .programFilm {
+  position: relative;
+  flex: 1;
+  min-height: 130px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+}
+.rep .programFilm img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
+  filter: grayscale(1) brightness(0.46);
+  transition: filter 0.55s;
+}
+.rep .programFilm img:first-child {
+  left: -2%;
+}
+.rep .programFilm img:nth-child(2) {
+  left: 31.5%;
+}
+.rep .programFilm img:nth-child(3) {
+  left: 65%;
+}
+.rep .programFilm[data-current="0"] img:nth-child(1),
+.rep .programFilm[data-current="1"] img:nth-child(2),
+.rep .programFilm[data-current="2"] img:nth-child(3) {
   filter: none;
 }
-.rep .catalog small {
-  font-weight: 850;
+.rep .mobileNext {
+  display: none;
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rep .poster h1 span {
-      animation: push linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-    .rep .poster h1 span:last-child {
-      animation-name: pull;
-    }
-    @keyframes push {
-      to {
-        letter-spacing: 0.13em;
-      }
-    }
-    @keyframes pull {
-      to {
-        translate: 25vw;
-      }
-    }
+.rep .programFilm a {
+  position: absolute;
+  left: 5%;
+  bottom: 25px;
+  padding: 12px 18px;
+  background: #101010;
+  color: #fff;
+  font-weight: 700;
+  border-left: 5px solid var(--accent);
+}
+.rep .readout p {
+  min-height: 4.35em;
+}
+.rep .programTrack .ironTitle small {
+  font-style: normal;
+}
+@media (max-width: 700px) {
+  .rep .programTrack {
+    margin-top: -8vw;
+  }
+  .rep .programScreen {
+    padding-top: 8vw;
+    min-height: 0;
+  }
+  .rep .programScreen .iron {
+    padding: 3vw 6vw 20px;
+    gap: 14px;
+    background: #111;
+  }
+  .rep .programScreen .iron:before {
+    height: calc(100% + 8vw);
+    inset: -8vw 0 0;
+    clip-path: polygon(0 5vw, 10% 5vw, 14% 3vw, 100% 0, 100% 100%, 0 100%);
+  }
+  .rep .programScreen .iron:after {
+    top: calc(22vw + min(35vw, 17svh));
+    clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%);
+  }
+  .rep .programScreen .machine {
+    width: min(69vw, 34svh);
+    /* Keep the touch targets steady while scrolling into the pinned section. */
+    animation: none;
+  }
+  .rep .programScreen .spoke button {
+    font-size: min(3.65vw, 1.9svh);
+  }
+  .rep .programScreen .miniWeek {
+    padding-top: 0;
+  }
+  .rep .programScreen .miniWeek div {
+    grid-template-columns: 17% 21% 1fr;
+    margin: 6px 0;
+  }
+  .rep .programScreen .readout h3 {
+    font-size: min(9vw, 39px);
+    margin: 5px 0;
+  }
+  .rep .programScreen .readout > div {
+    margin-top: 8px;
+  }
+  .rep .programScreen .readout p {
+    min-height: 4.35em;
+  }
+  .rep .programFilm {
+    display: none;
+  }
+  .rep .mobileNext {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    float: right;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    padding-left: 8px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .rep .programTrack {
+    background: linear-gradient(transparent 8vw, #111 8vw);
+  }
+  .rep .programScreen {
+    background: linear-gradient(transparent 8vw, #111 8vw);
+  }
+}
+@media (max-width: 700px) and (max-height: 790px) {
+  .rep .programScreen .iron {
+    gap: 10px;
+    padding-block: 2vw 14px;
+  }
+  .rep .programScreen .machine {
+    width: min(66vw, 32svh);
+  }
+  .rep .programScreen .miniWeek div {
+    margin: 4px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rep .programTravel {
+    display: none;
+  }
+  .rep .ironTitle p {
+    display: none;
+  }
+  .rep .ironTitle:after {
+    content: "Select a program on the plate.";
+    font-size: 14px;
   }
 }

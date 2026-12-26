@@ -135,14 +135,25 @@
     serif;
   letter-spacing: -0.065em;
 }
+.cover:is(.gym, .salon) b {
+  margin-top: auto;
+  margin-bottom: 5cqw;
+}
+.cover:is(.gym, .salon)::after {
+  background: linear-gradient(transparent 40%, #000b 95%);
+}
 .cover.gym b {
-  color: #e2fe26;
-  font: 1000 20cqw/0.88 "DM Sans Variable";
+  color: #ff651f;
+  font: italic 1000 16cqw/0.94 "DM Sans Variable";
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px #1008;
   letter-spacing: -0.08em;
 }
 .cover.salon b {
-  font-style: italic;
-  font-size: 22cqw;
+  color: #ffe94a;
+  font: 750 15cqw/1 "DM Sans Variable";
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
 }
 .cover.salon .pic {
   object-position: 50% 50%;

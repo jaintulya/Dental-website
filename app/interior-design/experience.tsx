@@ -110,7 +110,7 @@ export default function Page(props: Props) {
             <i>Studio</i>
           </h1>
           <p>
-            Selected rooms　 /　 XYZ City
+            Selected rooms
             <br />
             01 — 03
           </p>
@@ -140,6 +140,28 @@ export default function Page(props: Props) {
               ),
             )}
           </section>
+          {!props.section && (
+            <section className="wrap duo roomStudy">
+              <div className="stack">
+                <small>SPATIAL STUDY　/　01</small>
+                <h2>From plan to room.</h2>
+                <p>
+                  Follow the path from the lounge to the sleeping space. A low
+                  partition keeps the window light moving through this
+                  illustrative apartment.
+                </p>
+                <a
+                  className="lineLink"
+                  href={"/" + g.id + "/projects/oak-sitting-room"}
+                >
+                  Explore the oak sitting room ↗
+                </a>
+              </div>
+              <Model subject="apartment">
+                <Plan />
+              </Model>
+            </section>
+          )}
         </>
       }
       where="projects"

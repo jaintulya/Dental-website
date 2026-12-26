@@ -1,13 +1,13 @@
 export const pages = {
   about: [
     "About",
-    "A two-chair studio for shape, movement and texture.",
-    "studio1",
+    "A light-filled studio for shape, movement and texture.",
+    "cp-studio",
   ],
   services: [
     "Services",
     "Explore the cuts by texture and the time you have.",
-    "style2",
+    "cp-layers",
   ],
   pricing: [
     "Pricing",
@@ -17,16 +17,16 @@ export const pages = {
   lookbook: [
     "Lookbook",
     "Three silhouettes from this season’s cut edit.",
-    "style1",
+    "cp-bangs",
   ],
   team: [
-    "Our team",
-    "Two stylists with different approaches to shape.",
+    "Stylists",
+    "Our colourist plans tone and gloss. Our cutting team shapes the silhouette.",
     "studio1",
   ],
   contact: [
     "Ask a stylist",
     "Prepare a sample message with the details that matter to you.",
-    "style0",
+    "cp-bob",
   ],
 } satisfies Record<string, [string, string, string]>;
