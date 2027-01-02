@@ -1,0 +1,327 @@
+.proof.publication {
+  --accent: #5028bd;
+  --radius: 5px;
+  --pad: 6vw;
+}
+.proof.publication .brandHead {
+  background: #31136f;
+  color: white;
+  border: none;
+}
+.proof.publication .brandHead .btn,
+.proof #Lesson .btn {
+  background: #ffec56;
+  color: #281265;
+  box-shadow: 4px 4px #190a49;
+}
+.proof.publication .brandHead nav.shown {
+  background: #281265;
+  color: white;
+}
+.proof.publication #Lesson {
+  background-color: #4523a0;
+  color: #fff9ea;
+  background-image:
+    linear-gradient(#fff1 1px, transparent 1px),
+    linear-gradient(90deg, #fff1 1px, transparent 1px);
+  background-size: 3.5vw 3.5vw;
+  min-height: 84svh;
+  perspective: 1250px;
+  padding: 5vw 7vw;
+}
+.proof #Lesson > .stack {
+  position: relative;
+  isolation: isolate;
+}
+.proof #Lesson h1 {
+  font-size: min(10vw, 19svh);
+  line-height: 0.96;
+  letter-spacing: -0.085em;
+}
+.proof #Lesson mark {
+  color: #ffec56;
+  background: none;
+  border-bottom: 5px solid;
+}
+.proof #Lesson > .stack p {
+  max-width: 26ch;
+  font-size: clamp(18px, 1.55vw, 26px);
+}
+.proof #Lesson figure.stack {
+  background: repeating-linear-gradient(#fffdf5 0 31px, #dad7ee 32px);
+  color: #281265;
+  border: 1px solid #321673;
+  border-radius: 4px;
+  box-shadow:
+    5px 6px 0 #ece8df,
+    10px 11px #c3b7e4,
+    20px 25px 40px #12003899;
+  position: relative;
+  padding: clamp(20px, 3vw, 52px);
+  transform: rotateY(calc(-14deg + 28deg * var(--travel)))
+    rotateZ(calc(5deg - 9deg * var(--travel)));
+  animation: none;
+  rotate: none;
+  translate: none;
+  scale: none;
+}
+.proof #Lesson figure .outline {
+  background: white;
+  border: 2px solid #31136f;
+  color: #31136f;
+}
+.proof #Lesson figure .outline[aria-pressed="true"] {
+  background: #301768;
+  color: white;
+}
+.studyCube {
+  position: absolute;
+  right: 9%;
+  bottom: 10%;
+  perspective: 700px;
+  width: var(--edge);
+  --edge: min(8vw, 122px);
+  height: var(--edge);
+  pointer-events: none;
+}
+.studyCube div {
+  transform-style: preserve-3d;
+  height: 100%;
+  transform: rotateX(calc(-26deg + 198deg * var(--travel)))
+    rotateY(calc(-38deg + 275deg * var(--travel)));
+}
+.studyCube b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #241260;
+  background: #ffeb5c;
+  color: #291867;
+  font-size: calc(0.41 * var(--edge));
+  transform: rotateY(var(--side, 0deg)) translateZ(calc(0.5 * var(--edge)));
+}
+.studyCube b:nth-child(2) {
+  --side: 90deg;
+  background: #fa947b;
+}
+.studyCube b:nth-child(3) {
+  --side: 180deg;
+  background: #c2b6ff;
+}
+.studyCube b:nth-child(4) {
+  --side: 270deg;
+}
+.studyCube b:nth-child(5) {
+  transform: rotateX(90deg) translateZ(calc(0.5 * var(--edge)));
+  background: #ebe5ff;
+}
+.studyCube b:last-child {
+  transform: rotateX(-90deg) translateZ(calc(0.5 * var(--edge)));
+  background: #ff9072;
+}
+.proof.publication :is(.item, .chapter) {
+  color: #31136f;
+  background:
+    linear-gradient(#694fc512 1px, transparent 1px),
+    linear-gradient(90deg, #694fc512 1px, transparent 1px), #efebff;
+  background-size: 28px 28px;
+  padding: 6vw;
+  gap: 6vw;
+  --closing: perspective(1150px) rotateX(20deg) rotateZ(-5deg);
+}
+.proof.publication :is(.item, .chapter) > .pic {
+  padding: 10px 10px 34px;
+  background: #fff;
+  rotate: 3deg;
+  box-shadow: 7px 8px #31136f;
+  border: 2px solid;
+}
+.proof.publication :is(.item, .chapter) h1 {
+  font-weight: 730;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  text-decoration: underline;
+  text-decoration-color: #e6bd16;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.06em;
+}
+.proof .request,
+.proof .catalog a {
+  border: 2px solid;
+  border-radius: 6px;
+  box-shadow: 6px 6px #31136f;
+  background: white;
+  padding: 20px;
+}
+.proof .catalog a:nth-child(2) {
+  background: #fff4aa;
+}
+.proof.publication :is(.fieldnote, .farewell, footer) {
+  background: #31136f;
+  color: #fff9e9;
+}
+@media (max-width: 760px) {
+  .proof.publication #Lesson {
+    grid-template-columns: 100%;
+    gap: 36px;
+    padding: 36px 6vw 52px;
+    background-size: 24px 24px;
+  }
+  .proof #Lesson h1 {
+    font-size: 15vw;
+  }
+  .proof #Lesson h1 br {
+    display: none;
+  }
+  .proof #Lesson > .stack p {
+    font-size: 17px;
+    max-width: 22ch;
+  }
+  .studyCube {
+    --edge: 14vw;
+    right: 6%;
+    bottom: 12%;
+  }
+  .proof #Lesson figure.stack {
+    max-width: 380px;
+    padding: 18px;
+    gap: 10px;
+  }
+  .proof.publication :is(.chapter, .item) {
+    padding: 38px 6vw 52px;
+    gap: 32px;
+  }
+}
+.proof #Lesson .studyCube {
+  width: var(--edge);
+  height: var(--edge);
+  right: 8%;
+}
+@media (max-width: 520px) {
+  .proof #Lesson .studyCube {
+    right: 2%;
+    bottom: 3%;
+  }
+}
+
+.proof.publication .catalog a,
+.proof.publication .catalog a small,
+.proof.publication .catalog a:hover h3 {
+  color: #31136f;
+}
+.proof.publication .catalog a:hover h3 {
+  text-decoration: underline;
+}
+
+.proof.publication:is([data-section="faculty"], [data-section="about"])
+  .chapter {
+  background: #ffef79;
+  color: #31136f;
+}
+.proof.publication:is([data-section="faculty"], [data-section="about"])
+  .chapter
+  h1 {
+  text-decoration-color: #ee8261;
+}
+.proof.publication:is([data-section="faculty"], [data-section="about"])
+  .chapter
+  .pic {
+  rotate: -4deg;
+  order: -1;
+}
+.proof.publication[data-section="courses"] .chapter .pic {
+  aspect-ratio: 1.85;
+}
+
+.proof .solidLab h2 {
+  text-wrap: balance;
+}
+.proof .labBench {
+  min-width: 0;
+}
+.proof .solidLab [aria-live] p {
+  font-variant-numeric: tabular-nums;
+  margin-block: 8px;
+}
+.proof .geometrySketch {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(16px, 4vw, 48px);
+  background: var(--graph-paper);
+  color: var(--graph-ink);
+  border: 1px solid currentColor;
+}
+.proof.publication {
+  --graph-paper: #fff4aa;
+  --graph-ink: #31136f;
+  --graph-edge: #6841a4;
+  --graph-grid: #a58acb;
+}
+.proof .geometrySketch .terrainFigure {
+  grid-area: 1/2;
+  --hairline-plate: var(--graph-paper);
+  --hairline-hi: var(--graph-ink);
+  --hairline-edge: var(--graph-edge);
+  --hairline-mid: var(--graph-edge);
+  --hairline-lo: var(--graph-grid);
+}
+.proof .geometrySketch h3 {
+  font-size: clamp(24px, 3vw, 50px);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+.proof .geometrySketch p {
+  max-width: 36ch;
+}
+@media (max-width: 600px) {
+  .proof .geometrySketch {
+    grid-template-columns: 100%;
+    gap: 8px;
+  }
+  .proof .geometrySketch .terrainFigure {
+    grid-area: auto;
+    max-width: 270px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof .geometrySketch .terrainFigure,
+  .proof .geometrySketch .terrainFigure * {
+    pointer-events: none;
+  }
+}
+
+.proof #Lesson .quizHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.proof #Lesson .quizHeading button {
+  color: #31136f;
+  min-height: 44px;
+  padding: 4px 10px;
+  font-weight: 600;
+  background: #ffef79;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.proof #Lesson .mathHint {
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: left;
+  max-width: 34ch;
+}
+
+.proof #Lesson .btn:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px #121212;
+}

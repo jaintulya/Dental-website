@@ -1,0 +1,86 @@
+.scrollStudy {
+  position: relative;
+  isolation: isolate;
+}
+.studyPin {
+  --travel: 0;
+  --first: 0;
+  --last: 0;
+  position: relative;
+  overflow: clip;
+}
+@media (min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .scrollStudy:after {
+    content: "";
+    display: block;
+    height: var(--length);
+  }
+  .scrollStudy .studyPin {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scrollStudy a,
+  .scrollStudy button {
+    transition:
+      background-color 0.24s,
+      color 0.24s,
+      box-shadow 0.24s;
+  }
+  @supports (animation-timeline: view()) {
+    .publication:not(.film)
+      :is(
+        .item,
+        .chapter,
+        .fieldnote,
+        .feature,
+        .notes,
+        .directory,
+        .correspondence,
+        .questions,
+        .farewell
+      ) {
+      view-timeline: --edition block;
+    }
+    .publication:not(.film)
+      :is(
+        .feature,
+        .directory,
+        .fieldnote,
+        .notes,
+        .correspondence,
+        .questions,
+        .farewell
+      )
+      h2 {
+      animation: editionTitle linear both;
+      animation-timeline: --edition;
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes editionTitle {
+      from {
+        translate: 0 18px;
+        clip-path: inset(0 0 26%);
+      }
+      to {
+        translate: 0;
+        clip-path: inset(-0.16em);
+      }
+    }
+    .publication:not(.film) :is(.chapter, .item) > .pic {
+      animation: editionPicture linear both;
+      animation-timeline: --edition;
+      animation-range: exit 0% exit 95%;
+      transform-origin: center;
+    }
+    @keyframes editionPicture {
+      to {
+        transform: var(
+          --closing,
+          perspective(1200px) rotateY(-11deg) scale(0.94)
+        );
+      }
+    }
+  }
+}

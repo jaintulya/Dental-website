@@ -1,0 +1,283 @@
+.still.publication {
+  --accent: #443021;
+  --on: #fff9ef;
+  background: #f4f0e5;
+  color: #3f3328;
+  --pad: 8vw;
+}
+.still .lotusPool .surface {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  text-align: left;
+  min-height: max(560px, 87svh);
+  padding: 6vw;
+  background: #1c332c;
+  color: #fff8e3;
+  perspective: 1100px;
+}
+.still .lotusPool .surface > .pic {
+  opacity: 0.75;
+  z-index: -2;
+  transform: scale(calc(1.1 + var(--travel) * 0.16));
+}
+.still .lotusPool .surface:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #0b241ed9, transparent);
+}
+.still .lotusPool .surface > div {
+  grid-column: 1;
+  grid-row: 1;
+  aspect-ratio: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  justify-items: start;
+  gap: 2vw;
+}
+.still .lotusPool .surface h1 {
+  font-size: 8.4vw;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  font-weight: 400;
+}
+.still .lotusPool .surface .btn {
+  background: #ffefcd;
+  color: #29392c;
+}
+.still .lotusPool small {
+  letter-spacing: 0.22em;
+}
+.still .lotusPool .ripple {
+  display: none;
+}
+.poolBloom {
+  --radiusFlower: min(21vw, 34svh);
+  width: calc(2 * var(--radiusFlower));
+  aspect-ratio: 1;
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(25deg - 18deg * var(--travel)))
+    rotateZ(calc(123deg * var(--travel)));
+  pointer-events: none;
+}
+.poolBloom:before,
+.poolBloom:after {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  box-shadow: 0 0 32px #ffe9b555;
+  scale: calc(0.89 + 0.23 * var(--travel));
+}
+.poolBloom:after {
+  inset: 4%;
+}
+.poolBloom > div {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.poolBloom span {
+  position: absolute;
+  width: 34%;
+  left: 33%;
+  height: 48%;
+  bottom: 50%;
+  border-radius: 51% 49% 49% 51%/68% 68% 32% 32%;
+  background: radial-gradient(
+    ellipse at bottom,
+    #d29a45 2%,
+    #ffdd88 23%,
+    #f9edd6 58%,
+    #fffdf6 95%
+  );
+  box-shadow:
+    inset 14px 0 28px #8c592f42,
+    3px 12px 20px #36220b42;
+  transform-origin: center bottom;
+  transform: rotateX(calc(-30deg + var(--travel) * 29deg)) rotateY(19deg)
+    rotateZ(9deg);
+}
+.poolBloom b {
+  position: absolute;
+  inset: 44%;
+  border-radius: 50%;
+  background: radial-gradient(#f6d881, #cc862f);
+  transform: translateZ(26px);
+  box-shadow: 0 0 25px 10px #ffd969;
+}
+.still.publication :is(.chapter, .item) {
+  grid-template-columns: 46% 46%;
+  gap: 8%;
+  padding: 4.8vw 9vw;
+  background: #e3e6d5;
+  --closing: perspective(1300px) rotateX(25deg) rotateZ(-9deg) scale(0.88);
+}
+.still.publication :is(.chapter, .item) > .pic {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  outline: 1px solid #72643c75;
+  outline-offset: 10px;
+}
+.still.publication :is(.chapter, .item) h1 {
+  font-style: italic;
+  font-weight: 450;
+  line-height: 0.93;
+}
+.still.publication :is(.fieldnote, .farewell, footer) {
+  background: #203e35;
+  color: #fff5dc;
+}
+.still.publication .farewell .btn {
+  background: #fff5dc;
+  color: #203e35;
+}
+.still .catalog img,
+.still #pause img {
+  border-radius: 100% 100% 0 0/60% 60% 0 0;
+}
+.still .request {
+  background: #e3e6d5;
+  border-radius: 0;
+}
+@media (max-width: 760px) {
+  .still .lotusPool .surface {
+    grid-template-columns: 100%;
+    gap: 6vw;
+    padding: 38px 7vw 58px;
+  }
+  .still .lotusPool .surface > div {
+    gap: 18px;
+    width: 100%;
+    max-width: none;
+  }
+  .still .lotusPool .surface h1 {
+    font-size: 15.5vw;
+  }
+  .poolBloom {
+    grid-column: 1;
+    grid-row: 2;
+    --radiusFlower: min(34vw, 20svh);
+    margin: auto;
+  }
+  .still.publication :is(.chapter, .item) {
+    grid-template-columns: 100%;
+    padding: 42px 8vw;
+    gap: 38px;
+  }
+  .still.publication :is(.chapter, .item) > .pic {
+    width: 78%;
+    margin: auto;
+  }
+}
+
+.still.publication:is([data-section="gallery"], [data-section="about"])
+  .chapter {
+  display: grid;
+  grid-template-columns: 100%;
+  position: relative;
+  justify-items: center;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 70svh;
+  background: #19302a;
+  color: #fff5dc;
+}
+.still.publication:is([data-section="gallery"], [data-section="about"])
+  .chapter
+  .stack {
+  text-align: center;
+  justify-items: center;
+  align-items: center;
+  max-width: 34ch;
+}
+.still.publication:is([data-section="gallery"], [data-section="about"])
+  .chapter
+  h1 {
+  text-align: center;
+  font-size: clamp(60px, 9vw, 184px);
+}
+.still.publication:is([data-section="gallery"], [data-section="about"])
+  .chapter
+  .pic {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.43;
+  --closing: perspective(1000px) translateZ(200px) rotateZ(7deg);
+}
+.still.publication:is([data-section="gallery"], [data-section="about"])
+  .chapter:after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 1px solid #fff5dc8c;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (max-width: 760px) {
+  .still.publication:is([data-section="gallery"], [data-section="about"])
+    .chapter:after {
+    inset: 6% 2%;
+  }
+}
+
+.still .botanical {
+  border-block: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+}
+.still .botanical h2,
+.still .ritualPace h2 {
+  text-wrap: balance;
+}
+.still .ritualPace p {
+  max-width: 42ch;
+  line-height: 1.6;
+}
+.still .botanical button,
+.still .ritualPace button {
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  .still .lotusPool .surface {
+    padding-inline: 24px;
+  }
+  .still .lotusPool .surface p {
+    max-width: 28ch;
+  }
+}
+
+.still .spaTiming {
+  padding-block: 4px;
+  border-block: 1px solid currentColor;
+}
+.spaTiming summary {
+  cursor: pointer;
+  padding-block: 12px;
+}
+.spaTiming ol {
+  padding: 0;
+  list-style: none;
+  margin: 0 0 12px;
+}
+.spaTiming li {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: baseline;
+  padding-block: 10px;
+  border-top: 1px solid #203e3538;
+  line-height: 1.4;
+}
+.spaTiming li b {
+  font-variant-numeric: tabular-nums;
+}

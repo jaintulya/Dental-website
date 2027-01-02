@@ -2,7 +2,7 @@ export const pages = {
   about: [
     "About",
     "We work through one example, change the numbers and ask you to explain the difference.",
-    "study2",
+    "scene-coaching",
   ],
   courses: [
     "Courses",

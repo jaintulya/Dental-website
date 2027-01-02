@@ -2,7 +2,7 @@ export const pages = {
   about: [
     "About",
     "A strip light shows the shape of a panel and where the reflection breaks.",
-    "motor3",
+    "scene-car-detailing",
   ],
   services: [
     "Services",

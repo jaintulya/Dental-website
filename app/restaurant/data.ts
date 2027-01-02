@@ -1,3 +1,5 @@
+import type { Guide } from "@/studio/site";
+
 export const entries = [
   {
     name: "Paneer tikka",
@@ -63,7 +65,7 @@ export const entries = [
 export const config = {
   id: "restaurant",
   theme: "supper",
-  mark: "The Restaurant",
+  mark: "Supper",
   action: "Table enquiry",
   hours: "Lunch 12–3 · Dinner 6–11",
   close: "Who’s joining you for dinner?",
@@ -75,30 +77,21 @@ export const config = {
     ["table3", "Fresh lime"],
     ["food2", "Mango kulfi"],
   ],
-  plans: [
-    ["Lunch", "Share small plates and a pot of rice.", "12–3 pm"],
-    ["Dinner", "Start with the grill and leave room for kulfi.", "6–11 pm"],
-    ["Group dining", "A shared menu for longer tables.", "By request"],
-  ],
-  stories: {
-    story:
-      "Our chef grates sweetcorn by hand each morning and saves the crisp edges of the first batch for the kitchen crew.",
-    menu: "Ask the kitchen about ingredients and shared preparation areas before ordering.",
-    signatures:
-      "Char on the outside, fresh herbs at the table and something cold to finish.",
-    gallery:
-      "Daylight falls across the arches at lunch. Lamps and low music take over at supper.",
-  },
-  packages: [],
   extras: [["Party size", ["2", "3", "4", "5", "6+"]]],
-  folder: "dishes",
-  spot: "House favourites",
   subject: "Service",
   options: ["Lunch · 12–3 pm", "Dinner · 6–11 pm", "Group dining · By request"],
   faq: [
     [
+      "What comes with the feast for two?",
+      "Share a plate of paneer tikka and a pot of garden biryani, then finish with a mango kulfi each. Drinks are separate.",
+    ],
+    [
+      "Can I check the ingredients?",
+      "Open a dish to see its ingredients. Please mention allergies before ordering as the kitchen uses shared equipment.",
+    ],
+    [
       "Are there plant-based dishes?",
-      "Look for the vegan filter in our digital menu.",
+      "Our corn bhajji, garden biryani and mint cooler are vegan. Use the vegan filter to find them on the menu.",
     ],
     [
       "Can we bring children?",
@@ -106,4 +99,4 @@ export const config = {
     ],
   ],
   date: true,
-};
+} satisfies Omit<Guide, "pages">;

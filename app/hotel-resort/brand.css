@@ -187,3 +187,160 @@
 .tide .prints button:last-child:nth-child(3n + 1) img {
   aspect-ratio: 2.8;
 }
+
+.tide .lagoon h1 {
+  margin-bottom: 1.4vw;
+  letter-spacing: -0.068em;
+}
+.tide .lagoon p {
+  font-size: clamp(17px, 1.5vw, 26px);
+  margin: 0 auto 24px;
+  text-shadow: 0 2px 8px #09282a;
+}
+.tide .lagoon > div:not(.row) {
+  max-width: 94%;
+  text-shadow: 0 3px 24px #042f3a99;
+}
+.tide .lagoon .btn {
+  text-shadow: none;
+}
+.tide .shoreMenu {
+  background: #cbe3db;
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  align-items: center;
+  gap: 7vw;
+}
+.shoreMenu h2 {
+  margin: 22px 0 3vw;
+  font-size: clamp(48px, 6.6vw, 130px);
+}
+.mealChoices button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font: clamp(21px, 2.05vw, 44px) Georgia;
+  border-top: 1px solid #033e4b70;
+  min-height: 66px;
+}
+.mealChoices button[aria-pressed="true"] {
+  color: #9c183d;
+  font-style: italic;
+}
+.mealChoices button[aria-pressed="true"]:before {
+  content: "→";
+  margin-right: 12px;
+}
+.mealChoices span {
+  font:
+    600 14px "DM Sans Variable",
+    sans-serif;
+  margin-left: auto;
+}
+.shoreMenu figure {
+  perspective: 1100px;
+}
+.shoreMenu .pic {
+  border-radius: 50% 50% 0 0;
+  aspect-ratio: 1.32;
+}
+.shoreMenu figcaption {
+  background: #fff9ec;
+  padding: clamp(22px, 3vw, 55px);
+}
+.shoreMenu h3 {
+  margin-bottom: 10px;
+  font-style: italic;
+  font-size: clamp(28px, 3.2vw, 56px);
+}
+.tide.publication .chapter {
+  grid-template-columns: 1fr;
+  padding: 0;
+  gap: 0;
+  isolation: isolate;
+  background: #032f3d;
+}
+.tide .chapter > .stack,
+.tide .chapter > .pic {
+  grid-area: 1/1;
+}
+.tide .chapter > .pic {
+  height: 100%;
+  opacity: 0.56;
+  z-index: -1;
+}
+.tide .chapter > .stack {
+  color: white;
+  padding: 6vw;
+  justify-items: center;
+  text-align: center;
+}
+.tide.publication .chapter .stack > * {
+  justify-self: center;
+  text-align: center;
+}
+.tide .item > .pic {
+  border-radius: 48% 48% 0 0;
+}
+.tide #Suites .pic {
+  border-radius: 50% 50% 4px 4px;
+  aspect-ratio: 1.1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shoreMenu figure img {
+    animation: shoreFlip 0.75s ease-out;
+  }
+  @keyframes shoreFlip {
+    from {
+      transform: rotateX(12deg) translateZ(-70px);
+      clip-path: inset(0 0 13%);
+    }
+  }
+}
+@media (max-width: 700px) {
+  .tide .shoreMenu {
+    grid-template-columns: 1fr;
+  }
+  .tide .lagoon p {
+    max-width: 28ch;
+    margin-block: 16px 24px;
+  }
+  .tide .lagoon small {
+    letter-spacing: 0.15em;
+  }
+
+  .tide .chapter > .stack {
+    padding-inline: 5vw;
+  }
+}
+
+.tide .roomDirectory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  background: #173e40;
+  color: #fff4da;
+}
+.roomDirectory h2 {
+  font-size: clamp(40px, 6vw, 96px);
+  font-style: italic;
+  margin-block: 0.26em;
+}
+.roomDirectory dd {
+  margin: 0;
+  text-align: right;
+}
+.roomDirectory dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  border-top: 1px solid #a6b4a8;
+  padding-block: 1em;
+}
+@media (max-width: 700px) {
+  .tide .roomDirectory {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,312 +1,594 @@
-.grain {
-  background: #faf7f0;
-  --pad: 8vw;
-  --accent: #5c201e;
-  --radius: 0;
-  color: #5c201e;
+/* Hallmark · Interior Studio · custom residential tour · full-bleed room, material table, project drawings
+   Critique: a single photograph should explain the space before the reader has to open a project. */
+.grain.publication {
+  --ink: #25251d;
+  --paper: #f7f5ef;
+  --ash: #e7e4db;
+  --pine: #30352a;
+  --cream: #fffdf5;
+  --bronze: #e7ac70;
+  --soft: #ffffff69;
+  --hair: #25251d44;
+  --veil: #120c06;
+  --glass: #1917117d;
+  --accent: var(--ink);
+  --on: var(--cream);
+  --radius: 1px;
+  --pad: max(5.2vw, calc((100% - 1500px) / 2));
+  --face: "DM Sans Variable", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: clamp(16px, 1.15vw, 20px);
+  letter-spacing: -0.017em;
 }
-.grain h1,
-.grain h2,
-.grain .logo,
-.grain footer {
-  font-family: "Cormorant Garamond Variable", Georgia, serif;
-  font-weight: 500;
-  line-height: 0.92;
+.grain main {
+  overflow: clip;
+}
+.grain :where(h1, h2, h3) {
+  min-width: 0;
+  overflow-wrap: break-word;
+  letter-spacing: -0.059em;
+  line-height: 1.02;
+  font-weight: 480;
+  text-wrap: balance;
+}
+.grain h2 {
+  font-size: clamp(40px, 4.7vw, 84px);
+}
+.grain h3 {
+  font-size: clamp(24px, 2.2vw, 40px);
+}
+.grain :where(p) {
+  line-height: 1.55;
+}
+.grain small {
+  letter-spacing: 0;
+  font-size: 14px;
 }
 .grain .brandHead {
-  border-bottom: 1px solid #60201144;
-}
-.grain .logo {
-  font-weight: 700;
-  font-size: clamp(23px, 2.6vw, 52px);
-}
-.journal {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  padding: 4vw 8vw;
-}
-.journal h1 {
-  font-size: 8vw;
-}
-.journal p {
-  text-align: right;
-  font-size: 15px;
-}
-.grain #Projects {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 0 8vw 9vw;
-  gap: 6vw;
-}
-.grain #Projects a {
-  width: 39%;
-  overflow: hidden;
-}
-.grain #Projects a:first-child {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
+  padding: clamp(20px, 1.8vw, 34px) var(--pad);
+  color: var(--cream);
+  background: none;
 }
-.grain #Projects a:first-child img {
-  height: 46vw;
+.grain .brandHead:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: var(--pad);
+  height: 1px;
+  background: var(--soft);
 }
-.grain #Projects a:last-child {
-  width: 53%;
-  margin-top: 10vw;
+.grain .brandHead .logo,
+.grain footer .logo {
+  font-size: clamp(23px, 1.95vw, 37px);
+  font-weight: 550;
+  gap: 0.44em;
+  white-space: nowrap;
 }
-.grain figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding-block: 12px;
-  font-size: 15px;
+.grain .brandHead .sigil,
+.grain footer .logo:before {
+  content: "";
+  display: block;
+  width: 1.36em;
+  height: 1.26em;
+  mask: url(/interior-design/icon.svg) center/contain no-repeat;
+  background: currentColor !important;
 }
-.grain figure img {
-  transition: clip-path 0.5s;
-  clip-path: inset(0);
+.grain .brandHead nav {
+  gap: clamp(26px, 3vw, 60px);
+  font-size: clamp(15px, 1.1vw, 19px);
+  font-weight: 480;
 }
-.grain a:hover img {
-  clip-path: inset(2%);
+.grain .btn,
+.grain .outline {
+  font-weight: 550;
+  letter-spacing: -0.02em;
 }
-.grain #Process,
-.grain #Materials {
-  background: #efe6d7;
+.grain .brandHead > .btn {
+  border: 1px solid var(--soft);
+  color: inherit;
+  background: var(--glass);
+  border-radius: 40px;
+  gap: 18px;
 }
-.grain footer {
-  background: #5c201e;
-  color: white;
-  font-size: 4vw;
+.grain .brandHead > .btn:after {
+  content: "↗";
+  font-size: 1.18em;
+  line-height: 1;
 }
-.study {
-  max-width: 900px;
+.grain
+  :where(.brandHead, .roomTour, .atelier, .farewell, footer, .nextRoom)
+  :focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--ink);
 }
-.model .outline {
-  margin-top: 10px;
-}
-.grain #Study p {
-  font-size: 19px;
-}
-@media (max-width: 700px) {
-  .grain {
-    --pad: 5vw;
-  }
-  .journal {
-    display: grid;
-    padding: 40px 5vw 20px;
-    gap: 20px;
-  }
-  .journal p {
-    text-align: left;
-  }
-  .journal h1 {
-    font-size: 17vw;
-  }
-  .grain #Projects {
-    padding: 0 5vw 40px;
-  }
-  .grain #Projects a,
-  .grain #Projects a:last-child {
-    width: 100%;
-    margin: 0;
-  }
-  .grain #Projects a:first-child img {
-    height: 83vw;
-  }
-  .grain figcaption {
-    font-size: 13px;
-  }
-  .grain footer {
-    font-size: 24px;
-  }
-}
-.roomReveal {
+.grain .roomTour,
+.grain .interiorChapter {
+  background: var(--veil);
+  color: var(--cream);
+  isolation: isolate;
   position: relative;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: max(690px, 100svh);
+  padding: 125px var(--pad) 155px;
 }
-.roomReveal img {
-  aspect-ratio: 1.9;
-}
-.roomReveal > div,
-.roomReveal svg {
+.grain .roomDoors,
+.grain .roomDoors > span,
+.grain .roomStill,
+.grain .roomStill > .pic,
+.grain .interiorChapter > .pic,
+.grain .roomTour:before,
+.grain .interiorChapter:before {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  background: #e7ddcd;
 }
-.roomReveal span {
+.grain .roomDoors,
+.grain .interiorChapter > .pic {
+  z-index: -2;
+  overflow: clip;
+}
+.grain .roomStill > .pic,
+.grain .interiorChapter > .pic {
+  object-position: 60% 50%;
+}
+.grain .roomDoors > span {
+  transform-origin: 69% 54%;
+  transform: scale(calc(1 + var(--travel) * 0.15));
+}
+.grain .roomStill {
+  opacity: 1;
+}
+.grain .roomStill[aria-hidden="true"] {
+  opacity: 0;
+}
+.grain .roomTour:before,
+.grain .interiorChapter:before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0f0b0680, #0f0b064d 38%, transparent 58%),
+    linear-gradient(#0c090796, transparent 24%, transparent 60%, #100b06db);
+}
+.grain .coverText {
+  position: relative;
+  margin-top: 1vw;
+}
+.grain .coverText h1,
+.grain .interiorChapter h1 {
+  font-size: clamp(76px, min(8.05vw, 14svh), 154px);
+  line-height: 1.015;
+  letter-spacing: -0.068em;
+  font-weight: 440;
+  margin-left: -0.055em;
+  text-wrap: initial;
+}
+.grain .coverText p,
+.grain .interiorChapter p {
+  text-wrap: balance;
+  max-width: 32ch;
+  font-size: clamp(18px, 1.36vw, 24px);
+  margin: clamp(20px, 2vw, 38px) 0 0;
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+}
+.grain .coverText .btn {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 60px;
+  gap: 26px;
+  padding: 16px 23px;
+  margin-top: clamp(24px, 2vw, 42px);
+  font-size: 16px;
+}
+.grain .tourControls {
+  position: absolute;
+  inset: auto var(--pad) max(78px, 8.6svh);
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.1vw, 42px);
+}
+.grain .tourStepper,
+.grain .frameCount,
+.grain .tourControls a,
+.grain .tourIndex,
+.grain .studioLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.grain .tourStepper button,
+.grain .roomPoint button {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--soft);
+  background: var(--glass);
+  color: var(--cream);
+}
+.grain .tourStepper svg {
+  stroke-width: 1.45;
+}
+.grain .frameCount {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.grain .frameCount i {
+  width: clamp(80px, 8vw, 152px);
+  height: 2px;
+  background: var(--soft);
+}
+.grain .frameCount b {
+  display: block;
+  height: 100%;
+  width: 33.333%;
+  background: var(--cream);
+}
+.grain .tourControls a {
+  min-height: 44px;
+  font-size: clamp(16px, 1.35vw, 24px);
+  letter-spacing: -0.03em;
+}
+.grain .tourIndex {
+  margin-left: auto;
+  gap: 7px;
+}
+.grain .tourIndex button {
+  width: clamp(85px, 7.5vw, 142px);
+  aspect-ratio: 1.56;
+  padding: 3px;
+  border: 1px solid transparent;
+}
+.grain .tourIndex button[aria-pressed="true"] {
+  border-color: var(--cream);
+}
+.grain .tourIndex .pic {
+  height: 100%;
+  object-position: 72% 50%;
+}
+
+.grain .pointFrame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: size;
+}
+.grain .pointPhoto {
+  position: absolute;
+  left: 60%;
+  top: 50%;
+  width: max(100%, 177.7cqh);
+  height: max(100%, 56.28cqw);
+  translate: -60% -50%;
+  transform-origin: 69% 54%;
+  transform: scale(calc(1 + var(--travel) * 0.15));
+}
+.grain .pointFrame button {
+  pointer-events: auto;
+}
+.grain .roomPoint {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%) scale(calc(1 / (1 + var(--travel) * 0.15)));
+  z-index: 1;
+}
+.grain .roomPoint button {
+  width: 44px;
+  backdrop-filter: blur(8px);
+  border-color: var(--cream);
+  box-shadow: 0 0 0 7px #ffffff30;
+}
+.grain .roomPoint button[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+.grain .roomPoint aside {
+  position: absolute;
+  width: 245px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(100% + 14px);
+  padding: 19px 21px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 15px 40px #0002;
+}
+.grain .roomPoint aside p {
+  font-size: 15px;
+  margin-top: 6px;
+}
+.grain .tourControls a:hover,
+.grain .studioLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.grain .brandHead > .btn:hover,
+.grain .roomPoint button:hover,
+.grain .tourStepper button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.grain .coverText .btn:hover {
+  background: var(--bronze);
+}
+.grain .interiorChapter {
+  min-height: clamp(450px, 70svh, 860px);
+  align-items: flex-end;
+  padding-block: 156px 6vw;
+}
+.grain .interiorChapter h1 {
+  max-width: 9ch;
+  text-wrap: balance;
+  font-size: clamp(68px, 7.6vw, 142px);
+}
+.grain .interiorChapter p {
+  margin-top: 19px;
+}
+.grain .editionTitle,
+.grain .folioGrid a > div,
+.grain .nextRoom {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.grain .editionTitle {
+  justify-content: space-between;
+  margin-bottom: clamp(28px, 3.6vw, 68px);
+}
+.grain .editionTitle p {
+  max-width: 34ch;
+}
+.grain .studioLink {
+  font-weight: 550;
+  min-height: 44px;
+  border-bottom: 1px solid;
+  justify-self: start;
+}
+.grain .studioLink svg {
+  width: 19px;
+  stroke-width: 1.7;
+}
+.grain .studioLink:hover {
+  text-decoration: none;
+  opacity: 0.74;
+}
+.grain .folioGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 4vw 5vw;
+}
+.grain .folioGrid a {
+  display: block;
+  align-self: start;
+}
+.grain .folioGrid a:first-child {
+  grid-row: span 2;
+  position: sticky;
+  top: 5vw;
+}
+.grain .folioGrid figure {
+  overflow: clip;
+  background: var(--ash);
+}
+.grain .folioGrid .pic {
+  aspect-ratio: 1.74;
+  object-position: 79% 50%;
+}
+.grain .folioGrid a:first-child .pic {
+  aspect-ratio: 1.03;
+}
+.grain .folioGrid a:only-child {
+  grid-column: 1/-1;
+  position: relative;
+  top: 0;
+}
+.grain .folioGrid a:only-child .pic {
+  aspect-ratio: 2.32;
+}
+.grain .folioGrid a > div {
+  margin: 20px 0 9px;
+}
+.grain .folioGrid span {
+  margin-left: auto;
+  font-size: 16px;
+}
+.grain .folioGrid p {
+  opacity: 0.82;
+}
+.grain .studioFees > div:not(.editionTitle) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.65fr) auto;
+  gap: 4%;
+  align-items: center;
+  border-top: 1px solid var(--hair);
+  padding: 30px 0;
+}
+.grain .studioFees strong {
+  font-weight: 540;
+}
+.grain .studioFees .btn {
+  background: none;
+  color: var(--ink);
+  border: 1px solid var(--hair);
+}
+.grain .studioFees .btn:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+.grain .atelier,
+.grain .sampleBoard,
+.grain .roomBrief,
+.grain .studioStory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 7vw;
+}
+.grain .atelier {
+  background: var(--pine);
+  color: var(--cream);
+}
+.grain .atelier figure {
+  overflow: hidden;
+}
+.grain .atelier .pic {
+  aspect-ratio: 1.2;
+  object-position: 50% 53%;
+}
+.grain .atelier h2 {
+  max-width: 11ch;
+}
+.grain .phaseStrip {
+  margin: 2vw 0;
+  display: flex;
+  border-bottom: 1px solid var(--soft);
+  gap: 7%;
+}
+.grain .phaseStrip button {
+  font-size: 17px;
+  min-height: 50px;
+  border-bottom: 3px solid transparent;
+}
+.grain .phaseStrip button[aria-pressed="true"] {
+  color: var(--bronze);
+  border-color: currentColor;
+}
+.grain .atelier p,
+.grain .studioStory p,
+.grain .roomBrief p {
+  margin: 16px 0 22px;
+  max-width: 48ch;
+}
+.grain .atelier .studioLink {
+  margin-top: 10px;
+}
+.grain .roomBrief h2 {
+  font-size: clamp(36px, 3.8vw, 76px);
+  margin-top: 30px;
+}
+.grain :is(.drawingDesk, .sampleBoard, .questions, .samplesGallery) {
+  background: var(--ash);
+}
+.grain .samplesGallery h2 {
+  margin-bottom: 3vw;
+}
+.grain .samplesGallery .prints {
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+}
+.grain .nextRoom {
+  background: var(--pine);
+  color: var(--paper);
+  padding-block: 3vw;
+}
+.grain .nextRoom strong {
+  margin-left: auto;
+  font-size: clamp(22px, 3vw, 60px);
+  font-weight: 480;
+  letter-spacing: -0.05em;
+}
+.grain .roomReveal {
+  aspect-ratio: 2.15;
+  position: relative;
+  overflow: clip;
+}
+.grain .roomReveal .pic,
+.grain .roomReveal > div,
+.grain .roomReveal input {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-position: 76% center;
+}
+.grain .roomReveal > div {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  background: var(--paper);
+}
+.grain .roomReveal > div img {
+  filter: url(#atelier-lines);
+}
+.grain .roomReveal > span {
   position: absolute;
   top: 0;
+  left: var(--split);
+  background: var(--paper);
+  width: 2px;
   height: 100%;
-  border-right: 3px solid white;
-}
-.grain input[type="range"] {
-  accent-color: #5c201e;
-  display: block;
-  width: 100%;
-  min-height: 44px;
-}
-
-.grain {
-  --pad: 5vw;
-}
-.grain .journal {
-  padding: 4vw 5vw;
+  display: grid;
   align-items: center;
+  justify-content: center;
 }
-.grain .journal h1 {
-  font-size: 9vw;
-  line-height: 0.8;
+.grain .roomReveal svg {
+  max-width: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  background: var(--paper);
+  padding: 12px;
 }
-.journal h1 br {
-  display: none;
+.grain .roomReveal input {
+  cursor: ew-resize;
+  margin: 0;
+  opacity: 0;
+  touch-action: pan-y;
 }
-.journal h1 i {
-  margin-left: 0.18em;
+.grain .roomReveal:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
 }
-.grain #Projects {
-  padding-inline: 5vw;
-  gap: 4vw;
+.grain .roomStudy .model > div:first-child {
+  background: var(--ash);
+  padding: 5%;
 }
-.grain #Projects a {
-  position: relative;
+.grain .roomStudy h2 {
+  max-width: 10ch;
 }
-.grain #Projects a span {
-  display: block;
-  padding: 16px 0;
-  border-bottom: 1px solid;
-  font-size: clamp(18px, 2vw, 38px);
+.grain .roomStudy p {
+  max-width: 40ch;
 }
-.grain #Projects a img {
-  transition: scale 0.8s;
-  transform-origin: bottom;
-  position: relative;
-  z-index: 0;
+.grain.publication :is(.farewell, footer, .disclosure) {
+  background: var(--ink);
+  color: var(--cream);
 }
-.grain #Projects a:hover img {
-  scale: 1.05;
+.grain .farewell .btn {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 40px;
 }
-.grain #Projects a:first-child img {
-  height: 42vw;
+.grain .farewell h2 {
+  font-size: clamp(36px, 4.4vw, 76px);
 }
-.grain .brandHead .btn {
-  background: transparent;
-  color: inherit;
-  border-bottom: 1px solid;
-  padding-inline: 0;
+.grain .farewell small,
+.grain .correspondence small {
+  font-size: 15px;
+  text-transform: lowercase;
+  letter-spacing: 0;
+  font-weight: 450;
 }
-.grain .notes {
-  background: #5c201e;
-  color: #faf7f0;
+.grain .farewell small {
+  color: var(--bronze);
 }
-.grain .feature {
-  padding-block: 4vw;
+.grain.publication footer {
+  border-block: 1px solid var(--soft);
 }
-.grain .feature h2 {
-  font-style: italic;
+.grain .disclosure {
+  padding: 24px var(--pad) 84px;
+  text-align: left;
 }
-.grain .questions h2 {
-  font-size: 5vw;
+.grain .request {
+  --radius: 0;
 }
-.grain .brandHead nav a {
-  font-weight: 400;
-}
-.grain .fieldnote {
-  border-block: 1px solid;
-}
-@media (max-width: 700px) {
-  .grain .journal {
-    padding: 30px 5vw;
-  }
-  .journal h1 br {
-    display: block;
-  }
-  .grain .journal h1 {
-    font-size: 15vw;
-  }
-  .grain .journal p {
-    font-size: 12px;
-    max-width: 13ch;
-  }
-  .grain #Projects a:first-child img {
-    height: 86vw;
-  }
-  .grain .questions h2 {
-    font-size: 11vw;
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .grain #Projects a:first-child img {
-      animation: roomCrop linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 55%;
-    }
-    @keyframes roomCrop {
-      from {
-        clip-path: inset(0 22%);
-      }
-      to {
-        clip-path: inset(0);
-      }
-    }
-  }
-}
-
-.grain .journal {
-  flex-wrap: wrap;
-  row-gap: 18px;
-}
-.grain .journal h1 {
-  max-width: 100%;
-}
-.grain .journal p {
-  margin-left: auto;
-}
-.grain .journal i {
-  display: inline-block;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .grain[data-section="home"] #Projects a:first-child {
-      view-timeline: --room block;
-      overflow: clip;
-    }
-    .grain[data-section="home"] #Projects a:first-child img {
-      animation: openRoom linear both;
-      animation-timeline: --room;
-      animation-range: entry 0% exit 95%;
-      transform-origin: center;
-    }
-    @keyframes openRoom {
-      from {
-        clip-path: inset(0 18%);
-        transform: perspective(1300px) rotateX(12deg) scale(0.99);
-      }
-      36% {
-        clip-path: inset(0);
-        transform: perspective(1300px) rotateX(0deg) scale(1);
-      }
-      to {
-        clip-path: inset(0 0 5%);
-        transform: scale(1.14) translateY(3%);
-      }
-    }
-    .grain #Projects a:not(:first-child) {
-      animation: staggerRooms linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 58%;
-    }
-    @keyframes staggerRooms {
-      from {
-        translate: 0 6vw;
-        scale: 0.91;
-      }
-    }
-  }
-}
-.grain #Projects a span {
-  position: relative;
-  background: #faf7f0;
+.grain .correspondence .request {
+  background: var(--ash);
 }

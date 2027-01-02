@@ -360,3 +360,41 @@
     min-width: 32px;
   }
 }
+
+.mint .visitSlip {
+  background: #c5ccf5;
+  color: #142747;
+}
+.mint .visitSlip > div:last-child {
+  perspective: 960px;
+}
+.mint .visitSlip article {
+  background: #fffdf8;
+  box-shadow:
+    6px 8px #142747,
+    12px 15px #f17861;
+  padding: clamp(22px, 3.4vw, 60px);
+  transform: rotate(-2deg);
+  margin: 6px 16px 20px 5px;
+}
+.mint .visitSlip article small {
+  display: block;
+  border-bottom: 1px solid #142747;
+  padding-bottom: 1em;
+}
+.mint .visitSlip article h3 {
+  margin: 0.8em 0 0.5em;
+  font-size: clamp(26px, 2.5vw, 44px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mint .visitSlip article {
+    animation: dentalTurn 0.44s ease-out;
+    transform-origin: 50% 0;
+  }
+  @keyframes dentalTurn {
+    from {
+      transform: rotateX(-46deg);
+      opacity: 0.6;
+    }
+  }
+}

@@ -21,7 +21,7 @@ const steps = [
   ["gym", "Tue", "Sled sprint"],
   ["salon", "Curly", "Dry sculpting"],
   ["restaurant", "Rice", "saffron"],
-  ["real-estate", "2 beds", "2 matches"],
+  ["real-estate", "2 beds", "2 homes"],
   ["interior-design", "Cane", "Open weave"],
   ["hotel-resort", "Sunset", "18:00"],
   ["coaching", "5", "Exactly"],

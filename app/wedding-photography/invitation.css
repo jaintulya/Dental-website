@@ -1,0 +1,274 @@
+.film.publication {
+  container: wedding / inline-size;
+  --paper: #fff6e9;
+  --wine: #68162a;
+  --accent: #811932;
+  --on: var(--paper);
+  --face: "Fraunces Variable", Georgia, serif;
+  background: var(--paper);
+  color: var(--wine);
+  font-size: clamp(17px, 1.22cqw, 22px);
+}
+.film.publication .brandHead {
+  background: var(--paper);
+  color: var(--wine);
+  border-bottom: 1px solid #68162a38;
+  padding: 16px 4cqw;
+  min-height: 82px;
+}
+.film.publication .logo {
+  font: italic 475 clamp(24px, 2.12cqw, 48px)/1 var(--face);
+  letter-spacing: -0.032em;
+  white-space: nowrap;
+}
+.film.publication .logo .sigil {
+  display: none;
+}
+.film.publication .brandHead nav {
+  font-size: clamp(14px, 1.08cqw, 22px);
+  gap: 2cqw;
+}
+.film.publication .brandHead nav.shown {
+  background: var(--wine);
+  color: var(--paper);
+}
+.film.publication .btn {
+  font-weight: 500;
+  font-size: 16px;
+  border-radius: 0;
+  gap: 22px;
+  padding: 15px 32px;
+  transition:
+    background 0.24s,
+    color 0.24s;
+}
+.film.publication .btn:hover {
+  background: #480919;
+  color: white;
+}
+.film.publication .brandHead .btn {
+  padding: 12px 26px;
+}
+.film.publication .brandHead .btn:after {
+  content: "↗";
+  font-size: 18px;
+}
+.film[data-section="home"] main small {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.film[data-section="home"] main h2 {
+  font: italic 385 clamp(42px, 5.1cqw, 112px)/1 var(--face);
+  letter-spacing: -0.032em;
+}
+.film .rollSteps,
+.film .rollSteps a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+}
+.film .rollSteps button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+}
+.film .rollSteps button:hover {
+  background: var(--paper);
+  color: var(--wine);
+}
+.film .printShow,
+.film.publication :is(.farewell, footer) {
+  background: var(--wine);
+  color: var(--paper);
+}
+.film .printShow {
+  text-align: center;
+  padding: clamp(52px, 5cqw, 106px) 0;
+}
+.film .printShow h2 {
+  margin-top: 14px;
+}
+.film .albumWheel {
+  --orbit: 52cqw;
+  --width: calc(var(--orbit) * 0.51);
+  --height: calc(var(--orbit) * 0.43);
+  position: relative;
+  perspective: calc(var(--orbit) * 1.42);
+  height: calc(var(--orbit) * 0.55);
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  outline-offset: -6px;
+}
+.film .albumWheel:active {
+  cursor: grabbing;
+}
+.film .printRotor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.film .printRotor figure {
+  position: absolute;
+  backface-visibility: hidden;
+  width: var(--width);
+  height: var(--height);
+  left: calc(var(--width) * -0.5);
+  top: calc(var(--height) * -0.5);
+  background: var(--paper);
+  padding: clamp(4px, 0.48cqw, 10px);
+}
+.film .printRotor img {
+  height: 100%;
+}
+.film .rollSteps {
+  justify-content: center;
+  gap: 3cqw;
+}
+.film .rollSteps a {
+  justify-content: center;
+  min-width: 220px;
+}
+.film .feature p,
+.film .rateLine p {
+  line-height: 1.6;
+}
+.film[data-section="home"] .feature .pic {
+  aspect-ratio: 1.42;
+}
+.film[data-section="home"] .passage {
+  background: var(--wine);
+}
+.film[data-section="home"] .passage h2 {
+  font-size: 7.5cqw;
+}
+.film .vowsRates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7cqw;
+  align-items: center;
+  background: #f6e4d7;
+}
+.film .vowsRates figure {
+  overflow: hidden;
+}
+.film .vowsRates figcaption {
+  margin-top: 18px;
+  font-size: 16px;
+  max-width: 50ch;
+}
+.film .vowsRates .pic {
+  aspect-ratio: 1.24;
+}
+.film .rateLine {
+  border-top: 1px solid #68162a55;
+}
+.film .rateLine button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 16px;
+  min-height: 64px;
+  font-weight: 550;
+}
+.film .rateLine b {
+  margin-left: auto;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.film .rateLine span {
+  font-size: 24px;
+}
+.film .rateLine p {
+  margin: 0 0 20px;
+  font-size: 16px;
+  max-width: 40ch;
+}
+.film.publication .farewell .btn {
+  background: var(--paper);
+  color: var(--wine);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film .printRotor[data-moving="false"] {
+    transition: transform 0.7s cubic-bezier(0.22, 0.7, 0.22, 1);
+  }
+  .film .vowsRates img {
+    animation: wsEnter 1.15s ease-out;
+  }
+  @keyframes wsEnter {
+    from {
+      transform: scale(1.06);
+    }
+  }
+}
+@container wedding (max-width: 1040px) {
+  .film .vowsRates {
+    gap: 4cqw;
+  }
+}
+@container wedding (max-width: 760px) {
+  .film.publication .brandHead {
+    padding: 12px 4cqw;
+    min-height: 67px;
+  }
+  .film.publication .brandHead .logo {
+    font-size: clamp(19px, 5.8cqw, 31px);
+  }
+  .film.publication .brandHead .btn {
+    min-height: 42px;
+    font-size: 14px;
+    gap: 6px;
+    padding: 10px 15px;
+  }
+  .film .vowsRates {
+    grid-template-columns: 100%;
+  }
+  .film[data-section="home"] main small {
+    letter-spacing: 0.09em;
+  }
+  .film .albumWheel {
+    --orbit: 145cqw;
+    --height: calc(var(--orbit) * 0.48);
+  }
+  .film .rollSteps {
+    gap: 8px;
+  }
+  .film .rollSteps a {
+    gap: 8px;
+    min-width: 54cqw;
+    font-size: 16px;
+  }
+  .film .rollSteps button {
+    height: 44px;
+    width: 44px;
+  }
+  .film[data-section="home"] .passage h2 {
+    font-size: 10cqw;
+  }
+
+  .film .vowsRates {
+    gap: 40px;
+  }
+  .film .rateLine button {
+    font-size: 16px;
+    gap: 8px;
+  }
+}
+@container wedding (max-width: 380px) {
+  .film.publication .brandHead .btn:after {
+    display: none;
+  }
+  .film .rollSteps a {
+    font-size: 15px;
+  }
+}

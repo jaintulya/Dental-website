@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages -- responsive artwork and document-specific static CSP */
 import { Pic } from "@/studio/ui";
 import fallback from "./fallback.json";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import {
   Dumbbell,
   PersonStanding,
@@ -54,7 +54,7 @@ export const programs = [
     coach: "Movement coach",
   },
 ];
-export function Plate() {
+export function Plate({ pick }: { pick?: React.Ref<(index: number) => void> }) {
   const [turn, setTurn] = useState(0);
   const track = useRef<HTMLElement>(null);
   const active = ((turn % 3) + 3) % 3,
@@ -95,8 +95,15 @@ export function Plate() {
         behavior: "instant",
       });
   }
+  useImperativeHandle(pick, () => (index) => {
+    const root = track.current!;
+    root.focus({ preventScroll: true });
+    root.scrollIntoView({ behavior: "instant" });
+    choose(index);
+  });
   return (
     <section
+      tabIndex={-1}
       ref={track}
       id="programs"
       className="programTrack"
@@ -203,7 +210,27 @@ export function Plate() {
     </section>
   );
 }
+const covers = [
+  [
+    "Built by",
+    "Effort.",
+    "A training space for people who show up, train hard and get stronger.",
+  ],
+  [
+    "Hold the",
+    "Pace.",
+    "Rope intervals and sled sprints with just enough time to catch your breath.",
+  ],
+  [
+    "Move",
+    "Freely.",
+    "Work through stiff shoulders and tight hips with a coach at your side.",
+  ],
+];
 export function Club() {
+  const [group, set] = useState(0);
+  const pick = useRef<((index: number) => void) | null>(null);
+  const [top, bottom, desc] = covers[group];
   return (
     <>
       <section className="clubCover">
@@ -216,19 +243,42 @@ export function Club() {
           sizes="(max-width:700px) 170vw, 100vw"
           alt="Athlete gripping a loaded barbell on the lifting platform"
         />
+        {group !== 0 && (
+          <div className="gymSwap" key={group}>
+            <Pic
+              src={group === 1 ? "sport1" : "sport2"}
+              alt={group === 1 ? "Battle ropes" : "Warm-up area"}
+            />
+          </div>
+        )}
         <div className="clubType">
-          <small>
-            Strength <i>/</i> Conditioning <i>/</i> Mobility
+          <small role="group" aria-label="Preview training">
+            {programs.map(({ name }, i) => (
+              <button
+                key={name}
+                aria-pressed={group === i}
+                aria-label={"Preview " + name + " training"}
+                onClick={() => set(i)}
+              >
+                {name}
+              </button>
+            ))}
           </small>
-          <h1>
-            <span>Built by</span> <span>Effort.</span>
+          <h1 key={group}>
+            <span>{top}</span> <span>{bottom}</span>
           </h1>
-          <p>
-            A training space for people who show up, train hard and get
-            stronger.
-          </p>
+          <p aria-live="polite">{desc}</p>
           <div className="row">
-            <a className="btn" href="#programs">
+            <a
+              className="btn"
+              href="#programs"
+              onClick={(e) => {
+                if (pick.current && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                  e.preventDefault();
+                  pick.current(group);
+                }
+              }}
+            >
               Find your class ↗
             </a>
             <a href="/gym/facilities">
@@ -238,7 +288,7 @@ export function Club() {
           </div>
         </div>
       </section>
-      <Plate />
+      <Plate pick={pick} />
     </>
   );
 }

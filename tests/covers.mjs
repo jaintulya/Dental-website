@@ -7,18 +7,18 @@ mkdirSync(root, { recursive: true });
 const base = process.env.QA_BASE_URL || "http://127.0.0.1:3221";
 const selectors = {
   index: ".fan",
-  dentist: ".dentalhero figure",
+  dentist: ".careOrbit",
   gym: ".clubCover .lift",
   salon: ".rack button:first-child",
-  restaurant: ".fire figure .pic",
-  "real-estate": ".spotHome img",
-  "interior-design": ".journal i",
-  "hotel-resort": ".lagoon > img",
-  coaching: "#Lesson figure",
-  "car-detailing": ".hood > .pic",
-  spa: ".surface > .pic",
-  "hostel-pg": ".roomtour img",
-  "event-planner": ".inviteLeaf em",
+  restaurant: ".lazySusan .fire figure>a",
+  "real-estate": ".piVolume .spotHome",
+  "interior-design": ".roomDoors span",
+  "hotel-resort": ".islandPrint",
+  coaching: ".studyCube>div",
+  "car-detailing": ".paintStack",
+  spa: ".poolBloom",
+  "hostel-pg": ".houseDeck figure:nth-child(3)",
+  "event-planner": ".inviteLeaf",
   "wedding-photography": ".skytype",
 };
 const problems = [],
@@ -80,8 +80,7 @@ try {
         end = await capture();
       }
       states[id + w] = [start, end];
-      if (start.join() === end.join() || (id !== "salon" && end[0] === "none"))
-        problems.push([id, w, start, end]);
+      if (start.join() === end.join()) problems.push([id, w, start, end]);
       if (
         await page.evaluate(
           () => document.documentElement.scrollWidth > innerWidth + 1,

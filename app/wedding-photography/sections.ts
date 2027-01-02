@@ -2,7 +2,7 @@ export const pages = {
   about: [
     "Studio",
     "We photograph what happens in between the planned pictures.",
-    "two2",
+    "scene-wedding-photography",
   ],
   portfolio: [
     "Portfolio",
@@ -31,7 +31,7 @@ export const pages = {
   ],
   contact: [
     "Enquire",
-    "Prepare a sample message with the details that matter to you.",
+    "Tell us the occasion, date and coverage you have in mind. Preview a fictional enquiry.",
     "vow1",
   ],
 } satisfies Record<string, [string, string, string]>;

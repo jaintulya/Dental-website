@@ -1,27 +1,23 @@
 export const pages = {
-  story: [
-    "Our story",
-    "It started with a cast iron pan, a hot fire and a long table.",
-    "food3",
-  ],
   menu: [
-    "Digital menu",
-    "Follow the smoke from small plates to the clay oven.",
-    "food3",
+    "Our menu",
+    "From the first squeeze of lime to the last spoonful of mango.",
+    "food0",
   ],
   signatures: [
-    "Signatures",
-    "Three plates tell the story of our kitchen.",
-    "table2",
+    "The feast",
+    "Paneer tikka, a pot of garden biryani and a mango kulfi each.",
+    "feast",
   ],
-  gallery: [
-    "Dining gallery",
-    "Take a seat by the window or settle into the back booth.",
-    "table0",
+  story: [
+    "Our kitchen",
+    "A cast iron pan, a hot fire and a long table.",
+    "food3",
   ],
+  gallery: ["Gallery", "Through the arches and into the kitchen.", "table0"],
   contact: [
     "Table enquiry",
-    "Prepare a sample message with the details that matter to you.",
+    "Choose a meal and a party size to preview a sample message. No reservation is made.",
     "table0",
   ],
 } satisfies Record<string, [string, string, string]>;

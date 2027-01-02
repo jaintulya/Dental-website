@@ -1,8 +1,8 @@
 export const pages = {
   studio: [
     "Studio",
-    "We draw a room around the way it is used, from the breakfast rush to a quiet evening.",
-    "room1",
+    "We design homes around the people who live in them.",
+    "scene-interior-design",
   ],
   projects: [
     "Projects",
@@ -21,7 +21,7 @@ export const pages = {
   ],
   contact: [
     "Consultation",
-    "Prepare a sample message with the details that matter to you.",
+    "Tell us about your room and the pieces you want to keep.",
     "room0",
   ],
 } satisfies Record<string, [string, string, string]>;

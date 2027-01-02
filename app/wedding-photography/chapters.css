@@ -1,0 +1,692 @@
+.film.publication:not([data-section="home"]) main {
+  --pad: 6cqw;
+}
+.film.publication:not([data-section="home"]) main h1 {
+  font: 380 clamp(58px, 7.5cqw, 164px)/0.99 var(--face);
+  letter-spacing: -0.046em;
+  word-spacing: 0.04em;
+  font-variation-settings: "opsz" 74;
+}
+.film.publication:not([data-section="home"]) main h2 {
+  font: italic 370 clamp(42px, 5.2cqw, 110px)/1.04 var(--face);
+  letter-spacing: -0.036em;
+}
+.film.publication:not([data-section="home"]) main small {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.film :is(.wsStudio, .serviceEdit, .letterHead, .wsTimeline) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7cqw;
+}
+.wsStudio,
+.serviceEdit,
+.indexHead {
+  padding: 5cqw 6cqw;
+}
+.wsStudio figure {
+  position: relative;
+  padding: 0 12% 12% 0;
+}
+.wsStudio figure img:first-child {
+  aspect-ratio: 0.84;
+  object-position: 25% center;
+  border-radius: 48% 48% 0 0 / 36% 36% 0 0;
+}
+.wsStudio figure img + img {
+  position: absolute;
+  bottom: 3%;
+  right: 0;
+  width: 48%;
+  aspect-ratio: 0.95;
+  border: 9px solid #fffcf3;
+  transform: rotate(6deg);
+  box-shadow: 0 8px 35px #3119053a;
+}
+.film
+  :is(
+    .serviceEdit,
+    .wsStudio,
+    .screenHead,
+    .letterHead,
+    .collectionHead,
+    .indexHead
+  )
+  h1 {
+  margin: 0.23em 0 0.32em;
+}
+.wsStudio p,
+.letterHead p,
+.screenHead p,
+.indexHead p {
+  font-size: clamp(17px, 1.36cqw, 27px);
+  max-width: 40ch;
+  line-height: 1.55;
+}
+.wsStudio .lineLink,
+.serviceEdit .lineLink {
+  margin-top: 24px;
+  gap: 12px;
+}
+.film .indexHead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 4cqw;
+  border-bottom: 1px solid #68162a55;
+}
+.film .indexHead h1 {
+  margin-bottom: 0;
+}
+.film .indexHead p {
+  max-width: 27ch;
+}
+.film .wsPortfolio.wrap {
+  padding-top: 3cqw;
+}
+.film.publication[data-section="portfolio"] .wsPortfolio h2 {
+  font:
+    500 17px/1.4 "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: normal;
+}
+.film .taglist {
+  gap: 8px 20px;
+  margin-bottom: 3cqw;
+}
+.film .taglist button {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0 2px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.film .taglist button[aria-pressed="true"] {
+  color: var(--wine);
+  border-bottom-color: currentColor;
+  background: none;
+  font-weight: 750;
+}
+.film :is(.wsPortfolio, .wsStoryGallery) .prints {
+  gap: 4cqw;
+  align-items: start;
+}
+.film .prints button span {
+  font-size: 15px;
+  color: inherit;
+  text-align: left;
+  padding: 14px 0 0;
+}
+.film .wsPortfolio .prints button:only-child .pic {
+  aspect-ratio: 1.7;
+  max-height: 72svh;
+}
+.film .wsPortfolio .prints button:nth-child(3n) {
+  margin-top: 4cqw;
+}
+.film .screenHead {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: clamp(430px, 68svh, 950px);
+  background: #351415;
+  color: var(--paper);
+  padding: 5cqw 6cqw;
+  overflow: hidden;
+}
+.screenHead .pic,
+.screenHead:after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+}
+.screenHead:after {
+  content: "";
+  background: linear-gradient(40deg, #160607e3, #230a0c69 55%, transparent 85%);
+}
+.film.publication:is([data-section="stories"], [data-section="films"])
+  main
+  .screenHead
+  h1 {
+  font-style: italic;
+  font-size: clamp(58px, 8.4cqw, 170px);
+}
+.film[data-section="films"] .screenHead {
+  min-height: clamp(385px, 40cqw, 780px);
+}
+.film[data-section="films"] .screenHead .pic {
+  object-position: center 36%;
+}
+.film .serviceEdit {
+  background: #f6e4d7;
+}
+.serviceEdit figure img {
+  aspect-ratio: 0.92;
+}
+.serviceEdit figcaption {
+  font: italic 390 clamp(18px, 1.6cqw, 34px)/1.4 var(--face);
+  padding-top: 22px;
+}
+.serviceEdit .rateLine button {
+  font: 420 clamp(22px, 2.2cqw, 46px)/1.25 var(--face);
+  padding: 16px 0;
+}
+.serviceEdit .rateLine button svg {
+  margin-left: auto;
+}
+.serviceEdit button[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.serviceEdit .rateLine p {
+  font-size: clamp(16px, 1.2cqw, 21px);
+}
+.collectionHead,
+.letterHead > div {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  padding: clamp(44px, 5cqw, 90px) 5cqw;
+}
+.film .wreath {
+  width: 134px;
+  max-width: 36cqw;
+  margin-bottom: 18px;
+}
+.film.publication[data-section="packages"] .collectionHead h1 {
+  font-style: italic;
+}
+.film[data-section="packages"] .vowsRates .pic {
+  aspect-ratio: 1.1;
+}
+.film .wsTimeline {
+  background: var(--wine);
+  color: var(--paper);
+}
+.wsTimeline h2 {
+  margin: 0.3em 0;
+}
+.wsTimeline p {
+  max-width: 36ch;
+}
+.wsTimeline ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.wsTimeline li {
+  border-top: 1px solid #fff7;
+  padding: 24px 0;
+  font: italic 350 clamp(24px, 2.3cqw, 46px)/1.25 var(--face);
+}
+.wsTimeline li small {
+  display: block;
+  font:
+    500 14px/1.6 "Space Grotesk Variable",
+    sans-serif;
+  margin-bottom: 10px;
+}
+.film .letterHead {
+  gap: 0;
+  background: #f5e4d6;
+}
+.letterHead > .pic {
+  height: 100%;
+  min-height: 100%;
+  aspect-ratio: 1.25;
+}
+.film[data-section="contact"] .correspondence {
+  align-items: start;
+  grid-template-columns: 0.83fr 1.17fr;
+}
+.film[data-section="contact"] .correspondence .stack:first-child {
+  position: sticky;
+  top: 12svh;
+}
+.film[data-section="contact"] .request {
+  background: #f3e7d8;
+  box-shadow:
+    0 0 0 1px #b9a48c,
+    inset 0 0 0 7px var(--paper);
+  padding: clamp(24px, 4cqw, 80px);
+}
+.film[data-section="contact"] .request :is(select, input, textarea) {
+  border: 1px solid #68162a70;
+  background: #fffaf3;
+  border-radius: 0;
+  color: #441421;
+}
+.film .related.archive a:last-child {
+  grid-column: auto;
+  display: block;
+}
+.film .storyFrame[data-story="1"] {
+  background: #f3d691;
+  color: #461421;
+  grid-template-columns: 46fr 54fr;
+}
+.film .storyFrame[data-story="1"] .pic {
+  order: 2;
+}
+.film .storyFrame[data-story="1"] small {
+  color: #5a1726;
+}
+.film .storyFrame[data-story="2"] {
+  background: #191515;
+}
+.film .storyFrame .lineLink {
+  gap: 12px;
+}
+.film.publication[data-section="detail"] .storyFrame h1 {
+  font-style: italic;
+}
+.film .archive a {
+  overflow: clip;
+}
+.film .archive h3 {
+  letter-spacing: -0.04em;
+}
+.film.publication:not([data-section="home"]) .farewell {
+  border-top: 1px solid #fff4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .serviceEdit figure img,
+  .screenHead img,
+  .storyFrame img {
+    animation: wsPush 1s ease-out;
+  }
+  .archive a img {
+    transition: transform 0.65s ease;
+  }
+  .archive a:hover img {
+    transform: scale(1.025);
+  }
+}
+@container wedding (max-width:850px) {
+  .film .indexHead {
+    display: block;
+  }
+  .film .indexHead p {
+    margin-top: 20px;
+    max-width: 40ch;
+  }
+  .film :is(.wsStudio, .serviceEdit, .letterHead, .wsTimeline),
+  .film[data-section="contact"] .correspondence,
+  .film .storyFrame[data-story] {
+    grid-template-columns: 100%;
+  }
+  .film .storyFrame[data-story="1"] .pic {
+    order: 0;
+  }
+  .film.publication:not([data-section="home"]) main h1,
+  .film.publication:is([data-section="stories"], [data-section="films"])
+    main
+    .screenHead
+    h1 {
+    font-size: clamp(46px, 12.5cqw, 90px);
+  }
+  .film.publication:not([data-section="home"]) main h2 {
+    font-size: clamp(36px, 9.6cqw, 72px);
+  }
+  .wsStudio,
+  .serviceEdit,
+  .indexHead,
+  .film .screenHead {
+    padding: 42px 6cqw;
+  }
+  .film .screenHead .pic {
+    object-position: 41% center;
+  }
+  .wsStudio figure {
+    max-width: 510px;
+    margin: auto;
+  }
+  .wsStudio figure img:first-child {
+    aspect-ratio: 1.12;
+  }
+  .film .wsPortfolio.wrap {
+    padding-top: 30px;
+  }
+  .film .taglist {
+    gap: 0 16px;
+    margin-bottom: 28px;
+  }
+
+  .serviceEdit figure img {
+    aspect-ratio: 1.25;
+  }
+  .film .letterHead .pic {
+    height: 60cqw;
+    min-height: 0;
+  }
+  .film[data-section="contact"] .correspondence .stack:first-child {
+    position: static;
+  }
+  .film .related.archive a:last-child {
+    display: block;
+  }
+  .film .wsStoryGallery .prints button img {
+    aspect-ratio: 1;
+  }
+  .film .storyFrame .pic {
+    max-height: 50svh;
+    aspect-ratio: 1.1;
+  }
+}
+
+.film.publication[data-section="films"] .wsDirector h1 {
+  font-style: italic;
+}
+.film[data-section="films"] .wsScreen {
+  min-height: clamp(520px, 75svh, 880px);
+}
+.wsFilmStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1cqw;
+  background: #1c0c10;
+  padding: 2cqw 6cqw 4cqw;
+}
+.wsFilmStrip button {
+  text-align: left;
+  padding: 7px;
+  color: var(--paper);
+}
+.wsFilmStrip button .pic {
+  aspect-ratio: 1.72;
+  filter: saturate(0.55);
+  transition:
+    filter 0.4s,
+    translate 0.4s;
+}
+.wsFilmStrip button:is([aria-pressed="true"], :hover) .pic {
+  filter: none;
+  translate: 0 -5px;
+}
+.wsFilmStrip button[aria-pressed="true"] .pic {
+  outline: 1px solid var(--wsGold);
+  outline-offset: 3px;
+}
+.wsFilmStrip span {
+  display: block;
+  font-size: 15px;
+  margin-top: 11px;
+}
+.film .screenHead .lineLink {
+  margin-top: 24px;
+  gap: 12px;
+  color: inherit;
+}
+.film .wsView {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.film .wsView button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  min-height: 44px;
+  border-bottom: 1px solid transparent;
+}
+.film .wsView button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.film .wsPortfolio[data-compact="true"] .prints {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 1.8cqw;
+  align-items: start;
+}
+.film .wsPortfolio[data-compact="true"] .prints button {
+  grid-column: auto;
+  grid-row: auto;
+  margin: 0;
+}
+.film .wsPortfolio[data-compact="true"] .prints button .pic {
+  aspect-ratio: 1;
+  max-height: 65svh;
+  object-fit: cover;
+}
+.film .collectionHead {
+  background: var(--darkroom);
+  color: var(--paper);
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(390px, 38cqw, 800px);
+  align-content: center;
+}
+.film .collectionHead :is(small, .wreath) {
+  color: var(--wsGold);
+}
+.film.publication[data-section="packages"] main .collectionHead h1 {
+  font-size: 7cqw;
+}
+.film .collectionHead p {
+  max-width: 35ch;
+  line-height: 1.5;
+}
+.film .collectionHead .pic {
+  position: absolute;
+  top: 16%;
+  left: -4cqw;
+  width: 24cqw;
+  height: 70%;
+  rotate: -11deg;
+  border: 5px solid #fff8eb;
+  box-shadow: 0 24px 36px #1e030a;
+}
+.film .collectionHead .pic + .pic {
+  left: auto;
+  right: -4cqw;
+  rotate: 11deg;
+}
+.film[data-section="home"] .feature {
+  overflow: clip;
+}
+.film[data-section="home"] .feature figure {
+  position: relative;
+  perspective: 900px;
+  overflow: visible;
+}
+.film[data-section="home"] .feature figure > img {
+  aspect-ratio: 1.25;
+  object-position: 24% center;
+}
+.film[data-section="home"] .feature figure:after {
+  content: "";
+  position: absolute;
+  bottom: -7%;
+  right: 0;
+  width: 38%;
+  aspect-ratio: 0.91;
+  background: center / cover url(/art/vow0-sm.webp);
+  border: 7px solid #fffaf4;
+  box-shadow: 0 16px 26px #32120c4d;
+  rotate: 7deg;
+}
+.film .archive {
+  background: #410f1b;
+  color: var(--paper);
+}
+.film.publication :is(footer, .farewell) {
+  background: var(--darkroom);
+}
+.film .printShow {
+  background: #43111c;
+}
+.film .wsTimeline,
+.film .storyFrame[data-story="0"] {
+  background: #47111d;
+}
+.film .printRotor figure {
+  box-shadow: 0 10px 24px #1d010954;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film .wsPortfolio .prints button {
+    animation: wsProof 0.55s ease-out both;
+  }
+  @keyframes wsProof {
+    from {
+      transform: perspective(800px) rotateX(-9deg) translateY(20px);
+      opacity: 0.5;
+    }
+  }
+  .film
+    :is(.serviceEdit figure, .letterHead, .wsStudio figure, .storyFrame)
+    img:first-child {
+    animation: wsUnmask 1s cubic-bezier(0.25, 0.8, 0.2, 1);
+  }
+  @keyframes wsUnmask {
+    from {
+      clip-path: inset(0 14% 0 14%);
+      filter: sepia(0.45);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .film[data-section="home"] .feature figure:after,
+    .wsStudio figure img + img {
+      animation: wsLay linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 62%;
+    }
+    @keyframes wsLay {
+      from {
+        translate: 0 19%;
+        transform: rotateY(24deg) rotate(-10deg);
+      }
+    }
+    .film .collectionHead > .pic {
+      animation: wsLift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes wsLift {
+      to {
+        translate: 0 24%;
+        scale: 1.18;
+      }
+    }
+    .film .archive a {
+      animation: wsSheet linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 92%;
+    }
+    @keyframes wsSheet {
+      from {
+        transform: perspective(1000px) rotateX(-8deg) translateY(35px);
+      }
+    }
+    .film .screenHead .pic {
+      animation: wsCamera linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes wsCamera {
+      to {
+        transform: scale(1.18) translateY(7%);
+      }
+    }
+  }
+}
+@container wedding (max-width:760px) {
+  .film .collectionHead {
+    padding: 35px 4cqw 48cqw;
+  }
+  .film.publication[data-section="packages"] main .collectionHead h1 {
+    font-size: 11.5cqw;
+  }
+  .film .collectionHead .pic {
+    left: 13cqw;
+    top: auto;
+    bottom: -6%;
+    height: 43cqw;
+    width: 40cqw;
+  }
+  .film .collectionHead .pic + .pic {
+    right: 13cqw;
+  }
+  .wsFilmStrip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 26px 3cqw;
+  }
+  .wsFilmStrip span {
+    font-size: 14px;
+  }
+  .film .wsPortfolio[data-compact="true"] .prints {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 10px;
+  }
+  .film .wsView {
+    gap: 4px;
+  }
+  .film .wsView button {
+    font-size: 14px;
+  }
+  .film .wsPortfolio .prints button span {
+    font-size: 14px;
+  }
+}
+
+.film .wsView button,
+.film .vowsRates button {
+  min-height: 44px;
+}
+.film .wsPortfolio h2,
+.film .vowsRates h2,
+.film .letterHead h1 {
+  text-wrap: balance;
+}
+.film .wsTimeline p {
+  max-width: 41ch;
+  line-height: 1.6;
+}
+.film .wsView {
+  gap: 8px;
+}
+@media (max-width: 700px) {
+  .film .wsPortfolio {
+    padding-inline: 20px;
+  }
+  .film .wsView button {
+    padding-inline: 12px;
+  }
+  .film .wsPortfolio .prints button span {
+    line-height: 1.35;
+  }
+}
+
+.film .vowsRates .sampleAction {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.3;
+  min-height: 48px;
+}
+.film .vowsRates .sampleAction svg {
+  flex-shrink: 0;
+}
+.film .vowsRates .rateLine button[aria-expanded="true"] {
+  font-weight: 600;
+}
+.film .vowsRates .rateLine p {
+  max-width: 38ch;
+  text-wrap: pretty;
+}

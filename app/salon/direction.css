@@ -1,0 +1,253 @@
+.paper.publication .lookScene {
+  perspective: 1600px;
+}
+.paper .lookScene .rack {
+  perspective: 1300px;
+}
+.paper .lookScene .rack button {
+  box-shadow: 0 16px 36px #0004;
+}
+.paper .lookScene .rack button[aria-pressed="true"] {
+  box-shadow: 0 0 22px #ffee5777;
+}
+.paper .lookScene .rack button:hover {
+  scale: 1.045;
+}
+.paper .salonMirror .chair {
+  min-height: 86svh;
+  background:
+    radial-gradient(ellipse at 81% 50%, #2842c7, transparent 48%), #081334;
+  color: #fffbec;
+  grid-template-columns: 37% 55%;
+  gap: 8%;
+  padding: 5vw 5vw 7vw;
+}
+.paper .salonMirror .chair h2 {
+  color: var(--cream);
+  line-height: 0.98;
+}
+.paper .salonMirror .chair h2 span,
+.paper .salonMirror .cutLinks a {
+  color: #ffee66;
+}
+.paper .salonMirror .cutLinks {
+  border-color: #fff6;
+}
+.paper .salonMirror button.outline {
+  border-color: #fff8;
+  background: none;
+  color: white;
+}
+.paper .salonMirror button.outline[aria-pressed="true"] {
+  background: #ffed58;
+  color: #10142a;
+}
+.mirrorWings {
+  position: relative;
+  perspective: 1050px;
+  width: 100%;
+  aspect-ratio: 1.25;
+  display: grid;
+  place-items: center;
+}
+.paper .mirrorWings figure,
+.paper .mirrorWings > button {
+  position: absolute;
+  inset: 0 27%;
+  border: 3px solid #ffef8a;
+  border-radius: 48% 48% 10px 10px/32% 32% 10px 10px;
+  overflow: clip;
+  box-shadow: 0 14px 42px #020824ad;
+  background: #241c19;
+}
+.paper .mirrorWings > button {
+  inset: 10% 74% 0 0;
+  transform-origin: right center;
+  transform: rotateY(calc(66deg - 54deg * var(--travel)));
+  filter: brightness(0.84);
+}
+.paper .mirrorWings > button + button {
+  inset: 10% 0 0 74%;
+  transform-origin: left center;
+  transform: rotateY(calc(-66deg + 54deg * var(--travel)));
+}
+.paper .salonMirror .mirrorWings .pic {
+  border-radius: 0;
+  aspect-ratio: auto;
+  height: 100%;
+  max-height: none;
+  object-position: 50% center;
+}
+.paper .mirrorWings figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 18% 6% 7%;
+  text-align: center;
+  background: linear-gradient(transparent, #030722db);
+  color: white;
+  font-weight: 650;
+}
+.paper .editCover {
+  background: #092893;
+}
+.paper .editCover .editArt {
+  perspective: 1100px;
+}
+.paper .editCover .editArt figure {
+  outline: 1px solid #fff8c3;
+  outline-offset: 5px;
+  box-shadow: 0 22px 34px #070a26aa;
+}
+.paper .studioSpread figure img {
+  border-radius: 40% 40% 0 0;
+}
+.paper .request {
+  border: 2px solid #172f9a;
+  padding: clamp(23px, 3vw, 54px);
+  box-shadow: 7px 7px #e3c634;
+}
+@media (max-width: 760px) {
+  .paper .salonMirror .chair {
+    grid-template-columns: 100%;
+    padding: 46px 6vw;
+    gap: 36px;
+  }
+  .paper .mirrorWings figcaption {
+    font-size: 13px;
+  }
+  .paper .mirrorWings {
+    aspect-ratio: 1.08;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .paper .editArt figure {
+      animation: salonProof linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+    }
+    @keyframes salonProof {
+      to {
+        transform: rotateY(43deg) rotateZ(19deg) translateY(-14%);
+      }
+    }
+  }
+}
+
+.paper .salonMirror .stack > label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.paper .salonMirror label input {
+  width: 20px;
+  height: 20px;
+  accent-color: #ffee58;
+}
+.paper.publication .lookCopy h1 {
+  font-size: 6.88vw;
+  margin: 1.9vw 0 2vw;
+}
+.paper.publication .lookCopy h1 em {
+  display: block;
+  width: fit-content;
+  transform: rotate(-7deg);
+  margin: -0.13em 0 0 -0.13em;
+  font:
+    italic 510 1.2em/1.08 "Fraunces Variable",
+    serif;
+  letter-spacing: -0.083em;
+  text-transform: none;
+  color: #ffed46;
+  text-shadow: 0 0.04em 0.12em #0a144499;
+}
+.paper.publication .lookCopy small {
+  letter-spacing: 0.16em;
+}
+@media (max-width: 700px) {
+  .paper.publication .lookCopy h1 {
+    font-size: min(10.4vw, 65px);
+    margin: 4vw 0 0;
+  }
+  .paper.publication .lookCopy p {
+    margin-top: min(20vw, 108px);
+  }
+  .paper.publication .lookCopy h1 em {
+    font-size: 1.43em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper.publication .lookCopy h1 {
+    animation: revealCut 0.63s ease-out both;
+  }
+  @keyframes revealCut {
+    from {
+      transform: perspective(700px) rotateX(-29deg) translateY(10px);
+      opacity: 0.4;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .paper.publication .lookCopy p {
+    margin-top: min(23vw, 128px);
+    text-shadow:
+      0 1px 4px #000,
+      0 1px 16px #051357;
+  }
+}
+
+.paper .priceSpread {
+  border-block: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.paper .priceSpread :is(strong, b) {
+  font-variant-numeric: tabular-nums;
+}
+.paper .mirrorEdit h2 {
+  text-wrap: balance;
+}
+.paper .lookScene .stepper button {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  .paper .salonMirror .chair {
+    padding-inline: 20px;
+  }
+  .paper .salonMirror .chair button {
+    min-height: 44px;
+  }
+  .paper .salonMirror .cutLinks a {
+    padding-block: 7px;
+  }
+}
+
+.paper .mirrorWings > button {
+  cursor: pointer;
+  padding: 0;
+}
+.paper .mirrorWings > button span {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #081334cc;
+  color: #ffef8a;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+.paper .mirrorWings > button:is(:hover, :focus-visible) {
+  filter: brightness(1.12);
+  outline: 2px solid #ffef8a;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper .salonMirror .mirrorWings > button {
+    transform: none;
+  }
+}

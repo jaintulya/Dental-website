@@ -2,7 +2,7 @@ export const pages = {
   about: [
     "About",
     "We begin where your guests enter. Our producers walk the route from welcome drinks to the final song.",
-    "venue0",
+    "scene-event-planner",
   ],
   services: [
     "Services",

@@ -2,7 +2,17 @@
 /* eslint-disable @next/next/no-img-element -- pre-rendered WebP sizes for static hosting */
 import { useLayoutEffect, useState, useRef, type ReactNode } from "react";
 import posters from "./posters.json";
-import { ArrowUpRight, LayoutGrid, Menu, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
+  Layers,
+  LayoutGrid,
+  Menu,
+  X,
+} from "lucide-react";
 import { contact, draft, sites, slugs, type Site } from "./registry";
 
 export function Pic({
@@ -35,39 +45,41 @@ export function Pic({
       alt={alt}
       src={"/art/" + src + ".webp"}
       srcSet={
-        src === "section" || src === "enamel"
-          ? "/art/" +
-            src +
-            "-sm.webp " +
-            (src === "section" ? 420 : 450) +
-            "w, /art/" +
-            src +
-            ".webp 850w"
-          : ["stay0", "party0"].includes(src) && hero
+        src.startsWith("scene-")
+          ? "/art/" + src + "-sm.webp 400w, /art/" + src + ".webp 504w"
+          : src === "section" || src === "enamel"
             ? "/art/" +
               src +
-              "-sm.webp 400w, /art/" +
+              "-sm.webp " +
+              (src === "section" ? 420 : 450) +
+              "w, /art/" +
               src +
-              "-md.webp 724w, /art/" +
-              src +
-              ".webp 750w"
-            : src === "feast"
-              ? "/art/feast-sm.webp 450w, /art/feast-md.webp 750w, /art/feast.webp 1440w"
-              : src === "veil"
-                ? "/art/veil-sm.webp 450w, /art/veil-md.webp 880w, /art/veil.webp 1672w"
-                : "/art/" +
-                  src +
-                  "-sm.webp 400w, " +
-                  (["supper0", "vows0", "smile0"].includes(src)
-                    ? "/art/" + src + "-md.webp 768w, "
-                    : "") +
-                  "/art/" +
-                  src +
-                  ".webp " +
-                  (["dental0", "smile0", "vows0", "supper0"].includes(src)
-                    ? 1200
-                    : 750) +
-                  "w"
+              ".webp 850w"
+            : ["stay0", "party0"].includes(src) && hero
+              ? "/art/" +
+                src +
+                "-sm.webp 400w, /art/" +
+                src +
+                "-md.webp 724w, /art/" +
+                src +
+                ".webp 750w"
+              : src === "feast"
+                ? "/art/feast-sm.webp 450w, /art/feast-md.webp 750w, /art/feast.webp 1440w"
+                : src === "veil"
+                  ? "/art/veil-sm.webp 450w, /art/veil-md.webp 880w, /art/veil.webp 1672w"
+                  : "/art/" +
+                    src +
+                    "-sm.webp 400w, " +
+                    (["supper0", "vows0", "smile0"].includes(src)
+                      ? "/art/" + src + "-md.webp 768w, "
+                      : "") +
+                    "/art/" +
+                    src +
+                    ".webp " +
+                    (["dental0", "smile0", "vows0", "supper0"].includes(src)
+                      ? 1200
+                      : 750) +
+                    "w"
       }
       sizes={sizes}
       loading={hero ? "eager" : "lazy"}
@@ -156,13 +168,23 @@ export function Enquire({
         )}
       </noscript>
       <button
+        aria-label={site ? label : undefined}
+        aria-describedby={site ? "dock-inspiration" : undefined}
         className={site ? "ask" : "btn discuss"}
         onClick={() => {
           set(true);
           say("");
         }}
       >
-        {label} <ArrowUpRight size={17} />
+        {site ? (
+          <span className="dockOffer">
+            {label}
+            <span id="dock-inspiration">Current design · {sites[site][1]}</span>
+          </span>
+        ) : (
+          label
+        )}
+        <ArrowUpRight size={site ? 22 : 17} />
       </button>
       {open && (
         <Modal title="Website development" close={() => set(false)}>
@@ -236,7 +258,117 @@ export function Enquire({
     </>
   );
 }
+function SitePreviews({ id, browsing }: { id: Site; browsing: boolean }) {
+  const current = slugs.indexOf(id);
+  const others = [...slugs.slice(current + 1), ...slugs.slice(0, current)];
+  const [index, setIndex] = useState(0);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const at = (i: number) => (i + others.length) % others.length;
+  const move = (step: number) => setIndex((i) => at(i + step));
+  const target = others[index];
+  const [industry, title] = sites[target];
+  return (
+    <div
+      className="dockBrowser"
+      role="group"
+      aria-label="Website previews"
+      onKeyDown={(event) => {
+        if (event.target instanceof HTMLSelectElement) return;
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          move(event.key === "ArrowRight" ? 1 : -1);
+        }
+      }}
+    >
+      <div className="dockTools">
+        <strong>Switch website</strong>
+        <label>
+          Jump to <ChevronDown size={16} aria-hidden="true" />
+          <select
+            aria-label="Jump to website"
+            value={id}
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- each demo has its own document CSP
+            onChange={(event) => location.assign("/" + event.target.value)}
+          >
+            {slugs.map((slug) => (
+              <option key={slug} value={slug}>
+                {sites[slug][0]}
+                {slug === id ? " (current)" : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div
+        className="dockStage"
+        onTouchStart={({ touches }) => {
+          touch.current =
+            touches.length === 1
+              ? { x: touches[0].clientX, y: touches[0].clientY }
+              : null;
+        }}
+        onTouchCancel={() => {
+          touch.current = null;
+        }}
+        onTouchEnd={({ changedTouches }) => {
+          const start = touch.current;
+          touch.current = null;
+          if (!start) return;
+          const dx = changedTouches[0].clientX - start.x;
+          const dy = changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) > Math.max(36, Math.abs(dy))) move(dx < 0 ? 1 : -1);
+        }}
+      >
+        {browsing &&
+          [-1, 0, 1].map((offset) => {
+            const slug = others[at(index + offset)];
+            return (
+              <img
+                key={slug}
+                data-position={offset}
+                src={"/preview/" + slug + ".webp"}
+                alt=""
+                width={880}
+                height={550}
+                draggable={false}
+              />
+            );
+          })}
+        <button
+          aria-label="Show previous preview"
+          tabIndex={-1}
+          onClick={() => move(-1)}
+        />
+        <a href={"/" + target} aria-label={"Open " + title} tabIndex={-1} />
+        <button
+          aria-label="Show next preview"
+          tabIndex={-1}
+          onClick={() => move(1)}
+        />
+      </div>
+      <div className="dockSteps">
+        <button aria-label="Previous website" onClick={() => move(-1)}>
+          <ArrowLeft size={19} />
+        </button>
+        <div aria-live="polite" aria-atomic="true">
+          <a href={"/" + target}>
+            <strong>
+              {title} <ArrowUpRight size={17} aria-hidden="true" />
+            </strong>
+            <span>
+              {industry} · {index + 1} / {others.length}
+            </span>
+          </a>
+        </div>
+        <button aria-label="Next website" onClick={() => move(1)}>
+          <ArrowRight size={19} />
+        </button>
+      </div>
+    </div>
+  );
+}
 export function SiteBar({ id }: { id: Site }) {
+  const [browsing, setBrowsing] = useState(false);
   return (
     <aside className="sitebar portfolioDock dentalDock" aria-label="Portfolio">
       <button
@@ -244,36 +376,43 @@ export function SiteBar({ id }: { id: Site }) {
         popoverTarget="demoHub"
         aria-label="Portfolio · Switch website"
       >
-        <LayoutGrid size={16} /> Portfolio
+        <Layers size={20} aria-hidden="true" /> Switch website{" "}
+        <ChevronUp size={16} aria-hidden="true" />
       </button>
-      <div id="demoHub" className="demoHub" popover="auto">
-        <button
-          aria-label="Close portfolio"
-          popoverTarget="demoHub"
-          popoverTargetAction="hide"
-        >
-          ×
-        </button>
-        <strong>Tulya Jain</strong>
-        <p>Full Stack Developer</p>
+      <div
+        id="demoHub"
+        className="demoHub"
+        popover="auto"
+        role="group"
+        aria-label="Portfolio navigation"
+        onToggle={(event) => setBrowsing(event.newState === "open")}
+      >
+        <div className="dockIdentity">
+          <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="10" fill="#ff5926" />
+            <path
+              fill="#161616"
+              d="M5 10h23v7h-8v21h-7V17H5zm28 0h8v19q0 10-12 10h-5v-7h5q4 0 4-4z"
+            />
+          </svg>
+          <div>
+            <strong>Tulya Jain</strong>
+            <span>Full Stack Developer</span>
+          </div>
+          <button
+            aria-label="Close portfolio"
+            popoverTarget="demoHub"
+            popoverTargetAction="hide"
+          >
+            <X size={20} />
+          </button>
+        </div>
+        <SitePreviews id={id} browsing={browsing} />
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="portfolioHome" href="/#collection">
-          Explore All Websites ↗
+          <LayoutGrid size={18} /> Explore All Websites{" "}
+          <ArrowUpRight size={18} />
         </a>
-        <label>
-          Switch demo
-          <select
-            defaultValue={id}
-            // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- load the destination document CSP
-            onChange={(e) => location.assign("/" + e.target.value)}
-          >
-            {slugs.map((x) => (
-              <option key={x} value={x}>
-                {sites[x][0]}
-              </option>
-            ))}
-          </select>
-        </label>
         <Enquire site={id} />
       </div>
       <noscript>

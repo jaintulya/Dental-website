@@ -12,6 +12,8 @@ import { entries, config } from "./data";
 import "@fontsource/anton";
 import "./brand.css";
 import "./floor.css";
+import { Scene } from "@/studio/scroll-study";
+import "./direction.css";
 const g = {
   ...config,
   mark: (
@@ -23,8 +25,14 @@ const g = {
   pages,
 } as unknown as Edition;
 function Schedule() {
+  const [program, filter] = useState(0);
   const [day, set] = useState(0),
     [level, pick] = useState(0);
+  const sessions = classes[day].filter(
+    (x) =>
+      (!program || x.group === program - 1) &&
+      (!level || level === 1 + x.level),
+  );
   return (
     <section id="Schedule" className="wrap stack">
       <div className="floorLabel">
@@ -39,6 +47,12 @@ function Schedule() {
             Racks, conditioning, mobility and barbell classes rotate daily.
           </p>
         </noscript>
+        <Picks
+          label="Training type"
+          items={["All programs", ...programs.map((p) => p.name)]}
+          value={program}
+          change={filter}
+        />
         <Picks label="Day" items={days} value={day} change={set} />
         <Picks
           label="Level"
@@ -48,20 +62,32 @@ function Schedule() {
         />
       </div>
       <div aria-live="polite">
-        {classes[day].map((x) =>
-          level && level !== 1 + x.level ? null : (
-            <div key={day + x.time} className="classline">
-              <span>{x.time}</span>
-              <b>{x.name}</b>
-              <span>
-                {x.level ? "Intermediate" : "Starter"}
-                <br />
-                <small>{programs[x.group].coach}</small>
-              </span>
-              <span>{programs[x.group].duration} MIN</span>
-            </div>
-          ),
+        {!sessions.length && (
+          <div className="emptyDay">
+            <p>No classes match those filters on {days[day]}.</p>
+            <button
+              className="outline"
+              onClick={() => {
+                filter(0);
+                pick(0);
+              }}
+            >
+              Show all classes
+            </button>
+          </div>
         )}
+        {sessions.map((x) => (
+          <div key={day + x.time} className="classline">
+            <span>{x.time}</span>
+            <b>{x.name}</b>
+            <span>
+              {x.level ? "Intermediate" : "Starter"}
+              <br />
+              <small>{programs[x.group].coach}</small>
+            </span>
+            <span>{programs[x.group].duration} MIN</span>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -85,10 +111,11 @@ function Training() {
             [
               "Work through squat and press sets with long recovery breaks.",
               "Alternate short bursts on the ropes with steady sled pushes.",
-              "Slow the lift down and review one movement at a time.",
+              "Practise the hinge with a light load. Review one movement at a time.",
             ][i]
           }
         </p>
+        <SessionSplit goal={i} />
       </div>
     </section>
   );
@@ -219,14 +246,40 @@ function Plans() {
 }
 function FloorTour() {
   return (
-    <section id="tour" className="floorTour wrap">
-      <div className="floorLabel">
-        <b>Equipment & spaces</b>
-        <span>06 views　/　Tap to enlarge</span>
-      </div>
-      <h2>Tour the gym</h2>
-      <Album photos={g.album} />
-    </section>
+    <>
+      <Scene name="gymTrack" travel={116}>
+        <section className="sprint">
+          <div className="gymLanes">
+            {[
+              ["sport0", "The platform"],
+              ["sport1", "Conditioning"],
+              ["sport2", "Open floor"],
+            ].map(([src, title], i) => (
+              <figure key={src}>
+                <Pic
+                  src={src}
+                  alt={title}
+                  sizes="(max-width:760px) 85vw,54vw"
+                />
+                <figcaption>
+                  <b>0{i + 1}</b>
+                  {title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <a href="#tour">Open the gallery ↓</a>
+        </section>
+      </Scene>
+      <section id="tour" className="floorTour wrap">
+        <div className="floorLabel">
+          <b>Equipment & spaces</b>
+          <span>06 views　/　Tap to enlarge</span>
+        </div>
+        <h2>Tour the gym</h2>
+        <Album photos={g.album} />
+      </section>
+    </>
   );
 }
 function Coaches({ inside = false }: { inside?: boolean }) {
@@ -316,6 +369,42 @@ function PlanDetail({ index }: { index: number }) {
     </>
   );
 }
+function SessionSplit({ goal }: { goal: number }) {
+  const blocks = [
+    [
+      ["Bar prep", "10"],
+      ["Main lifts", "40"],
+      ["Reset", "10"],
+    ],
+    [
+      ["Pulse up", "08"],
+      ["Intervals", "30"],
+      ["Walk out", "07"],
+    ],
+    [
+      ["Joint prep", "05"],
+      ["Form drills", "20"],
+      ["Review", "05"],
+    ],
+  ][goal];
+  return (
+    <div aria-live="polite" className="repBreakdown">
+      <strong>Sample session　/　{programs[goal].duration} min</strong>
+      <div key={goal}>
+        {blocks.map(([label, duration]) => (
+          <div key={label}>
+            <b>
+              {duration}
+              <small> min</small>
+            </b>
+            {label}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Page({ section = "", detail = -1 }: Props) {
   const home = !section && detail < 0;
   return (

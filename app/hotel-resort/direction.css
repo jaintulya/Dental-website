@@ -1,0 +1,288 @@
+.tide.publication {
+  --accent: #9b3518;
+  --on: #fffaf1;
+  background: #fdf8ed;
+  color: #113b37;
+}
+.tide.publication[data-section="home"] .brandHead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent;
+  color: white;
+  border: 0;
+}
+.tide.publication .brandHead nav.shown {
+  background: #0c3631;
+  color: white;
+}
+.tide .islandDay .lagoon {
+  height: auto;
+  min-height: max(670px, 100svh);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  padding: 110px 6vw 125px;
+  perspective: 1400px;
+}
+.tide .lagoon > img {
+  opacity: 1;
+  filter: none;
+  width: 100%;
+  z-index: -2;
+}
+.tide .islandDay .lagoon:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #062922b8, transparent 94%),
+    linear-gradient(#081c2399, transparent 31%, transparent 70%, #011f2688);
+  z-index: -1;
+}
+.tide .islandDay .lagoon > div:not(.row) {
+  padding: 0;
+  max-width: 60%;
+  transform: translateY(calc(-6% * var(--travel)));
+}
+.tide .islandDay .lagoon h1 {
+  font-size: clamp(90px, 12vw, 238px);
+  line-height: 0.78;
+  margin: 0.25em 0;
+  letter-spacing: -0.069em;
+}
+.tide .lagoon h1 em {
+  display: block;
+  font-weight: 400;
+}
+.tide .islandDay .lagoon p {
+  margin: 22px 0;
+  max-width: 33ch;
+}
+.tide .islandDay .lagoon .btn {
+  background: #fff7df;
+  color: #123f36;
+}
+.tide .islandDay .lagoon .row {
+  left: 6vw;
+  background: none;
+  border: 1px solid #fff9;
+}
+.tide .islandPrint {
+  position: absolute;
+  right: 11vw;
+  top: 29%;
+  width: 23vw;
+  height: min(44svh, 31vw);
+  transform-style: preserve-3d;
+  transform: rotateZ(calc(8deg - var(--travel) * 14deg))
+    rotateY(calc(-180deg * var(--travel)));
+  pointer-events: none;
+}
+.tide .islandPrint figure {
+  position: absolute;
+  inset: 0;
+  background: #fff7e5;
+  padding: 5%;
+  box-shadow: 0 20px 45px #09222077;
+  backface-visibility: hidden;
+  transform: rotateY(0deg);
+}
+.tide .islandPrint figure + figure {
+  transform: rotateY(180deg);
+}
+.tide .lagoon .islandPrint img {
+  position: static;
+  height: 85%;
+  opacity: 1;
+  filter: none;
+}
+.islandPrint figcaption {
+  display: grid;
+  place-content: center;
+  height: 15%;
+  color: #173e39;
+  font: italic 1.42vw Georgia;
+}
+.tide.publication :is(.chapter, .item) {
+  padding: 0;
+  gap: 0;
+  background: #0e413b;
+  color: #fff9e8;
+}
+.tide.publication .item {
+  grid-template-columns: 45% 55%;
+}
+.tide.publication :is(.chapter, .item) > .stack {
+  padding: 5vw;
+}
+.tide.publication :is(.chapter, .item) > .pic {
+  height: 100%;
+  min-height: 60svh;
+  --closing: perspective(1100px) rotateX(12deg) scale(0.9);
+}
+.tide.publication :is(.chapter, .item) h1 {
+  font-weight: 400;
+  font-style: italic;
+}
+.tide.publication .item .btn,
+.tide.publication .farewell .btn {
+  background: #fff4d8;
+  color: #0e413b;
+}
+.tide.publication :is(.farewell, footer, .fieldnote) {
+  background: #0e413b;
+  color: #fff9e8;
+}
+.tide .catalog img,
+.tide #Suites img {
+  border-radius: 48% 48% 0 0 / 26% 26% 0 0;
+}
+.tide .request {
+  background: #f6e9ce;
+}
+@media (max-width: 760px) {
+  .tide .islandDay .lagoon {
+    align-items: start;
+    padding-top: 132px;
+    min-height: max(715px, 100svh);
+  }
+  .tide .islandDay .lagoon > div:not(.row) {
+    max-width: 100%;
+  }
+  .tide .islandDay .lagoon h1 {
+    font-size: min(21vw, 12svh);
+  }
+  .tide .islandPrint {
+    width: min(34vw, 19svh);
+    height: min(39vw, 21svh);
+    top: auto;
+    right: 8vw;
+    bottom: 16%;
+  }
+  .islandPrint figcaption {
+    font-size: clamp(10px, 2.8vw, 16px);
+  }
+  .tide .islandDay .lagoon .row {
+    bottom: 8%;
+    left: 5vw;
+    background: #1335339c;
+  }
+  .tide.publication :is(.chapter, .item) {
+    grid-template-columns: 100%;
+  }
+  .tide.publication .item > .pic {
+    min-height: 0;
+    height: 40svh;
+  }
+  .tide.publication :is(.chapter, .item) > .stack {
+    padding: 36px 6vw;
+  }
+}
+@media (max-width: 760px) {
+  .tide .islandPrint {
+    width: min(39vw, 21svh);
+    height: min(41vw, 22svh);
+    bottom: 17%;
+  }
+  .islandPrint figcaption {
+    font-size: clamp(10px, 2.55vw, 13px);
+  }
+  .tide .islandPrint figure {
+    padding: 4%;
+  }
+  .tide .lagoon .islandPrint img {
+    height: 80%;
+  }
+  .islandPrint figcaption {
+    height: 20%;
+    text-align: center;
+  }
+}
+
+.tide.publication .chapter {
+  grid-template-columns: 100%;
+  overflow: clip;
+  min-height: clamp(410px, 59svh, 790px);
+}
+.tide.publication .chapter > .pic {
+  min-height: 0;
+  height: 100%;
+  --closing: perspective(1300px) translateZ(175px);
+}
+.tide.publication .chapter .stack {
+  max-width: 840px;
+  text-shadow: 0 2px 12px #031d20;
+}
+
+.tide .shoreMenu .mealChoices button {
+  min-height: 44px;
+  text-align: left;
+}
+.tide .roomDirectory h2,
+.tide .shoreMenu h2 {
+  text-wrap: balance;
+}
+.tide .roomDirectory p {
+  line-height: 1.6;
+  max-width: 43ch;
+}
+.tide.publication .roomDirectory .pic {
+  border-radius: 50% 50% 0 0/30% 30% 0 0;
+}
+@media (max-width: 700px) {
+  .tide .islandDay .lagoon {
+    padding-top: 104px;
+  }
+  .tide .islandDay .lagoon .row {
+    max-width: 90%;
+    gap: 4px;
+  }
+  .tide .islandDay .lagoon .row button {
+    min-height: 44px;
+  }
+}
+
+.tide .stayView {
+  margin: 0;
+  min-width: 0;
+}
+.tide .stayView figcaption {
+  display: flex;
+  gap: 8px;
+  margin: 16px auto 0;
+  justify-content: center;
+}
+.tide #Suites .stayView button {
+  padding: 3px;
+  border: 1px solid transparent;
+  width: min(21%, 86px);
+  min-height: 44px;
+  background: none;
+  color: inherit;
+}
+.tide #Suites .stayView button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.tide #Suites .stayView button .pic {
+  aspect-ratio: 1.4;
+  min-height: 38px;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.tide .stayView figcaption {
+  flex-wrap: wrap;
+}
+.tide .stayView figcaption span {
+  width: 100%;
+  text-align: center;
+  font-style: italic;
+}
+
+.tide .islandDay .lagoon button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px #121212;
+}

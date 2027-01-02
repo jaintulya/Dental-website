@@ -1,0 +1,504 @@
+/* Interior Studio · physical finish samples and responsive room tour */
+.grain .sampleBoard {
+  padding-block: clamp(48px, 10svh, 112px);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+}
+.grain .sampleText h2 {
+  max-width: 9ch;
+}
+.grain .sampleText .row {
+  margin: clamp(18px, 2.2vw, 40px) 0;
+}
+.grain .sampleText p {
+  max-width: 38ch;
+  min-height: 4.65em;
+}
+.grain .finishSamples {
+  display: flex;
+  margin: 24px 0 20px;
+  max-width: 22em;
+  gap: 3px;
+}
+.grain .finishSamples span {
+  font-size: 14px;
+  flex: 1;
+}
+.grain .finishSamples i {
+  display: block;
+  height: 42px;
+  margin-bottom: 7px;
+}
+.grain .materialTray {
+  position: relative;
+  perspective: 1100px;
+  padding: 0 0 17% 12%;
+}
+.grain .trayImage {
+  overflow: clip;
+}
+.grain .trayImage .pic {
+  aspect-ratio: 1.38;
+  transform: scale(calc(1 + 0.1 * var(--travel)));
+}
+.grain .swatchFan {
+  display: flex;
+  align-items: center;
+  width: 78%;
+  position: absolute;
+  left: 0;
+  bottom: 3%;
+  pointer-events: none;
+  transform: rotateX(calc(38deg - var(--travel) * 31deg))
+    rotateZ(calc(-10deg + var(--travel) * 10deg));
+}
+.grain .sampleChip {
+  width: 33%;
+  pointer-events: auto;
+  justify-content: center;
+  flex: none;
+  aspect-ratio: 0.84;
+  display: flex;
+  align-items: flex-end;
+  background: var(--paper);
+  box-shadow:
+    0 2px 0 #936345,
+    0 4px 0 #795335,
+    0 6px 0 #684931,
+    0 19px 26px #36271550;
+  transform: translate3d(
+      calc(var(--offset) * (10% - var(--travel) * 18%)),
+      0,
+      0
+    )
+    rotate(calc(var(--offset) * 11deg * (1 - var(--travel))));
+  position: relative;
+}
+.grain .sampleChip:nth-child(1) {
+  --offset: 1;
+  background: url(/art/room3.webp) 93% 12%/360%;
+}
+.grain .sampleChip:nth-child(2) {
+  --offset: 0;
+  background: url(/art/room3.webp) 29% 78%/450%;
+}
+.grain .sampleChip:nth-child(3) {
+  --offset: -1;
+  background: url(/art/room2.webp) 52% 48.5%/650%;
+}
+.grain .sampleChip[aria-pressed="true"] {
+  z-index: 1;
+  translate: 0 -15%;
+}
+.grain .sampleChip span {
+  background: var(--paper);
+  padding: 6px 8px;
+  font-size: 14px;
+  min-width: 58%;
+  text-align: center;
+}
+.grain .sampleChip[aria-pressed="true"] span {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grain .sampleChip {
+    transition: translate 0.46s ease;
+  }
+  .grain .sampleChip:hover {
+    filter: brightness(1.08);
+  }
+  .grain .roomStill {
+    transition:
+      opacity 0.7s ease,
+      transform 1.3s cubic-bezier(0.22, 0.55, 0.16, 1);
+  }
+  .grain .roomStill[aria-hidden="true"] {
+    transform: scale(1.055);
+  }
+  .grain .frameCount b,
+  .grain .roomPoint button svg,
+  .grain .btn svg,
+  .grain .folioGrid a svg {
+    transition: transform 0.42s;
+  }
+  .grain .coverText .btn:hover svg {
+    transform: translateY(3px);
+  }
+  .grain .folioGrid img {
+    transition: transform 0.8s cubic-bezier(0.2, 0.64, 0.2, 1);
+  }
+  .grain .folioGrid a:hover img {
+    transform: scale(1.045);
+  }
+  .grain .folioGrid a:hover svg {
+    transform: translate(3px, -3px);
+  }
+  .grain .atelier img,
+  .grain .trayImage,
+  .grain .roomPoint aside {
+    animation: studioIn 0.48s both;
+  }
+  .grain .coverText,
+  .grain .interiorChapter > div {
+    animation: roomEnter 0.8s cubic-bezier(0.2, 0.65, 0.18, 1);
+  }
+  @keyframes studioIn {
+    from {
+      opacity: 0.35;
+    }
+  }
+  @keyframes roomEnter {
+    from {
+      opacity: 0.7;
+      transform: translateY(24px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain .swatchFan {
+    --travel: 1;
+  }
+  .grain .folioGrid a:first-child {
+    position: static;
+  }
+}
+@media (min-width: 941px) and (max-width: 1120px) {
+  .grain.publication .brandHead nav:not(.shown) {
+    display: flex;
+    gap: 22px;
+  }
+  .grain.publication .brandHead .menu {
+    display: none;
+  }
+  .grain.publication .brandHead > .btn {
+    margin-left: 0;
+  }
+}
+@media (max-width: 940px) {
+  .grain .roomTour {
+    min-height: max(700px, 95svh);
+  }
+  .grain .tourControls {
+    gap: 18px;
+  }
+  .grain .tourIndex button {
+    width: 72px;
+  }
+  .grain .tourStepper {
+    gap: 7px;
+  }
+  .grain .coverText p {
+    max-width: 28ch;
+  }
+  .grain .frameCount i {
+    width: 52px;
+  }
+  .grain .brandHead nav.shown a {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--hair);
+    font-size: 20px;
+  }
+  .grain .brandHead nav.shown {
+    padding: 10px 25px 24px;
+    background: var(--paper);
+  }
+  .grain .studioFees > div:not(.editionTitle) {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .grain .studioFees > div:not(.editionTitle) p {
+    grid-row: 2;
+  }
+  .grain .studioFees strong {
+    text-align: right;
+  }
+  .grain .folioGrid a > div {
+    gap: 10px;
+  }
+  .grain .folioGrid span {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .grain .roomTour {
+    align-items: flex-start;
+    padding-top: 17svh;
+  }
+  .grain .roomStill > .pic {
+    height: 84%;
+    top: auto;
+    object-position: 62% 50%;
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+  .grain .roomTour:before {
+    background:
+      linear-gradient(130deg, #0d0804d9, transparent 66%),
+      linear-gradient(transparent 60%, #100b06de);
+  }
+  .grain .pointFrame {
+    top: 16%;
+  }
+  .grain .pointPhoto {
+    left: 62%;
+    translate: -62% -50%;
+  }
+}
+@media (max-width: 700px) {
+  .grain.publication {
+    --pad: 5.5vw;
+  }
+  .grain .brandHead {
+    gap: 4px;
+    padding-block: 13px;
+  }
+  .grain .brandHead .logo {
+    font-size: clamp(17px, 5.05vw, 24px);
+    gap: 7px;
+  }
+  .grain .brandHead > .btn {
+    padding: 8px 13px;
+    min-height: 44px;
+    max-width: none;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .grain .brandHead .menu {
+    margin-right: -10px;
+  }
+  .grain .roomTour {
+    min-height: max(715px, 100svh);
+    padding: clamp(93px, 12.3svh, 156px) var(--pad) 344px;
+    align-items: flex-start;
+  }
+  .grain .roomStill > .pic {
+    height: 68%;
+    top: auto;
+    object-position: 71% center;
+    mask-image: linear-gradient(transparent, #000 24%);
+  }
+  .grain .roomTour:before {
+    background: linear-gradient(
+      175deg,
+      #140d07a8 22%,
+      #140d07bd 31%,
+      transparent 56%,
+      transparent 66%,
+      #100a04dd 88%,
+      #100a04 100%
+    );
+  }
+  .grain .coverText h1 {
+    font-size: clamp(56px, min(15.5vw, 8.6svh), 87px);
+    line-height: 1.02;
+    letter-spacing: -0.061em;
+  }
+  .grain .coverText p {
+    font-size: 16px;
+    margin-top: 15px;
+    max-width: 33ch;
+  }
+  .grain .coverText .btn {
+    margin-top: 20px;
+    font-size: 15px;
+    padding: 13px 19px;
+    gap: 18px;
+  }
+  .grain .pointFrame {
+    top: 32%;
+  }
+  .grain .pointPhoto {
+    left: 71%;
+    translate: -71% -50%;
+  }
+  .grain .roomPoint aside {
+    padding: 13px 15px;
+    width: 222px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: auto;
+    bottom: calc(100% + 14px);
+  }
+  .grain .pointFrame[data-room="0"] aside {
+    top: calc(100% + 13px);
+    bottom: auto;
+    transform: translateX(-66%);
+  }
+  .grain .pointFrame[data-room="1"] aside {
+    transform: translateX(-59%);
+  }
+  .grain .pointFrame[data-room="2"] aside {
+    transform: translateX(-45%);
+  }
+  .grain .tourControls {
+    bottom: 75px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+  }
+  .grain .tourStepper {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .grain .tourStepper button {
+    width: 45px;
+  }
+  .grain .tourControls a {
+    grid-area: 1/1;
+    font-size: 18px;
+  }
+  .grain .tourIndex {
+    display: none;
+  }
+  .grain .frameCount {
+    grid-column: 1/-1;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .grain .frameCount i {
+    flex: 1;
+  }
+  .grain .editionTitle,
+  .grain .roomBrief,
+  .grain .studioStory,
+  .grain .atelier,
+  .grain .sampleBoard,
+  .grain .folioGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .grain .editionTitle {
+    gap: 14px;
+    justify-items: start;
+    margin-bottom: 24px;
+  }
+  .grain .editionTitle h2 {
+    font-size: clamp(34px, 9vw, 54px);
+  }
+  .grain .folioGrid a:first-child {
+    position: static;
+  }
+  .grain .folioGrid .pic,
+  .grain .folioGrid a:only-child .pic {
+    aspect-ratio: 1.25;
+  }
+  .grain .folioGrid a > div {
+    margin-top: 14px;
+  }
+  .grain .folioGrid p {
+    font-size: 15px;
+  }
+  .grain .materialTray {
+    margin-top: 5px;
+  }
+  .grain .sampleText h2,
+  .grain .atelier h2 {
+    max-width: none;
+  }
+  .grain .sampleText p {
+    min-height: 4.5em;
+  }
+  .grain .finishSamples {
+    margin: 14px 0;
+  }
+  .grain .finishSamples i {
+    height: 27px;
+  }
+  .grain .swatchFan {
+    width: 85%;
+  }
+  .grain .sampleChip {
+    width: 33%;
+  }
+  .grain .sampleChip span {
+    font-size: 14px;
+    padding: 3px 6px;
+  }
+  .grain .atelier figure {
+    order: 2;
+  }
+  .grain .atelier .pic {
+    aspect-ratio: 1.57;
+  }
+  .grain .phaseStrip {
+    margin: 16px 0 24px;
+  }
+  .grain .studioFees > div:not(.editionTitle) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 24px 0;
+  }
+  .grain .studioFees p,
+  .grain .studioFees strong,
+  .grain .studioFees .btn {
+    font-size: 14px;
+  }
+  .grain .studioFees .btn {
+    padding-inline: 10px;
+  }
+  .grain .interiorChapter {
+    min-height: 490px;
+    align-items: flex-start;
+    padding: 114px var(--pad) 184px;
+  }
+  .grain .interiorChapter h1 {
+    font-size: clamp(53px, 12vw, 80px);
+  }
+  .grain .interiorChapter p {
+    font-size: 16px;
+    max-width: 31ch;
+  }
+  .grain .interiorChapter > .pic {
+    object-position: 69% center;
+  }
+  .grain .interiorChapter:before {
+    background: linear-gradient(#120d0ae8, #120d0a9c 49%, transparent 78%);
+  }
+  .grain .roomBrief p {
+    margin-top: 0;
+  }
+  .grain .roomBrief h2 {
+    margin-top: 14px;
+  }
+  .grain .roomReveal {
+    aspect-ratio: 1.06;
+  }
+  .grain .nextRoom {
+    gap: 12px;
+    padding-block: 28px;
+  }
+  .grain .nextRoom span {
+    font-size: 14px;
+  }
+  .grain .samplesGallery .prints {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .grain .samplesGallery img {
+    aspect-ratio: 1;
+  }
+  .grain .samplesGallery .prints span {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .grain .brandHead > .btn:after {
+    display: none;
+  }
+  .grain .brandHead > .btn {
+    padding-inline: 9px;
+  }
+  .grain .sampleText .outline {
+    padding-inline: 10px;
+  }
+  .grain .editionTitle .row button {
+    flex: 1 1 42%;
+  }
+  .grain .tourControls {
+    gap: 7px;
+  }
+  .grain .tourControls a {
+    font-size: 16px;
+  }
+}

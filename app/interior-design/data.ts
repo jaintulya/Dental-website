@@ -1,18 +1,19 @@
+import type { Guide } from "@/studio/site";
 export const entries = [
   {
     name: "Oak sitting room",
-    desc: "Two seats at the window without blocking the garden door.",
+    desc: "A clear path from the sofa to the garden.",
     price: "32 m²",
     img: "room0",
     extra:
-      "A low bench takes the place of a second sofa. Shallow drawers below hold the household library.",
+      "A low sectional leaves the garden doors clear. A paper pendant hangs just above the seated sightline, keeping the view through the glass open.",
     note: "Warm minimalism · seating plan, joinery and lighting. Illustrative fit-out ₹3–4 lakh.",
     photos: ["room0", "room3"],
     slug: "oak-sitting-room",
   },
   {
     name: "Stone kitchen",
-    desc: "A worktop shared by two cooks.",
+    desc: "One island with space for two cooks.",
     price: "21 m²",
     img: "room1",
     extra:
@@ -23,11 +24,11 @@ export const entries = [
   },
   {
     name: "Cane bedroom",
-    desc: "More wardrobe space inside a narrow bedroom.",
+    desc: "A headboard that spans the room.",
     price: "18 m²",
     img: "room2",
     extra:
-      "Sliding cane panels keep the bedside path clear. A ledge recessed into the headboard replaces the nightstand.",
+      "The woven panel carries past the bed to a pair of low bedside ledges. Sliding wardrobe doors leave enough space to walk around the bed.",
     note: "Natural textures · wardrobe, headboard and lighting. Illustrative fit-out ₹2–3 lakh.",
     photos: ["room2", "room3"],
     slug: "cane-bedroom",
@@ -41,9 +42,9 @@ export const config = {
   hours: "Studio by appointment",
   close: "Which room would you change first?",
   album: [
-    ["room0", "Oak sitting room"],
-    ["room1", "Stone kitchen"],
-    ["room2", "Cane bedroom"],
+    ["room0", "Oak and linen"],
+    ["room1", "Stone and timber"],
+    ["room2", "Cane and clay"],
     ["room3", "Material samples"],
   ],
   plans: [
@@ -94,4 +95,10 @@ export const config = {
     ],
   ],
   date: true,
+} satisfies Omit<Guide, "pages"> & {
+  plans: string[][];
+  stories: Record<string, string>;
+  packages: string[][];
+  folder: string;
+  spot: string;
 };

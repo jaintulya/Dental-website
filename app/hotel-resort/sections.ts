@@ -12,7 +12,7 @@ export const pages = {
   experiences: [
     "Experiences",
     "Choose a morning on the lagoon or a slow afternoon on shore.",
-    "retreat3",
+    "scene-hotel-resort",
   ],
   gallery: [
     "Gallery",

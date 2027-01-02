@@ -1,3 +1,4 @@
+import type { Guide } from "@/studio/site";
 const catalogue = [
   {
     name: "The Balcony",
@@ -7,10 +8,10 @@ const catalogue = [
     published: true,
     status: "Ready to move",
     neighbourhood: "Market quarter · cycle room",
-    img: "home0",
+    img: "pi-balcony",
     extra:
       "A covered balcony spans the living room. Shared bike storage below.",
-    photos: ["home0", "residence0"],
+    photos: ["pi-balcony", "pi-lounge"],
     slug: "the-balcony",
   },
   {
@@ -94,11 +95,11 @@ export const config = {
   id: "real-estate",
   theme: "block",
   mark: "Property Index",
-  action: "Viewing",
+  action: "Book a viewing",
   hours: "Viewings 10 am – 6 pm",
-  close: "See the space in person.",
+  close: "See it for yourself.",
   album: [
-    ["home0", "Balcony apartments"],
+    ["pi-balcony", "Balcony apartments"],
     ["home1", "Timber terraces"],
     ["home2", "Brick courtyard"],
     ["home3", "Garden villa"],
@@ -132,7 +133,7 @@ export const config = {
   extras: [],
   folder: "properties",
   spot: "All residences",
-  subject: "All residences",
+  subject: "Choose a residence",
   options: entries.map((x) => x.name + " · " + x.price),
   faq: [
     [
@@ -145,4 +146,10 @@ export const config = {
     ],
   ],
   date: true,
+} satisfies Omit<Guide, "pages"> & {
+  plans: string[][];
+  stories: Record<string, string>;
+  packages: string[][];
+  folder: string;
+  spot: string;
 };

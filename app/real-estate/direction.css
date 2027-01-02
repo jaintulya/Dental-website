@@ -1,0 +1,848 @@
+.block .viewingNotes figure {
+  overflow: clip;
+}
+.block .viewingNotes .pic {
+  aspect-ratio: 1.02;
+  border-top-left-radius: clamp(62px, 9vw, 186px);
+}
+.block .viewingNotes h2 {
+  margin-bottom: 2.6vw;
+}
+.block .viewingNotes button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  font-size: clamp(19px, 1.6vw, 32px);
+  font-weight: 520;
+  letter-spacing: -0.04em;
+  padding-block: 21px;
+  border-top: 1px solid var(--line);
+}
+.block .viewingNotes button span:first-child {
+  font-size: 15px;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.block .viewingNotes button span:last-child {
+  margin-left: auto;
+  font-weight: 400;
+}
+.block .viewingNotes p {
+  margin: 0 0 26px 37px;
+  max-width: 41ch;
+}
+.block .viewingNotes .piLink {
+  margin-top: 26px;
+}
+.block .piCheck label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.block .piCheck input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+}
+.block .piCheck label:has(input:checked) {
+  text-decoration: line-through;
+  color: var(--blue);
+}
+.block.publication .questions {
+  padding-block: clamp(45px, 5.5vw, 100px);
+}
+.block .questions summary {
+  font-weight: 540;
+}
+.block .piIntro,
+.block .piHeadline {
+  padding: clamp(40px, 5vw, 96px) var(--pad);
+}
+.block .piIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 5vw;
+  background: var(--cloud);
+}
+.block .piIntro h1,
+.block .piHeadline h1 {
+  font-size: clamp(61px, 7.7vw, 144px);
+}
+.block .piIntro > div p {
+  font-size: clamp(18px, 1.5vw, 26px);
+  line-height: 1.46;
+  max-width: 34ch;
+  margin-top: 20px;
+}
+.block .piIntro > .pic {
+  aspect-ratio: 1.44;
+  border-top-right-radius: clamp(56px, 11vw, 180px);
+}
+.block .piIntro.pi-listings {
+  display: flex;
+  align-items: end;
+  min-height: clamp(300px, 43svh, 640px);
+  background:
+    linear-gradient(90deg, #d9eaff 2%, #d9eaffdd 32%, transparent 69%),
+    url(/art/pi-balcony.webp) 65% 54% / cover;
+}
+.block .piIntro.pi-featured {
+  background: var(--blue);
+  color: white;
+}
+.block .pi-featured h1 {
+  color: var(--paper);
+}
+.block .pi-featured > .pic {
+  border-radius: 0 0 0 10vw;
+}
+.block .piSelection article + article {
+  margin-top: 6vw;
+}
+.block .piSelection figure img {
+  aspect-ratio: 1.32;
+}
+.block .piSelection article:nth-child(odd) figure {
+  order: 2;
+}
+.block .piSelection h3 {
+  font-size: clamp(38px, 4vw, 78px);
+}
+.block .piProperty figure {
+  margin-inline: var(--pad);
+}
+.block .piProperty figure img {
+  height: clamp(350px, 62svh, 860px);
+  object-position: 68% 52%;
+}
+.block .piProperty figure button {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+}
+.block .piHeadline {
+  align-items: end;
+  padding-block: 2.4vw;
+}
+.block .piHeadline .piLink {
+  border: 0;
+  margin-bottom: 16px;
+}
+.block .piHeadline strong {
+  display: block;
+  font-size: clamp(24px, 2.2vw, 52px);
+  font-weight: 490;
+  letter-spacing: -0.04em;
+  text-align: right;
+  margin-bottom: 14px;
+}
+.block .piFacts dl {
+  margin: 0;
+}
+.block .piFacts dl > div {
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
+}
+.block .piFacts dd {
+  text-transform: capitalize;
+  text-align: right;
+}
+.block .piBands > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4vw;
+  border-top: 1px solid var(--line);
+  padding-block: 22px;
+}
+.block .piBands a,
+.block .piBands a span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.block .piBands a {
+  min-height: 44px;
+}
+.block .piBands a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.block .piNext,
+.block.publication .farewell,
+.block.publication footer,
+.block .disclosure {
+  color: var(--paper);
+  background: var(--blue);
+}
+.block .piNext {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  padding: 32px var(--pad);
+  border-bottom: 1px solid var(--soft, #ffffff63);
+}
+.block .piNext img {
+  width: 22%;
+  aspect-ratio: 1.7;
+}
+.block .piNext h2,
+.block .farewell h2,
+.block footer .logo {
+  color: var(--paper);
+}
+.block .piNext > svg {
+  color: white;
+  border-color: #fff9;
+  padding: 9px;
+  margin-left: auto;
+}
+.block .farewell h2 {
+  margin-top: 12px;
+}
+.block .farewell .btn {
+  background: var(--paper);
+  color: var(--blue);
+}
+.block .farewell .btn:hover {
+  background: var(--cloud);
+}
+.block footer {
+  border-block: 1px solid #fff6;
+}
+.block footer .logo:before {
+  filter: brightness(0) invert(1);
+}
+.block .disclosure {
+  padding: 24px var(--pad) 84px;
+  text-align: left;
+}
+.block .correspondence .request {
+  background: var(--cloud);
+}
+.block .correspondence small {
+  text-transform: lowercase;
+}
+.block .sheet .request {
+  --accent: var(--blue);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .block .piScene .spotHome,
+  .block .piScene .piInterior {
+    transition: opacity 0.48s cubic-bezier(0.17, 0.7, 0.3, 1);
+  }
+  .block .piScene:after {
+    transition: opacity 0.36s;
+  }
+  .block .piLens,
+  .block .piProperty figure > div,
+  .block .viewingNotes img {
+    animation: indexPlate 0.55s ease-out;
+  }
+  .block .piListings figure img,
+  .block .piLink svg,
+  .block .piSlogan .btn svg {
+    transition: transform 0.5s;
+  }
+  .block .piListings a:hover img {
+    transform: scale(1.045);
+  }
+  .block .piLink:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .block .piSlogan .btn:hover svg {
+    transform: translateY(3px);
+  }
+  @keyframes indexPlate {
+    from {
+      opacity: 0.78;
+      transform: scale(1.025);
+    }
+  }
+}
+@media (min-width: 950px) and (max-width: 1120px) {
+  .block.publication .brandHead nav:not(.shown) {
+    display: flex;
+    gap: 20px;
+  }
+  .block.publication .menu {
+    display: none;
+  }
+  .block.publication .brandHead > .btn {
+    margin-left: 0;
+  }
+}
+@media (max-width: 1240px) {
+  .block .piRail {
+    gap: 18px;
+    padding-right: 212px;
+  }
+  .block .piPager,
+  .block .piPrice {
+    gap: 8px;
+  }
+  .block .piMetric {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .block .piMetric svg {
+    width: 20px;
+  }
+  .block .piIdentity {
+    padding-left: 2vw;
+    min-width: 15vw;
+  }
+  .block .piListings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3vw;
+  }
+  .block .criteria {
+    justify-content: start;
+    gap: 12px;
+  }
+  .block .criteria .outline {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 1040px) {
+  .block .piRail {
+    padding-right: var(--pad);
+    padding-bottom: 66px;
+    min-height: 149px;
+  }
+  .block .piScene {
+    height: max(575px, calc(100svh - 149px));
+  }
+  .block .piSlogan h1 {
+    font-size: 8.6vw;
+  }
+  .block .piSlogan p {
+    font-size: 17px;
+  }
+  .block .piPlan {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  }
+  .block .piPlan .outline {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  .block .piIntro h1,
+  .block .piHeadline h1 {
+    font-size: 7.1vw;
+  }
+  .block .piSectionTitle h2,
+  .block .piPlan h2 {
+    font-size: 5.2vw;
+  }
+  .block .piBands > div {
+    gap: 2vw;
+  }
+}
+@media (max-width: 949px) {
+  .block .brandHead nav.shown a {
+    font-size: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .block .brandHead nav.shown {
+    background: var(--paper);
+    color: var(--blue);
+    padding-block: 6px 22px;
+  }
+  .block .piPager span {
+    display: none;
+  }
+  .block .piLens img {
+    object-position: 46% center;
+  }
+  .block .piSlogan p {
+    max-width: 26ch;
+  }
+  .block .piPlan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    text-align: center;
+  }
+  .block .piPlan h2,
+  .block .piPlan p {
+    max-width: none;
+  }
+  .block .piPlan p {
+    max-width: 42ch;
+    margin: 15px auto;
+  }
+  .block .piPlan .row {
+    justify-content: center;
+  }
+  .block .floorStage {
+    max-width: min(67svh, 82vw);
+  }
+  .block .piPlan .row {
+    gap: 8px;
+  }
+  .block .piPlan .outline {
+    padding-inline: 16px;
+  }
+  .block .piBands > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .block .piBands h3 {
+    grid-column: 1/-1;
+  }
+}
+@media (max-height: 670px) and (min-width: 710px) {
+  .block .piScene {
+    height: 560px;
+  }
+  .block .piSlogan h1 {
+    font-size: clamp(72px, 8vw, 96px);
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .block .piScene {
+    align-items: start;
+    padding-top: clamp(104px, 13svh, 172px);
+  }
+  .block .piSlogan h1 {
+    font-size: clamp(58px, min(13.9vw, 9.6svh), 108px);
+  }
+  .block .piSlogan p {
+    max-width: 30ch;
+  }
+  .block .indexControls {
+    left: 68%;
+    top: 76%;
+  }
+  .block .piLens img {
+    object-position: 57% 55%;
+  }
+  .block .spotHome {
+    transform-origin: 72% 73%;
+  }
+  .block .piScene:after {
+    background: linear-gradient(
+      #e1efff 0%,
+      #e1effff5 27%,
+      #e1efffc7 43%,
+      transparent 68%
+    );
+  }
+}
+@media (max-width: 700px) {
+  .block.publication {
+    --pad: 5vw;
+  }
+  .block .brandHead {
+    gap: 4px;
+    padding: 12px var(--pad);
+  }
+  .block.publication .brandHead .logo {
+    font-size: clamp(18px, 4.9vw, 25px);
+    gap: 4px;
+  }
+  .block.publication .brandHead > .btn {
+    font-size: 14px;
+    gap: 6px;
+    max-width: none;
+    padding: 9px 13px;
+    min-height: 44px;
+  }
+  .block .brandHead .btn:after {
+    display: none;
+  }
+  .block .brandHead .menu {
+    margin-right: -10px;
+  }
+  .block .piScene {
+    height: max(528px, calc(100svh - 178px));
+    padding-top: clamp(88px, 11svh, 120px);
+    align-items: start;
+  }
+  .block .piSlogan h1 {
+    font-size: clamp(54px, min(16vw, 8.85svh), 83px);
+  }
+  .block .piSlogan p {
+    font-size: 16px;
+    margin: 15px 0 18px;
+    line-height: 1.37;
+  }
+  .block .piSlogan .btn {
+    font-size: 15px;
+    min-height: 45px;
+    padding: 11px 19px;
+    gap: 20px;
+  }
+  .block .piLens img {
+    object-position: 60% 43%;
+  }
+  .block .indexControls button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .block .indexControls {
+    left: 70%;
+    top: 77%;
+  }
+  .block .piRail {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 5px 14px;
+    min-height: 178px;
+    padding: 14px var(--pad) 65px;
+  }
+  .block .piIdentity {
+    grid-area: 1/1/2/3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0;
+    border: none;
+  }
+  .block .piIdentity strong {
+    font-size: clamp(24px, 6.4vw, 36px);
+  }
+  .block .piIdentity span {
+    display: none;
+  }
+  .block .piPrice {
+    grid-area: 1/3;
+    justify-self: end;
+    font-size: 19px;
+  }
+  .block .piPrice svg {
+    width: 26px;
+    height: 26px;
+    padding: 1px;
+    border: none;
+  }
+  .block .piPager {
+    grid-area: 2/3;
+    justify-self: end;
+  }
+  .block .piPager span {
+    display: block;
+    font-size: 13px;
+  }
+  .block .piPager i {
+    padding: 0 1px;
+  }
+  .block .piPager button {
+    width: 44px;
+    height: 44px;
+  }
+  .block .piMetric {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .block .piMetric svg {
+    width: 17px;
+  }
+  .block .piSectionTitle h2,
+  .block .piPlan h2,
+  .block h2 {
+    font-size: clamp(36px, 9.2vw, 53px);
+  }
+  .block .piSectionTitle {
+    align-items: start;
+    gap: 10px;
+    flex-direction: column;
+    margin-bottom: 14px;
+  }
+  .block .piSectionTitle .piLink {
+    display: none;
+  }
+  .block .piListings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .block .piListings article .pic {
+    aspect-ratio: 1.5;
+  }
+  .block .piListings article a > div {
+    margin: 16px 0 6px;
+  }
+  .block .piListings h3 {
+    font-size: clamp(25px, 6.75vw, 38px);
+  }
+  .block .piListings small,
+  .block .piCompare {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .block .piListings small {
+    max-width: calc(100% - 86px);
+  }
+  .block .piListings small svg:last-child {
+    margin-left: 2px;
+  }
+  .block .criteria,
+  .block .criteria .row {
+    width: 100%;
+  }
+  .block .criteria .row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr 1fr;
+    gap: 4px;
+  }
+  .block .criteria .outline {
+    font-size: 14px;
+    padding-inline: 3px;
+    white-space: nowrap;
+  }
+  .block .criteria {
+    padding: 16px 0 0;
+    gap: 8px;
+  }
+  .block #Homes .criteria .resetFilters {
+    border: none;
+    text-decoration: underline;
+    padding-inline: 0;
+  }
+  .block #Homes .resetFilters {
+    font-size: 14px;
+  }
+  .block .propertyPair dl > div {
+    display: grid;
+    gap: 3px;
+    padding-block: 9px;
+    font-size: 14px;
+  }
+  .block .propertyPair strong {
+    min-height: 2.5em;
+  }
+  .block .propertyPair img {
+    aspect-ratio: 1.2;
+  }
+  .block .piPlan .outline {
+    padding-inline: 12px;
+  }
+  .block .piPlan .row {
+    margin-top: 22px;
+  }
+  .block .piPlan p {
+    font-size: 16px;
+    line-height: 1.42;
+  }
+  .block .adjust button {
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+  .block .floorStage {
+    max-width: 100%;
+    aspect-ratio: 1.16;
+  }
+  .block .viewingNotes,
+  .block .piCheck,
+  .block .piIntro,
+  .block .piFacts,
+  .block .piSelection article,
+  .block .piStatement {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .block .viewingNotes figure {
+    order: 2;
+  }
+  .block .viewingNotes .pic {
+    aspect-ratio: 1.4;
+  }
+  .block .piCheck input {
+    max-width: 22px;
+  }
+  .block .piIntro h1,
+  .block .piHeadline h1 {
+    font-size: clamp(50px, 12vw, 74px);
+  }
+  .block .piIntro,
+  .block .piHeadline {
+    padding: 32px var(--pad);
+  }
+  .block .piIntro > div p {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+  .block .piIntro.pi-listings {
+    min-height: 335px;
+    background-position: 57% bottom;
+    align-items: start;
+    background-image:
+      linear-gradient(150deg, #e0eeff 14%, #d5e8ffbd 40%, transparent 71%),
+      url(/art/pi-balcony-md.webp);
+  }
+  .block .piIntro.pi-listings p {
+    max-width: 19ch;
+  }
+  .block .piSelection article:nth-child(odd) figure {
+    order: 0;
+  }
+  .block .piSelection article + article {
+    margin-top: 48px;
+  }
+  .block .piGallery .prints,
+  .block .piGallery .prints:has(> button:nth-child(2):last-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .block .piGallery .prints .pic {
+    aspect-ratio: 1.5;
+  }
+  .block .piHeadline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 5px;
+  }
+  .block .piHeadline > div:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .block .piHeadline strong {
+    margin: 0;
+    font-size: 21px;
+  }
+  .block .piHeadline .btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+  .block .piProperty figure img {
+    height: 43svh;
+    min-height: 285px;
+  }
+  .block .piProperty figure button {
+    bottom: 16px;
+    left: 16px;
+  }
+  .block .piFacts dl > div {
+    padding-block: 13px;
+    font-size: 15px;
+  }
+  .block .piBands > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .block .piNext img {
+    display: none;
+  }
+  .block .piNext h2 {
+    font-size: 30px;
+  }
+  .block .piNext > svg {
+    flex: none;
+  }
+}
+@media (max-width: 375px) {
+  .block.publication .brandHead > .btn {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .block .piPager span {
+    display: none;
+  }
+  .block .piRail {
+    column-gap: 9px;
+  }
+  .block .piPlan .outline {
+    padding-inline: 9px;
+  }
+  .block .piListings small svg {
+    display: none;
+  }
+  .block .piListings small svg:last-child {
+    display: block;
+  }
+  .block .criteria .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) and (min-aspect-ratio: 9/10) {
+  .block .piScene:after {
+    background: linear-gradient(90deg, #e6f2fffa, transparent 83%);
+    opacity: 1;
+  }
+  .block .piSlogan h1 {
+    font-size: 57px;
+  }
+}
+
+.block .floorCanvas[aria-hidden="true"] {
+  visibility: hidden;
+}
+.block .floorCanvas[aria-hidden="false"] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.block .floorCanvas:active {
+  cursor: grabbing;
+}
+.block .piTour[data-intro="false"] .piSlogan p {
+  max-width: 32ch;
+}
+.block .piTour[data-intro="false"] .piSlogan h1 {
+  font-size: clamp(70px, min(8.2vw, 14svh), 148px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .block .piSlogan h1 {
+    animation: piEnter 0.54s cubic-bezier(0.18, 0.68, 0.22, 1);
+  }
+  @keyframes piEnter {
+    from {
+      opacity: 0.6;
+      transform: translateY(14px);
+    }
+  }
+}
+@media (max-width: 950px) {
+  .block .piTour[data-intro="false"] .piSlogan p {
+    max-width: 28ch;
+  }
+}
+@media (max-width: 700px) {
+  .block .piSlogan p {
+    max-width: 32ch;
+  }
+  .block .piTour[data-intro="false"] .piSlogan h1 {
+    font-size: clamp(52px, min(15vw, 8.4svh), 80px);
+  }
+  .block .piTour[data-intro="false"] .piSlogan p {
+    max-width: 33ch;
+  }
+}
+@media (max-width: 355px) {
+  .block.publication .brandHead {
+    gap: 7px;
+    padding-inline: 12px;
+  }
+  .block.publication .brandHead .logo {
+    font-size: 16px;
+    letter-spacing: -0.06em;
+  }
+  .block.publication .brandHead > .btn {
+    white-space: nowrap;
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .block .piRail {
+    min-height: 154px;
+    padding-block: 10px 55px;
+    gap: 2px 10px;
+  }
+  .block .piScene {
+    height: max(513px, calc(100svh - 154px));
+  }
+  .block .piPager {
+    gap: 3px;
+  }
+  .block .piSlogan p {
+    font-size: 15px;
+  }
+}

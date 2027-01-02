@@ -264,3 +264,145 @@
     grid-row: 1/3;
   }
 }
+
+.still .botanical {
+  background: #e1ecdb;
+}
+.lotusWell {
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: 1.22;
+}
+.lotusWell:before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  box-shadow:
+    0 0 0 1px #74968155,
+    0 0 0 20px #f2ffe836,
+    0 0 0 21px #73977c44,
+    0 0 0 40px #f1ffe845;
+  border-radius: 50%;
+}
+.lotus {
+  position: relative;
+  transform-style: preserve-3d;
+  width: 90%;
+  aspect-ratio: 1;
+  transition: transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  --petal: #fff6df;
+  --tip: #d396aa;
+  --base: #edb83c;
+}
+.lotus[data-scent="1"] {
+  --tip: #6b9165;
+  --petal: #dce9ae;
+  --base: #5f8c66;
+}
+.lotus[data-scent="2"] {
+  --tip: #ddd4c7;
+  --petal: #fff;
+  --base: #efc171;
+}
+.lotus i {
+  position: absolute;
+  bottom: 50%;
+  left: 33%;
+  width: 34%;
+  height: 51%;
+  transform-origin: 50% 100%;
+  border-radius: 50% 50% 48% 52% / 78% 78% 25% 25%;
+  background: radial-gradient(
+    ellipse at bottom,
+    var(--base) 2%,
+    var(--petal) 47%,
+    var(--tip) 99%
+  );
+  box-shadow:
+    inset 6px 2px 12px #fff8,
+    inset -8px 2px 14px #54321f1f,
+    0 6px 17px #18160930;
+}
+.lotus i:nth-child(even) {
+  height: 35%;
+  width: 23%;
+  left: 38.5%;
+}
+.still .botanical h3 {
+  font-size: clamp(32px, 3vw, 56px);
+  font-style: italic;
+}
+.still .surface > div > p {
+  font-size: 16px;
+  font-weight: 550;
+}
+.still.publication .chapter {
+  background: #ebe7dd;
+  padding-block: 5vw;
+}
+.still.publication .chapter > .pic,
+.still.publication .item > .pic {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 1px solid #45283e44;
+  outline-offset: 10px;
+}
+.still .item .stack small {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+.still .notes {
+  background: #dfebde;
+}
+@media (max-width: 700px) {
+  .still .surface > div {
+    gap: 12px;
+  }
+  .still .surface > div > p {
+    font-size: 14px;
+  }
+  .still .lotusWell {
+    margin: 0 5vw;
+  }
+  .still.publication .chapter {
+    padding-block: 44px;
+  }
+  .still.publication .chapter > .pic,
+  .still.publication .item > .pic {
+    width: 85%;
+    justify-self: center;
+  }
+  .still .botanical .outline {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
+
+.still .ritualPace {
+  background: #e3ecde;
+  color: #331833;
+}
+.ritualPace ol {
+  list-style: none;
+  padding: 0;
+}
+.ritualPace li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 1em;
+  align-items: center;
+  padding-block: 1em;
+  border-top: 1px solid #44373360;
+  font-size: clamp(17px, 1.45vw, 28px);
+}
+.ritualPace b {
+  font:
+    italic 400 clamp(28px, 3vw, 44px) Georgia,
+    serif;
+}
+.ritualPace b small {
+  font: 400 14px sans-serif;
+}

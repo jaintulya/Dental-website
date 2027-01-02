@@ -88,24 +88,27 @@ try {
     await page.goto(base + "/wedding-photography");
     await shot("cover");
     const frames = [];
-    for (const [i, pos] of [0.02, 0.52, 0.96].entries()) {
+    // The first viewport moves the chosen portrait into the book. Sample each page turn after that.
+    for (const [i, pos] of [0.02, 0.42, 0.67, 0.96, 0.02].entries()) {
       await page.evaluate((p) => {
-        const el = document.querySelector(".passage");
+        const el = document.querySelector(".albumScene");
         window.scrollTo(
           0,
-          el.offsetTop - 44 + p * (el.offsetHeight - innerHeight),
+          el.offsetTop +
+            p * (el.offsetHeight - el.firstElementChild.offsetHeight),
         );
       }, pos);
       await shot("sequence" + i);
       frames.push(
         await page
-          .locator(".passage img")
+          .locator(".albumScene .paperTurn")
           .evaluateAll((images) =>
-            images.map((x) => getComputedStyle(x).clipPath),
+            images.map((x) => getComputedStyle(x).transform),
           ),
       );
     }
-    if (new Set(frames.map((x) => JSON.stringify(x))).size !== 3)
+    assert.deepEqual(frames.at(-1), frames[0]);
+    if (new Set(frames.map((x) => JSON.stringify(x))).size !== 4)
       errors.push(["sequence", width, frames]);
     await page.goto(base + "/wedding-photography/stories/in-crimson");
     await page

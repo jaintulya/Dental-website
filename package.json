@@ -18,7 +18,11 @@
     "details": "node tests/details.mjs"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.36",
+    "@astryxdesign/theme-neutral": "^0.7.36",
     "@hookform/resolvers": "^7.0.14",
+    "@lucasmarkes/hairline": "^0.5.1",
+    "@stylexjs/stylex": "^0.19.2",
     "@types/three": "^0.188.0",
     "framer-motion": "^15.0.2",
     "gsap": "^3.15.1",

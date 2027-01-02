@@ -181,3 +181,105 @@
     aspect-ratio: 1.28;
   }
 }
+
+.emerald .runSheet {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 44%;
+  gap: 7vw;
+  background: #4a143e;
+  color: #ffeff5;
+  overflow: hidden;
+}
+.runSheet h2 {
+  margin: 20px 0 30px;
+  font-size: clamp(52px, 6.5vw, 135px);
+  line-height: 0.9;
+}
+.runSheet h2 i {
+  color: #ffc6df;
+}
+.runSheet ol {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+}
+.runSheet li {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  padding: 16px 0;
+  border-top: 1px dashed #fff8;
+  font-size: clamp(17px, 1.3vw, 27px);
+}
+.runSheet li b {
+  color: #ffe6a6;
+}
+.runSheet figure {
+  padding: 14px;
+  background: #fff5d5;
+  color: #55163f;
+  rotate: 4deg;
+  perspective: 1300px;
+}
+.runSheet figure img {
+  aspect-ratio: 0.95;
+}
+.runSheet figcaption {
+  padding: 18px 8px 6px;
+  font-weight: 600;
+}
+.runSheet .outline[aria-pressed="true"] {
+  background: #fff5bc;
+  color: #481640;
+}
+.emerald .item {
+  background: #ffdfef;
+  overflow: hidden;
+}
+.emerald .item > .pic {
+  aspect-ratio: 1.05;
+  border: 10px solid #fff9ef;
+  rotate: -3deg;
+}
+.emerald .inviteCopy small {
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+.emerald .inviteCopy .btn {
+  padding: 16px 25px;
+}
+.emerald .brandHead nav a {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .runSheet figure img {
+    animation: stageTurn 0.72s ease-out;
+    transform-origin: bottom;
+  }
+  @keyframes stageTurn {
+    from {
+      transform: rotateX(27deg) translateZ(-28px);
+    }
+  }
+}
+@media (max-width: 700px) {
+  .emerald .runSheet {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .runSheet figure {
+    margin: 0 3vw 6vw;
+  }
+  .runSheet figure img {
+    aspect-ratio: 1.32;
+  }
+  .runSheet .row {
+    gap: 6px;
+  }
+  .runSheet .outline {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}

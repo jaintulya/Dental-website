@@ -11,6 +11,8 @@ import "@fontsource/anton";
 import { Runway, Services } from "./runway";
 import "./brand.css";
 import "./editorial.css";
+import { Scene } from "@/studio/scroll-study";
+import "./direction.css";
 const g = {
   ...config,
   mark: (
@@ -25,47 +27,65 @@ function Chair() {
   const [i, set] = useState(0),
     [gloss, toggle] = useState(false);
   return (
-    <section className="wrap duo chair">
-      <div className="stack">
-        <small>01　/　Signature cuts</small>
-        <h2>
-          In the chair<span>.</span>
-        </h2>
-        <Picks
-          label="Shape"
-          items={["Sharp", "Soft", "Curly"]}
-          value={i}
-          change={set}
-        />
-        <p>{entries[i].desc}</p>
-        <label>
-          <input
-            type="checkbox"
-            checked={gloss}
-            onChange={() => toggle(!gloss)}
-          />{" "}
-          Add a gloss finish
-        </label>
-        <strong aria-live="polite">
-          {45 + 15 * i + (gloss ? 15 : 0)} minutes · ₹
-          {[1400, 1700, 2100][i] + (gloss ? 500 : 0)}
-        </strong>
-        <div className="cutLinks">
-          {entries.map((entry) => (
-            <a key={entry.slug} href={"/salon/details/" + entry.slug}>
-              {entry.name} ↗
-            </a>
-          ))}
+    <Scene name="salonMirror" travel={78}>
+      <section className="wrap duo chair">
+        <div className="stack">
+          <small>01　/　Signature cuts</small>
+          <h2>
+            In the chair<span>.</span>
+          </h2>
+          <Picks
+            label="Shape"
+            items={["Sharp", "Soft", "Curly"]}
+            value={i}
+            change={set}
+          />
+          <p>{entries[i].desc}</p>
+          <label>
+            <input
+              type="checkbox"
+              checked={gloss}
+              onChange={() => toggle(!gloss)}
+            />{" "}
+            Add a gloss finish
+          </label>
+          <strong aria-live="polite">
+            {45 + 15 * i + (gloss ? 15 : 0)} minutes · ₹
+            {[1400, 1700, 2100][i] + (gloss ? 500 : 0)}
+          </strong>
+          <div className="cutLinks">
+            {entries.map((entry) => (
+              <a key={entry.slug} href={"/salon/details/" + entry.slug}>
+                {entry.name} ↗
+              </a>
+            ))}
+          </div>
+          <Ask g={g} item={entries[i].name + (gloss ? " with gloss" : "")} />
         </div>
-        <Ask g={g} item={entries[i].name + (gloss ? " with gloss" : "")} />
-      </div>
-      <figure key={i}>
-        <Pic src={entries[i].img} alt={entries[i].name} />
-        <figcaption>
-          0{i + 1} / {entries[i].name}
-        </figcaption>
-      </figure>
-    </section>
+        <div className="mirrorWings">
+          {[-1, 1].map((step) => {
+            const next = (i + step + entries.length) % entries.length;
+            return (
+              <button
+                type="button"
+                aria-label={"Try " + entries[next].name}
+                key={step}
+                onClick={() => set(next)}
+              >
+                <Pic src={entries[next].img} alt="" />
+                <span aria-hidden="true">{step === 1 ? "→" : "←"}</span>
+              </button>
+            );
+          })}
+          <figure key={i}>
+            <Pic src={entries[i].img} alt={entries[i].name} />
+            <figcaption>
+              0{i + 1} / {entries[i].name}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </Scene>
   );
 }
 
@@ -331,6 +351,7 @@ function CutDetail({ index }: { index: number }) {
           </p>
         </div>
       </section>
+      <Mirror cut={index} />
       <section className="cutEdit paired">
         <Album
           photos={item.photos.map((src) => [
@@ -346,6 +367,50 @@ function CutDetail({ index }: { index: number }) {
     </>
   );
 }
+function Mirror({ cut }: { cut: number }) {
+  const [side, set] = useState(0);
+  const advice = [
+    [
+      "A smooth line",
+      "Part damp hair down the middle and comb the ends straight. Tuck one side behind the ear for a clean outline.",
+      "A soft bend",
+      "Switch to a deep side part. Wind the front sections loosely around large rollers, then release and finger-comb.",
+    ],
+    [
+      "Easy movement",
+      "Twist the lengths into two loose sections while damp. Unwind once dry and rake the layers apart.",
+      "A full crown",
+      "Set the top layer on large rollers, away from your face. Release, flip the part and shake out the roots.",
+    ],
+    [
+      "Soft definition",
+      "Smooth leave-in conditioner over very wet lengths. Scrunch upwards with a cotton tee and let each curl settle.",
+      "A lifted silhouette",
+      "Mist the outer curls with water and wind loose strands around one finger. Once dry, lift just at the roots with a wide pick.",
+    ],
+  ][cut];
+  return (
+    <section className="mirrorEdit wrap duo">
+      <div className="stack">
+        <small>One cut / two finishes</small>
+        <h2>In the mirror.</h2>
+        <Picks
+          label="Finish"
+          items={["Everyday", "Evening"]}
+          value={side}
+          change={set}
+        />
+      </div>
+      <div aria-live="polite">
+        <div key={side}>
+          <h3>{advice[side * 2]}</h3>
+          <p>{advice[side * 2 + 1]}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Page({ section = "", detail = -1 }: Props) {
   const home = !section && detail < 0;
   return (

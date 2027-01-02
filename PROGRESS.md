@@ -130,3 +130,121 @@ The pinned program selector supersedes the earlier free rotation. On /gym and /g
 Gym pages now use full photographic openings, a class board, a linked plan comparison, equipment tours and coaching notes. Salon pages use individual editorial covers, pricing by service category, a six-look gallery, selectable stylist specialisations and aftercare notes. The two sites share the existing navigation, disclosure and separate enquiry flows. The optional opening in studio/site.tsx leaves other sites on their original layout.
 
 Chrome checks confirmed the same plate position at five points in the forward and reverse sequence at 360, 390, 430, 768, 1024, 1440 and 1920 px. Removed the initial tilt on phones after observing a delayed movement at 360 px. Tightened the small-screen timetable and moved Continue above the Portfolio control. tests/campaign-inner.mjs exercises wheel input and waits for the selected program, replacing a fixed 300 ms delay that occasionally read the old state. Desktop and mobile passes covered skipping, program filters, membership links, prices, stylists, gallery controls, demo drafts and developer links. tests/campaign.mjs verifies release, manual input, touch, keyboard and reduced motion. Production build, lint, type checks, unit tests and the 13-site journey suite passed. Browser tests used local Chrome and emulated touch, without sending any messages or deploying.
+
+## Supper · restaurant redesign
+
+Rebuilt /restaurant, its five sections and six dish pages around a vegetarian feast for two. Preserved searchable dishes, gallery, copy-only enquiries and the portfolio switcher. New biryani artwork generated for this demo, converted to three WebP sizes.
+
+- Updated restaurant preview images with npm run previews -- --restaurant. No deployment.
+- Next production export passed. Chrome checked all 12 routes at 320, 360, 390, 430, 768, 1024, 1440 and 1920 px. No detected overflow, image failures, duplicate h1 or automated WCAG A/AA issues in the desktop checks. Inspected screenshots and fixed headline spacing, duplicate page openings and gallery crops.
+- At 390 and 1440 px verified both the local site and qa-output/restaurant/Supper.html. Checked scroll rotation, course switching, menu filters and reset, gallery keys, FAQs, detail navigation, enquiry previews and the developer WhatsApp URL. The standalone file links to the local preview on port 3221 for other portfolio sites.
+- Landing-page checker reported zero fixes. Reviewed its dollar-price warning against the visible rupee price. Used the project Playwright Chrome runner for screenshots because Python Playwright was unavailable.
+
+## Shared website switcher
+
+Implemented in studio/ui.tsx and studio/site.css. Scope limited to the shared portfolio control. Added website previews, swipe and arrow controls and a direct jump menu. Retained the dashboard link and developer enquiry for the current site.
+
+- Verified npm run build, lint, typecheck and unit tests. The expanded tests/portfolio-dock.mjs passed 52 checks across all 13 demos and representative inner pages at 390 and 1440 pixels, including current-site WhatsApp destinations and links to the dashboard. No messages sent.
+- Checked touch layouts from 320 to 1440 pixels, reduced motion and landscape. Restored icons at widths below 371px. An instant synthetic fling suppressed the next Chrome click, while a timed swipe followed by a tap passed. Standalone Supper HTML refreshed with the same switcher and tested against the local preview on port 3221. No publication or push.
+
+## Individual portfolio expansion
+
+Completed the nine sites from Property Index through Wedding Stories first, then Dental Studio, Strength Club, Élan Salon and Supper. Preserved existing routes, original hero directions and fictional business disclosures.
+
+- Updated all 13 demos, including nine new locally generated WebP scenes. Added dedicated selectors, depth effects and business-specific guides. The dashboard layout stays in place. Preview captures now omit the floating switcher.
+- First production review passed 119 internal routes and all 13 homepages at eight widths. Verified new controls at 390 and 1440 pixels. Resolved the wedding layout overflow and restaurant menu heading hierarchy. Follow-up work and final checks are recorded below.
+
+### Detail pages and final review
+
+- Property Index now switches between exterior and interior views and has a viewing guide. Interior Studio has tactile material swatches and project phases. Island Retreat has a changing dining menu and room directories.
+- Study Room has a turnable geometry model and practice exercises. Detail Works pairs finish selection with a service-specific work order. Day Spa has a dimensional flower and timed ritual breakdowns.
+- Shared Living has an illustrated day tour. Event Studio includes running orders by occasion. Wedding Stories has an interactive print table and illustrated story openers.
+- Dental Studio has appointment question cards. Strength Club has changing session splits. Élan Salon has daytime and evening finish guides. Supper has reversible kitchen notes. Supper’s portable preview is refreshed. The standalone checker’s currency hint was reviewed against the visible rupee price.
+- Production build, lint, type checking and 3 unit tests passed. Chrome verified the dashboard and 13 demos with 129 links. Internal-page checks passed on 119 routes. Tested 320, 360, 390, 430, 768, 1024, 1440 and 1920 pixel layouts. Automated accessibility checks ran at desktop width. Reviewed selected desktop and mobile screenshots visually. Fixed the Supper gallery tap area and wrapped its hours at 200% zoom.
+- New interaction tests in tests/experience-upgrades.mjs passed 30 site and viewport combinations. Journey checks passed including 3D controls and static fallbacks. Dock checks passed 52 combinations. The Property Index image stays inside its frame throughout the 3D entrance and view toggle on five tested widths. All 132 exported sample pages contain the portfolio control.
+- Local review file qa-output/Review.html links desktop and phone screenshots and the live local routes on port 3221. Use QA_BASE_URL=http://127.0.0.1:3221 for the test scripts. Tests used Chrome viewport emulation. No external messages, push or deployment.
+
+## Wedding Stories landing page refresh
+
+Reworked the photography homepage with existing fictional pricing, the studio’s wedding imagery, a crimson and ivory palette, an interactive twelve-photo gallery and selectable coverage options. Updated Wedding Stories previews only. The previous print inspection is available under Stories and Films.
+
+- Verified production build, lint for changed files, type checks, unit tests and user journeys. Chrome checked 11 links, all 10 internal routes, phone and desktop layouts across eight widths, 200% zoom, reduced motion, touch swipes, keyboard gallery navigation, full-size photographs, coverage and enquiry controls. The genuine developer link matches the existing wedding photography draft. No message was sent.
+- Standalone copy at qa-output/wedding/Wedding-Stories.html includes the sample pages. Other demos and dashboard links use the local server. The checker reported 0 fixes. It does not recognise rupee prices, so the ₹65,000 offer was checked visually. Used the project’s Chrome automation for screenshots as the Python screenshot dependency was unavailable. No push or deployment.
+
+## Wedding Stories cinematic edition
+
+Completed the Wedding Stories cover and all ten internal pages. The full-screen photographic hero uses responsive high-resolution stills. The home album has four spreads with reversible scroll turns and button navigation. Short screens and reduced motion use buttons. Individual stories have their own two-spread albums. Updated only the wedding preview in the shared collection.
+
+- Verified build, type checks, targeted lint, three unit tests, all sample journeys, all 10 wedding inner routes and 12 links from the landing page. The browser tests covered eight widths from 320 to 1920 px, desktop zoom, simulated mobile swipes, full-size prints, gallery keyboard navigation, package choices, contact and developer enquiry links. No messages sent.
+- Verified forward and reverse scroll turns in Chrome on both the local preview and qa-output/wedding/Wedding-Stories.html. Fixed the reduced-motion page shadow. The HTML checker reported zero fixes. Its price warning was checked against the visible INR offer.
+- tests/identity.mjs now measures the moving paper on the wedding homepage. Wedding checks passed. The broader test flags the separate Restaurant H1 at 320, 390 and 430 px. Restaurant was outside this task and left unchanged.
+- Review qa-output/wedding/album-desktop.jpg and album-mobile.jpg or visit /wedding-photography on port 3221. No deployment or push.
+
+## Wedding Stories — interactive redesign in progress
+Reviewed the live Maren, Aria Lens and FOLIO35 templates. Replacing the jump from full-screen banner to book with a draggable photograph sequence that resolves into the first spread. Scope stays within the wedding demo, its previews and verification.
+
+The cover now follows the chosen photo through to the album. Added a full-width silent stills player, filmstrip, compact print browsing, and motion on inner pages. Mobile journey test now dismisses the portfolio popover independently of the enquiry dialog. First QA pass caught a small mobile overflow from a tilted print, corrected locally before final verification.
+
+### Wedding Stories verification
+- Replaced the separate banner and album with seven draggable prints. Scrolling places the selected photograph into its matching opening spread, then turns four spreads. Arrow controls, touch, keyboard, reduced motion and short screens are supported.
+- Reworked the studio, stories, films, portfolio, packages, service and enquiry presentations. The films use three silent sequences of existing local photographs. The fictional enquiry and the separate Tulya Jain WhatsApp draft are preserved.
+- References reviewed in browser were Maren, Aria Lens and FOLIO35. Original components and CSS, no third-party template installed. No deployment.
+- Production build, focused ESLint, typecheck and unit tests passed. Browser checks passed for home and ten inner routes across eight widths from 320 to 1920, home zoom, links, mobile navigation, axe, image loading, hero drag and keyboard, film controls, gallery filters, matching album selection, reverse swipe and spread controls. All 13 journeys passed. Updated only the wedding preview captures.
+- The across-site identity audit passed the wedding sequence, with unrelated restaurant H1 overflow warnings at 320, 390 and 430 px still outstanding. Restaurant was outside this redesign.
+- Local preview http://127.0.0.1:3221/wedding-photography. Standalone wedding preview regenerated in qa-output/wedding/Wedding-Stories.html and checked in Chrome. Its cross-site navigation needs the local server. QA scripts and captures in qa-output/wedding are local only.
+
+## Twelve individual portfolio directions
+Wedding and dashboard layout unchanged. Research log and design decisions in [DESIGN-REFERENCES.md](DESIGN-REFERENCES.md). Separate scroll scenes and page layouts are scoped to the twelve sample sites.
+
+All twelve design directions implemented. Initial scroll checks on first eight passed pinning and uncovered a colliding flower style, oversized cube and a room photo crossing the heading. Updated all three. Checking the final four scenes and running the full internal route audit.
+
+Second review added the gym program selector and salon cut titles. Checked all 12 motion scenes on desktop and phone. Corrected contrast on course links, design notes and the property price. Reviewing secondary page compositions and testing the final build.
+
+### Local review ready
+
+- All 12 sites in DESIGN-REFERENCES.md have new art direction, a scroll scene and internal page styling. The dashboard layout and Wedding Stories were left in place. Refreshed the 12 desktop, mobile and share previews. No public deployment.
+- Added tests/scroll-scenes.mjs for forward and reverse movement, reduced motion and the gym selector. Corrected the desktop gym hit area, hotel mobile banner height and car paint labels after reviewing captures. Retested the affected designs.
+- Production export, focused ESLint, typecheck, three unit tests, verify (129 links), journeys (13 sites), experience-upgrades, campaign, covers, identity and scroll-scenes passed. Chrome automation checked 109 inner routes at 320, 360, 390, 430, 768, 1024, 1440 and 1920 px with desktop axe and phone/desktop captures. Rechecked the 17 gym and hotel inner routes after polishing. External WhatsApp links were inspected without sending messages. No physical-device or Safari testing.
+- Local preview http://127.0.0.1:3221/ . Restart with PORT=3221 and node scripts/serve.mjs after npm run build. Set QA_BASE_URL to this origin to run browser suites.
+- Local review files in qa-output/rework include redesign.jpg, mobile.jpg, scenes.jpg, internal.jpg, internal-mobile.jpg and routes.json. The local captures and exploratory scripts are ignored by Git.
+
+## Individual polish and tool compatibility
+
+Installed Hallmark and Unslop as Codex skills. Installed Hairline and Astryx React packages. Registered 21st.dev MCP and completed OAuth authorization. Reviewing and refining all 13 identities in place.
+
+- Unslop and Hallmark guided the polish review. Hallmark's standalone linter lacked Puppeteer, so Chrome screenshot and accessibility checks ran through the repository's Playwright tools.
+- Astryx renders the property filter reset within a local neutral scope. Hairline renders the coaching site's isometric columns with pointer motion disabled under reduced motion. 21st.dev is registered and authorized for the next Codex session.
+- Polished property filters, interior material sections, resort dining and room layouts, coaching geometry, detailing controls, spa rituals, hostel tour, event timeline, dental guides, gym schedule, salon chairs and prices, restaurant menu, and wedding gallery and coverage.
+- Production build and unit tests passed. Reviewed all homepages and one internal page per site at 360, 390 and 1440 CSS px, with 78 viewport and route checks and zero reported errors. Verified the new controls at 390 px and refreshed all 13 sample previews. Captures are in qa-output/rework/polish. Production dependency audit reported zero vulnerabilities.
+- Final browser audit passed 129 links and the final route audit passed 109 internal pages across the twelve non-wedding sites. Wedding Stories was covered by the separate mobile and desktop pass and the portfolio journey suite.
+- Desktop and mobile interaction state suite passed, including browser history and the static fallback for WebGL. Two moderate findings in the development dependency tree remain in minimatch and @isaacs/nonrecursive-glob-match.
+
+## Individual interaction pass
+
+Used Unslop for hierarchy, copy, spacing and interaction cleanup, and Hallmark for a rendered audit of all 13 sites. Puppeteer Core is isolated in the ignored QA folder. 21st.dev was excluded from this pass. The dashboard layout, portfolio enquiry flow and fictional disclosures remain in place.
+
+- Property Index compares two listings side by side with locally themed Astryx reset controls. Interior Studio pairs finish samples with a colour palette and project dimensions. Island Retreat has time-specific links and a captioned gallery.
+- Study Room adds a hint to the interactive geometry lesson with the existing Hairline terrain. Detail Works allows direct dragging and keyboard control of the finish comparison. Day Spa shows the timing of each ritual.
+- Shared Living has a room-specific move-in checklist and Hairline lockers. Event Studio expands individual timeline steps. Dental Studio lets visitors collect questions for their first visit.
+- Strength Club filters the schedule by program. Élan’s side mirrors change the selected haircut. Supper lets visitors shortlist dishes. Wedding Stories carries the chosen coverage into the demo enquiry. These selections are temporary page state.
+- Production export, lint on the updated React files, TypeScript and 3 unit tests passed. Chrome checked 129 links and 119 internal routes, including 10 wedding routes. All 119 passed image decoding and overflow checks at eight widths from 320 through 1920 px, with axe checks at 1440 px. No physical devices were used.
+- The 13 homepages and one internal page per site passed checks at 360, 390 and 1440 px. New regression coverage in tests/site-interactions.mjs passed 26 mobile and desktop cases. Portfolio journeys, forward and reverse scroll, gym program changes and reduced motion passed. Updated all sample previews. Review sheets are in qa-output/rework/home-390.jpg, home-1440.jpg, detail-390.jpg and detail-1440.jpg. No deployment.
+- Hallmark recorded 65 screenshots per full pass and retained all 146 links, 5 fields, 182 headings and 81 figures it tracked. The full comparison went from 36 to 23 FAIL findings. Fixed the last narrow wedding button and added a dark caption strip. A focused 15-shot recheck of wedding, resort and event pages cleared the button and caption findings. Combining the latest checks leaves 22 FAIL findings under Hallmark’s design rules. Nine relate to full-width hero margins at 1920 px, twelve to copy density and hero labels, and one to the salon header over its pinned runway. These choices preserve the existing compositions, demo text and menu access. Other suggestions include typography weight counts, deliberately staggered grids and section counts. Reports are in qa-output/rework/audit/after.log and qa-output/rework/audit/recheck/final.log.
+- Rebuilt after the last edits. Verified 133 unique document titles and descriptions, 13 separate icons, sample disclosures, eight header viewport widths, all 26 interaction cases and both directions of the 3D album on mobile and desktop. Rechecked the affected internal routes for the last three sites. The existing 30-case experience suite passed.
+
+## Interior Studio redesign
+
+Redesigned /interior-design and its eight internal routes. The old arched cover hid the room, the generic empty-room drawing did not line up with the photograph, and project details repeated the same layout as unrelated sites. The new design opens directly into a room tour with a custom doorway mark, warm wood, olive and plaster tones, touch and keyboard navigation and a detail point tied to each room. The three new images are fictional, generated specifically for this studio and encoded locally as responsive WebP files in public/art/atelier*. The sketch comparison uses a live edge filter on the same view, not an actual architectural drawing.
+
+- Project filtering, design services, interactive material samples, pricing, working process, gallery, floor plan, 3D model, sample contact form and portfolio dock are retained. Native document links avoid missing static segment requests from router prefetching. The dashboard uses the new Interior Studio preview. No changes to the other sites or dashboard layout in this pass. No push or deployment.
+- Production build, TypeScript, lint on the studio and its new regression test, and the three unit tests passed. Run node tests/interior-design.mjs against the static preview on port 3221 or set QA_BASE_URL. Verified swipe, room details, filters, sample selection, gallery, 3D rotation, reverse scroll, reduced-motion fallback, demo messages and the developer enquiry link. No message was sent.
+- Chrome viewport captures at 320, 360, 390, 768, 1024, 1440 and 1920 are in qa-output/atelier. All eight internal routes passed image, accessibility and overflow checks, with eight widths for overflow. Chrome emulation only. The Landing Page skill's standalone Python utilities could not run because only a Windows Store alias was available. Used Playwright, axe and Hallmark on the production export instead.
+- Hallmark rendered five captures with zero FAIL findings. Retained its three flagged design choices for physical samples large enough to inspect, compact section gaps and a short FAQ. Retained the fourth font weight for emphasis. See qa-output/atelier/audit.log and routes.json.
+
+## Property Index redesign
+
+Rebuilt /real-estate and all eleven internal routes around a daylight tour, a six-home catalogue and furnished 3D floor studies. The new balcony, lounge and portrait cover use generated architectural imagery exported to local WebP files. Each bedroom count has an illustrative layout. Scroll changes the camera, while drag, range and button controls let visitors choose an angle. A static SVG replaces WebGL on reduced motion or failure. The contact sample remains copy-only.
+
+- The production export, TypeScript, unit tests and ESLint passed. Three local lint warnings came from untracked QA scripts outside the release.
+- Reviewed screenshots in qa-output/estate. Chrome viewport checks at 320, 360, 390, 768, 1024, 1280, 1440 and 1920 passed for the cover. All eleven internal routes passed image decoding, automated accessibility checks and overflow checks at eight widths. These are browser simulations, not physical-device tests.
+- Run node tests/real-estate.mjs with QA_BASE_URL set to the local preview to repeat the Chrome interaction checks. Verified desktop rotation, reverse scroll, mobile reduced motion, home comparison, photo viewer, checklist, sample enquiry and developer WhatsApp link. No message sent. Portfolio journeys passed on all 13 samples and scroll scenes passed at 390 and 1440 px.

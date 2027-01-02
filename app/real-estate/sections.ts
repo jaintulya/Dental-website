@@ -11,8 +11,8 @@ export const pages = {
   ],
   about: [
     "About",
-    "We present each home with the same measurements so comparisons stay useful.",
-    "home3",
+    "We put the plan, price and outlook of each home in one place.",
+    "scene-real-estate",
   ],
   guide: [
     "Viewing guide",
@@ -21,7 +21,7 @@ export const pages = {
   ],
   contact: [
     "Viewing",
-    "Prepare a sample message with the details that matter to you.",
+    "Choose a home and a date to preview your viewing request.",
     "home0",
   ],
 } satisfies Record<string, [string, string, string]>;

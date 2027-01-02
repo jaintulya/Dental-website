@@ -1,0 +1,280 @@
+.rep.publication .clubCover {
+  background: #0a0908;
+}
+
+.rep .clubType .row > .btn {
+  box-shadow: none;
+}
+.rep .clubType small {
+  color: #fff5e3;
+}
+.rep.publication .clubType h1 span + span {
+  color: #ff610f;
+}
+.rep .gymTrack {
+  background: #ff570e;
+  color: #100e0c;
+}
+.rep .sprint {
+  min-height: 83svh;
+  display: grid;
+  align-content: center;
+  overflow: hidden;
+  padding: 6vw 0 4vw;
+  gap: 4vw;
+  background: repeating-linear-gradient(
+    120deg,
+    #00000009 0 2px,
+    transparent 2px 6px
+  );
+}
+.gymLanes {
+  position: relative;
+  perspective: 1250px;
+  height: min(53svh, 36vw);
+}
+.gymLanes figure {
+  width: 52vw;
+  height: 100%;
+  position: absolute;
+  left: 24vw;
+  top: 0;
+  overflow: hidden;
+  background: #100e0c;
+  transform: translateX(calc(var(--lane) * 95%))
+    rotateY(calc(-33deg * var(--lane)))
+    scale(calc(1 - 0.13 * max(var(--lane), -1 * var(--lane))));
+  box-shadow: 0 20px 30px #32090066;
+  --lane: calc(-2 * var(--travel));
+}
+.gymLanes figure:nth-child(2) {
+  --lane: calc(1 - 2 * var(--travel));
+}
+.gymLanes figure:last-child {
+  --lane: calc(2 - 2 * var(--travel));
+}
+.gymLanes figure img {
+  height: 100%;
+  opacity: 0.9;
+}
+.gymLanes figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #000e);
+  padding: 10% 6% 5%;
+  color: var(--chalk);
+  font: 400 clamp(25px, 4.6vw, 120px)/1 Anton;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.gymLanes figcaption b {
+  color: #ff650f;
+  margin-right: 3%;
+  font-weight: 400;
+}
+.rep .sprint > a {
+  justify-self: center;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  background: #111;
+  color: var(--chalk);
+  transform: skew(-8deg);
+}
+.rep.publication .floorCover {
+  background: #10100f;
+}
+.rep.publication .floorCover > .pic {
+  mask-image: none;
+  clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
+}
+.rep.publication .floorCover:before {
+  background:
+    linear-gradient(90deg, #0b0b0c 13%, #10100f90 40%, transparent 88%),
+    linear-gradient(transparent 55%, #09070694);
+}
+.rep .floorIndex {
+  color: #ff631c;
+}
+.rep .floorLabel {
+  border-top: 2px solid;
+  padding-top: 14px;
+}
+.rep .floorTour .prints button .pic {
+  clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+}
+.rep.publication .request {
+  border-left: 5px solid var(--accent);
+  padding-left: 4vw;
+}
+@media (min-width: 950px) {
+  .rep.publication .clubType {
+    padding-top: 8.5vw;
+    padding-bottom: 7.2vw;
+  }
+  .rep.publication .clubType h1 {
+    font-size: 8.3vw;
+  }
+  .rep.publication .clubCover .lift {
+    object-position: 52% center;
+  }
+}
+@media (max-width: 760px) {
+  .rep .sprint {
+    min-height: 68svh;
+    gap: 28px;
+  }
+  .gymLanes {
+    height: 46svh;
+  }
+  .gymLanes figure {
+    width: 73vw;
+    left: 13.5vw;
+  }
+  .gymLanes figcaption {
+    font-size: 7vw;
+  }
+  .rep.publication .floorCover > .pic {
+    clip-path: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rep .floorCover > .pic {
+      animation: powerPull linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes powerPull {
+      to {
+        transform: perspective(1600px) rotateY(-15deg) scale(1.16);
+      }
+    }
+  }
+}
+
+.rep .clubType small {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 1.45em;
+  align-items: center;
+}
+.rep .clubType small button {
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #fff;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+.rep .clubType small button:is(:hover, [aria-pressed="true"]) {
+  border-color: #ff671d;
+  color: #ffb17a;
+}
+.rep .gymSwap,
+.rep .gymSwap .pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rep .gymSwap {
+  background: #090808;
+
+  overflow: clip;
+}
+.rep .gymSwap .pic {
+  mask-image: linear-gradient(90deg, transparent 4%, #0004 30%, #000 70%);
+}
+@media (max-width: 700px) {
+  .rep .gymSwap {
+    height: 110vw;
+  }
+  .rep .gymSwap .pic {
+    mask-image: linear-gradient(180deg, #000 54%, transparent);
+  }
+  .rep .clubType {
+    position: relative;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rep .gymSwap .pic {
+    animation: repSlide 0.52s ease-out both;
+  }
+  @keyframes repSlide {
+    from {
+      clip-path: polygon(100% 0, 100% 0, 100% 100%, 85% 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+}
+
+.rep .gymLanes figcaption {
+  opacity: clamp(0, calc(3 - 5 * max(var(--lane), -1 * var(--lane))), 1);
+}
+
+.rep.publication .clubType h1 {
+  pointer-events: none;
+}
+
+.rep .clubType small button {
+  min-height: 44px;
+}
+.rep #Schedule {
+  border-top: 4px solid var(--accent);
+}
+.rep #Schedule :is(td, time),
+.rep .miniWeek time {
+  font-variant-numeric: tabular-nums;
+}
+.rep .floorTour h2 {
+  text-wrap: balance;
+}
+@media (max-width: 700px) {
+  .rep .clubType .row {
+    row-gap: 12px;
+  }
+  .rep .clubType p {
+    max-width: 33ch;
+  }
+  .rep .floorTour {
+    padding-inline: 20px;
+  }
+}
+
+.rep #Schedule .floorFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+.rep .emptyDay {
+  padding-block: 24px;
+  border-top: 1px solid currentColor;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.rep #Schedule .floorFilters .row {
+  flex-wrap: wrap;
+}
+.rep #Schedule .classline span:first-child {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .rep #Schedule [aria-label="Training type"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+}

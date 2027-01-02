@@ -1,0 +1,265 @@
+.common.publication {
+  --accent: #d23912;
+  --on: white;
+  color: #10253a;
+  background: #fff8e9;
+}
+.common.publication .brandHead {
+  background: #ffda5c;
+}
+.common .moveIn .station {
+  background: #ffda5c;
+  min-height: max(540px, 78svh);
+  gap: 6vw;
+  padding: 5vw;
+  grid-template-columns: 40% 54%;
+  display: grid;
+  align-items: center;
+}
+
+.common .station h1 {
+  font-size: 9.4vw;
+  line-height: 0.88;
+}
+.common .station .btn {
+  box-shadow: 4px 4px #10253a;
+  border: 2px solid #10253a;
+}
+.houseDeck {
+  position: relative;
+  perspective: 1300px;
+  height: clamp(350px, 34vw, 610px);
+  isolation: isolate;
+}
+.common .houseDeck .roomPoster {
+  position: absolute;
+  inset: 0 8% 4% 2%;
+  padding: 2%;
+  background: #f9f9e7;
+  border: 3px solid #10253a;
+  box-shadow: 5px 6px #10253a;
+  transform: rotate(7deg);
+}
+.common .houseDeck .roomPoster:nth-child(2) {
+  transform: translateX(calc(115% * var(--last)))
+    rotateZ(calc(-8deg + 32deg * var(--last)))
+    rotateY(calc(62deg * var(--last)));
+  background: #b5d9fe;
+  opacity: calc(1 - var(--last) * var(--last));
+}
+.common .houseDeck .roomPoster:nth-child(3) {
+  transform: translateX(calc(104% * var(--first)))
+    rotateZ(calc(1deg + 31deg * var(--first)))
+    rotateY(calc(-58deg * var(--first)));
+  opacity: calc(1 - var(--first) * var(--first));
+}
+.common .houseDeck .roomPoster img {
+  height: 86%;
+  rotate: none;
+  box-shadow: none;
+  border: 0;
+  animation: none;
+}
+.common .houseDeck figcaption {
+  position: static;
+  font-size: clamp(14px, 1.6vw, 26px);
+  font-weight: 800;
+  height: 14%;
+  display: flex;
+  align-items: center;
+  rotate: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.common .houseDeck > b {
+  position: absolute;
+  bottom: 2%;
+  right: 0;
+  rotate: -8deg;
+  background: #fe6136;
+  border: 3px solid #10253a;
+  box-shadow: 4px 4px #10253a;
+  font-size: clamp(16px, 1.7vw, 36px);
+  padding: 1.1vw 1.6vw;
+  line-height: 1.12;
+}
+.common.publication :is(.chapter, .item) {
+  background: #aadfff;
+  gap: 7vw;
+  border-bottom: 3px solid;
+  padding: 6vw;
+  --closing: perspective(800px) rotateZ(-9deg) rotateY(29deg);
+}
+.common.publication :is(.chapter, .item) h1 {
+  font-weight: 950;
+  letter-spacing: -0.08em;
+}
+.common.publication :is(.chapter, .item) > .pic {
+  border: 3px solid;
+  padding: 8px 8px 30px;
+  background: #fffcf2;
+  box-shadow: 6px 8px #10253a;
+  rotate: -3deg;
+}
+.common .catalog a {
+  background: #ffda5c;
+  border: 2px solid;
+  padding: 16px;
+  box-shadow: 4px 4px #10253a;
+}
+.common .catalog a:nth-child(even) {
+  background: #aadfff;
+}
+.common.publication :is(.fieldnote, .farewell, footer) {
+  background: #10253a;
+  color: #ffda5c;
+}
+.common .request {
+  background: #ffda5c;
+  border: 2px solid #10253a;
+  border-radius: 0;
+}
+@media (max-width: 760px) {
+  .common .moveIn .station {
+    grid-template-columns: 100%;
+    gap: 38px;
+    padding: 32px 5vw 48px;
+  }
+  .common .station h1 {
+    font-size: 14vw;
+  }
+  .common .houseDeck {
+    height: min(69vw, 370px);
+    margin: 0;
+  }
+  .common .houseDeck .roomPoster {
+    margin: 0 3vw;
+    padding: 2%;
+  }
+  .common .houseDeck > b {
+    font-size: 14px;
+    padding: 7px;
+  }
+  .common .houseDeck figcaption {
+    font-size: 13px;
+  }
+  .common.publication :is(.chapter, .item) {
+    padding: 34px 6vw 46px;
+  }
+}
+
+.common.publication:is([data-section="rooms"], [data-section="pricing"])
+  .chapter {
+  background: #ffdb57;
+}
+.common.publication:is([data-section="rooms"], [data-section="pricing"])
+  .chapter
+  .pic {
+  order: -1;
+  aspect-ratio: 1.8;
+  rotate: 3deg;
+}
+.common.publication:is([data-section="gallery"], [data-section="amenities"])
+  .chapter {
+  background: #10253a;
+  color: #fffdf2;
+}
+.common.publication:is([data-section="gallery"], [data-section="amenities"])
+  .chapter
+  .pic {
+  border-color: #10253a;
+  box-shadow: -10px 10px #ffdb57;
+}
+
+.common .houseTour {
+  border-top: 2px solid currentColor;
+}
+.common .houseStops button {
+  min-height: 44px;
+}
+.common .availability {
+  text-align: left;
+}
+.common .availability strong {
+  font-variant-numeric: tabular-nums;
+}
+.common .station p {
+  text-wrap: pretty;
+}
+@media (max-width: 700px) {
+  .common .houseTour {
+    padding-inline: 20px;
+  }
+  .common .houseStops {
+    gap: 8px;
+  }
+}
+
+.common .moveChecklist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4vw;
+  color: #10253a;
+  background: #aadfff;
+  border-block: 2px solid;
+}
+.common .moveChecklist h2 {
+  margin-bottom: 16px;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.common .moveChecklist p {
+  margin-bottom: 24px;
+  max-width: 34ch;
+}
+.moveChecklist label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding-block: 10px;
+  border-top: 1px solid #10253a55;
+  cursor: pointer;
+}
+.moveChecklist label:has(:checked) {
+  text-decoration: line-through;
+}
+.common .moveChecklist input {
+  accent-color: #10253a;
+  width: 20px;
+  height: 20px;
+}
+.lockerSketch {
+  --hairline-plate: #aadfff;
+  --hairline-hi: #10253a;
+  --hairline-edge: #10253a;
+  --hairline-mid: #235684;
+  --hairline-lo: #6198be;
+  --hairline-stroke: 1.4;
+}
+@media (max-width: 700px) {
+  .common .moveChecklist {
+    grid-template-columns: 100%;
+    gap: 0;
+  }
+  .lockerSketch {
+    width: 80%;
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lockerSketch,
+  .lockerSketch * {
+    pointer-events: none;
+  }
+}
+
+.common .houseDeck .roomPoster:first-child figcaption {
+  opacity: clamp(0, calc(var(--last) * 3 - 1), 1);
+}
+.common .houseDeck .roomPoster:nth-child(2) figcaption {
+  opacity: clamp(0, calc(var(--first) * 3 - 1), 1);
+}

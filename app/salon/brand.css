@@ -957,3 +957,42 @@
     background-position: 52% top;
   }
 }
+
+.paper .mirrorEdit {
+  background: #071e83;
+  color: #fffbef;
+}
+.paper .mirrorEdit > div + div {
+  perspective: 900px;
+}
+.paper .mirrorEdit > div + div div {
+  padding: clamp(28px, 4vw, 64px);
+  background: #ffe94a;
+  color: #071329;
+  clip-path: polygon(3% 0, 100% 3%, 97% 98%, 0 100%);
+}
+.paper .mirrorEdit h3 {
+  color: inherit;
+  font-size: clamp(28px, 3vw, 58px);
+  margin-bottom: 0.35em;
+}
+.paper .mirrorEdit p {
+  color: inherit;
+  line-height: 1.55;
+}
+.paper .mirrorEdit button:not([aria-pressed="true"]) {
+  color: #fff;
+  background: transparent;
+  border: 1px solid;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper .mirrorEdit > div + div div {
+    animation: mirrorTilt 0.48s ease-out;
+  }
+  @keyframes mirrorTilt {
+    from {
+      transform: rotateY(-42deg) translateZ(12px);
+      opacity: 0.65;
+    }
+  }
+}

@@ -302,10 +302,25 @@ export function Notes({ rows, title }: { rows: string[][]; title?: string }) {
     </section>
   );
 }
+const questionHeadings: Record<Site, string> = {
+  "real-estate": "Questions before a viewing",
+  "interior-design": "Working with the studio",
+  "hotel-resort": "Before you travel",
+  coaching: "Class questions",
+  "car-detailing": "Aftercare & cover",
+  spa: "Before your ritual",
+  "hostel-pg": "Moving in",
+  "event-planner": "Planning questions",
+  "wedding-photography": "Your day, your questions",
+  dentist: "Before your appointment",
+  gym: "First session FAQ",
+  salon: "Before your visit",
+  restaurant: "Around the table",
+};
 export function Questions({ g }: { g: Guide }) {
   return (
     <section className="questions wrap duo">
-      <h2>Good to know</h2>
+      <h2>{questionHeadings[g.id]}</h2>
       <div>
         <FAQs items={g.faq} />
       </div>

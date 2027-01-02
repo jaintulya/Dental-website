@@ -1,0 +1,276 @@
+.emerald.publication {
+  --accent: #6a1232;
+  color: #611630;
+  background: #fcf2e8;
+}
+.emerald.publication[data-section="home"] .brandHead {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+  border: 0;
+  color: #fff5df;
+}
+.emerald.publication .brandHead nav.shown {
+  background: #511330;
+  color: white;
+}
+.emerald.publication .brandHead {
+  background: #ffefdf;
+}
+.emerald.publication .btn {
+  box-shadow: none;
+  border-radius: 30px;
+}
+.emerald.publication[data-section="home"] .brandHead .btn,
+.emerald .inviteCopy .btn {
+  background: #ffdb9e;
+  color: #521830;
+}
+.emerald .partyPost .invitation {
+  position: relative;
+  isolation: isolate;
+  background: #340e1d;
+  color: #fff4df;
+  min-height: max(665px, 100svh);
+  padding: 105px 8vw 62px;
+  grid-template-columns: 54% 36%;
+  gap: 10%;
+}
+.emerald .partyBackdrop {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0.55;
+  z-index: -2;
+  transform: scale(calc(1.18 - 0.18 * var(--travel)));
+}
+.emerald .partyPost .invitation:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #220710cc, transparent 95%),
+    linear-gradient(#200710ad, transparent 34%);
+  z-index: -1;
+}
+.emerald .inviteCopy h1 {
+  font-weight: 450;
+  font-size: 9.7vw;
+  line-height: 0.83;
+  letter-spacing: -0.06em;
+  margin: 2.5vw 0;
+}
+.emerald .inviteCopy i {
+  color: #ffdb9e;
+}
+.emerald .partyPost .inviteBook {
+  width: 100%;
+  aspect-ratio: 0.79;
+  transform: rotate(calc(8deg - 12deg * var(--travel)));
+  background: #f8e5c9;
+  padding: 9px;
+  box-shadow: 14px 25px 65px #17040ca8;
+}
+.emerald .partyPost .inviteBook > .pic {
+  padding: 10px;
+}
+.emerald .partyPost .inviteLeaf {
+  background: #341024;
+  border: 7px solid #fff1ce;
+  box-shadow: inset 0 0 0 1px #e7ceab;
+}
+.emerald .partyPost .inviteLeaf img {
+  opacity: 0.58;
+}
+.emerald .partyPost .inviteLeaf b {
+  font-size: 6.8vw;
+  color: #fff5df;
+  font-weight: 450;
+}
+.emerald .invitation[data-open="auto"] .inviteLeaf {
+  transition: none;
+  transform: rotateY(calc(-126deg * var(--travel)));
+}
+.emerald .inviteBook .vellum {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #2e1412aa, transparent);
+  opacity: calc(1 - var(--travel));
+  pointer-events: none;
+}
+.emerald .rsvp {
+  background: #ffdb9e;
+  color: #411125;
+}
+.emerald.publication :is(.chapter, .item) {
+  background: #631837;
+  color: #ffefde;
+  padding: 6vw 7vw;
+  gap: 7vw;
+  --closing: perspective(1400px) rotateY(-20deg) rotateZ(-8deg);
+}
+.emerald.publication :is(.chapter, .item) h1 {
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(48px, 7.4vw, 146px);
+  line-height: 0.96;
+}
+.emerald.publication :is(.chapter, .item) > .pic {
+  border: 8px solid #ffefde;
+  rotate: 4deg;
+  outline: 1px solid #ffefde;
+  outline-offset: 7px;
+}
+.emerald.publication :is(.item, .farewell) .btn {
+  background: #ffdb9e;
+  color: #47132b;
+}
+.emerald.publication :is(.farewell, footer, .fieldnote) {
+  background: #3d1025;
+  color: #ffefde;
+}
+.emerald.publication :is(.notes, .request) {
+  background: #f6dccb;
+}
+.emerald .catalog img {
+  aspect-ratio: 0.9;
+  border-radius: 48% 48% 0 0 / 35% 35% 0 0;
+}
+@media (max-width: 760px) {
+  .emerald .partyPost .invitation {
+    grid-template-columns: 100%;
+    gap: 34px;
+    padding: 100px 6vw 70px;
+  }
+  .emerald .inviteCopy {
+    text-align: center;
+  }
+  .emerald .inviteCopy h1 {
+    font-size: min(16vw, 11svh);
+    margin: 16px 0;
+  }
+  .emerald .inviteCopy p {
+    font-size: 16px;
+    max-width: 35ch;
+    margin: 0 auto 18px;
+  }
+  .emerald .partyPost .inviteBook {
+    width: min(61vw, 33svh);
+    margin: auto;
+  }
+  .emerald .partyPost .inviteLeaf b {
+    font-size: min(13vw, 7svh);
+  }
+  .emerald.publication :is(.chapter, .item) {
+    padding: 45px 8vw;
+    gap: 45px;
+  }
+}
+
+.emerald.publication:is([data-section="portfolio"], [data-section="about"])
+  .chapter {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: clamp(520px, 80svh, 920px);
+  background: #2b0b18;
+  justify-content: center;
+}
+.emerald.publication:is([data-section="portfolio"], [data-section="about"])
+  .chapter
+  .pic {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  rotate: none;
+  opacity: 0.5;
+  border: 0;
+  --closing: perspective(1400px) translateZ(210px);
+}
+.emerald.publication:is([data-section="portfolio"], [data-section="about"])
+  .chapter
+  .stack {
+  text-align: center;
+  align-items: center;
+  justify-items: center;
+  max-width: 40ch;
+  text-shadow: 0 4px 15px #24091d;
+}
+.emerald.publication:is([data-section="portfolio"], [data-section="about"])
+  .chapter
+  h1 {
+  font-size: clamp(60px, 10vw, 178px);
+}
+.emerald.publication:is([data-section="portfolio"], [data-section="about"])
+  .chapter:after {
+  position: absolute;
+  content: "";
+  inset: 6%;
+  border: 1px solid #ffe9c0b0;
+  outline: 1px solid #ffe9c070;
+  outline-offset: 6px;
+  pointer-events: none;
+}
+.emerald.publication[data-section="process"] .chapter {
+  background: #f6dccb;
+  color: #631837;
+}
+
+.emerald .runSheet {
+  border-block: 1px solid color-mix(in srgb, currentColor 27%, transparent);
+}
+.emerald .runSheet h2 {
+  text-wrap: balance;
+}
+.emerald .runSheet button {
+  min-height: 44px;
+}
+.emerald .inviteCopy p {
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .emerald .partyPost .invitation {
+    padding-top: 72px;
+    padding-bottom: 64px;
+  }
+  .emerald .partyPost .rsvp {
+    min-height: 44px;
+    display: grid;
+    place-content: center;
+  }
+}
+
+.emerald .runSheet li {
+  display: block;
+  padding: 0;
+}
+.runSheet summary {
+  display: grid;
+  grid-template-columns: 4em 1fr auto;
+  gap: 8px;
+  padding: 16px 0;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.runSheet summary::-webkit-details-marker {
+  display: none;
+}
+.runSheet summary::after {
+  content: "+";
+  color: #ffe6a6;
+}
+.runSheet details[open] summary::after {
+  content: "−";
+}
+.runSheet details p {
+  margin: 0 0 20px;
+  max-width: 40ch;
+  line-height: 1.55;
+  font-size: 16px;
+}
+.runSheet details[open] summary {
+  color: #ffe6a6;
+}

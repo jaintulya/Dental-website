@@ -73,6 +73,7 @@ export function Book({
   second,
   other,
   tail,
+  insert,
 }: Props & {
   g: Edition;
   hero: ReactNode;
@@ -81,6 +82,7 @@ export function Book({
   second?: ReactNode;
   other?: string;
   tail?: ReactNode;
+  insert?: ReactNode;
 }) {
   const item = g.items[detail],
     home = !section && !item,
@@ -199,6 +201,7 @@ export function Book({
             <Pic hero src={item.img} alt={item.name} />
           </section>
           {tail}
+          {insert}
           <section className="wrap stack">
             <h2>
               {g.id === "restaurant"
@@ -235,6 +238,7 @@ export function Book({
           {g.id === "real-estate" || g.id === "interior-design" ? (
             <>
               {tool}
+              {insert}
               {second}
               {stories.map((k, i) => feature(k, i === 1))}
               {prices}
@@ -244,6 +248,7 @@ export function Book({
             <>
               {second}
               {tool}
+              {insert}
               {stories[0] && feature(stories[0], true)}
               {prices}
               {gallery}
@@ -252,14 +257,18 @@ export function Book({
           ) : g.id === "hotel-resort" || g.id === "hostel-pg" ? (
             <>
               {tool}
+              {insert}
               {index}
-              {stories[0] && feature(stories[0], true)}
+              {g.id === "hotel-resort"
+                ? feature("experiences", true)
+                : stories[0] && feature(stories[0], true)}
               {second}
               {gallery}
             </>
           ) : (
             <>
               {tool}
+              {insert}
               {stories[0] && feature(stories[0], true)}
               {second}
               {index}
@@ -273,16 +282,21 @@ export function Book({
       ) : section !== "contact" ? (
         <>
           {body}
-          <section className="wrap duo fieldnote">
-            <h2>{g.stories[section]}</h2>
-            <div className="stack">
-              <small>{g.hours}</small>
-              <Ask g={g} item={g.options[0]} />
-            </div>
-          </section>
+          {insert}
+          {g.stories[section] && (
+            <section className="wrap duo fieldnote">
+              <h2>{g.stories[section]}</h2>
+              <div className="stack">
+                <small>{g.hours}</small>
+                <Ask g={g} item={g.options[0]} />
+              </div>
+            </section>
+          )}
           {!body ? (
             <>
-              <Album photos={g.album.slice(1, 3)} />
+              <div className="wrap">
+                <Album photos={g.album.slice(1, 3)} />
+              </div>
               <Notes rows={g.plans} title={g.subject} />
             </>
           ) : body === tool &&
@@ -296,6 +310,8 @@ export function Book({
             index
           ) : body === tool && ["event-planner", "salon"].includes(g.id) ? (
             prices
+          ) : body === gallery && g.id === "car-detailing" ? (
+            tool
           ) : body === gallery ? (
             <Questions g={g} />
           ) : (

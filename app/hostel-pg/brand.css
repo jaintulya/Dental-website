@@ -274,3 +274,164 @@
     border-left: 2px solid #111f35;
   }
 }
+
+.common .station {
+  display: grid;
+  grid-template-columns: 1fr 47%;
+  gap: 5vw;
+  align-items: center;
+  padding: 4.5vw 6vw 5vw;
+  overflow: clip;
+}
+.common .station h1 br {
+  display: block;
+}
+.common .station h1 {
+  font-size: 9vw;
+  letter-spacing: -0.079em;
+}
+.common .station p {
+  margin: 22px 0;
+  font-size: clamp(17px, 1.45vw, 27px);
+  max-width: 30ch;
+}
+.station .roomPoster {
+  position: relative;
+  perspective: 1200px;
+  isolation: isolate;
+}
+.station .roomPoster img {
+  aspect-ratio: 1.24;
+  border: 3px solid #111f35;
+  rotate: 3deg;
+  box-shadow: 6px 8px #111f35;
+}
+.roomPoster figcaption {
+  position: absolute;
+  bottom: 1%;
+  left: -6%;
+  background: #fff39c;
+  rotate: -8deg;
+  padding: 14px 20px;
+  border: 3px solid;
+  box-shadow: 4px 4px #111f35;
+  font-size: clamp(18px, 2.1vw, 44px);
+  font-weight: 900;
+  line-height: 1.04;
+}
+.roomPoster small {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 4px;
+}
+.houseTour {
+  background: #111f35;
+  color: #fffef6;
+}
+.houseTour h2 {
+  color: #fff39c;
+  font-size: clamp(40px, 6vw, 108px);
+  letter-spacing: -0.075em;
+  margin-bottom: 4vw;
+}
+.houseTour figure {
+  perspective: 1000px;
+  background: #fffef6;
+  color: #111f35;
+  padding: 12px;
+  rotate: 2deg;
+}
+.houseTour figcaption {
+  padding: 14px 4px 4px;
+  font-weight: 800;
+}
+.houseStops button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 2px solid #fff8;
+  font-weight: 800;
+  font-size: clamp(20px, 2.6vw, 42px);
+}
+.houseStops b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.houseStops span {
+  margin-left: auto;
+}
+.houseStops [aria-pressed="true"] {
+  color: #98dcff;
+}
+.houseStops p {
+  margin-bottom: 24px;
+  max-width: 39ch;
+}
+.common.publication .chapter,
+.common.publication .item {
+  background: #98dcff;
+  border-bottom: 3px solid;
+}
+.common .chapter .pic,
+.common .item > .pic {
+  aspect-ratio: 1.35;
+  box-shadow: 7px 7px #111f35;
+  border: 2px solid;
+}
+.common.publication .chapter h1 {
+  font-weight: 900;
+  letter-spacing: -0.08em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .houseTour figure img {
+    animation: doorSwap 0.5s ease-out;
+  }
+  @keyframes doorSwap {
+    from {
+      transform: rotateY(24deg) translateZ(-70px);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .roomPoster img {
+      animation: posterPeel linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 95%;
+    }
+    @keyframes posterPeel {
+      to {
+        transform: rotateY(-20deg) rotateX(12deg) translateY(6%);
+        rotate: -4deg;
+      }
+    }
+  }
+}
+@media (max-width: 700px) {
+  .common .station {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 32px 6vw 44px;
+  }
+  .common .station h1 {
+    font-size: 16vw;
+  }
+  .common .station h1 br:first-child {
+    display: none;
+  }
+  .common .station p {
+    margin: 16px 0;
+  }
+  .station .roomPoster {
+    margin-inline: 3vw;
+  }
+  .houseTour figure {
+    margin-block: 15px;
+  }
+  .common.publication .chapter {
+    padding-block: 36px;
+  }
+  .common .roomtour .stack {
+    padding-block: 32px;
+  }
+}

@@ -100,6 +100,8 @@ try {
         draft(id).wa,
       );
       await esc();
+      if (await page.locator("#demoHub").isVisible())
+        await click("Close portfolio");
       const photo = page.locator(".prints button").first();
       if (await photo.count()) {
         await photo.click();
@@ -171,6 +173,10 @@ try {
           await text("deposit · ₹9,000");
           break;
         case "event-planner":
+          await page.evaluate(() =>
+            window.scrollTo({ top: 0, behavior: "instant" }),
+          );
+          await page.locator(".inviteBook[aria-expanded=false]").waitFor();
           await page.locator(".inviteBook").click();
           await text("Close invitation");
           await click("Modern");
@@ -179,8 +185,27 @@ try {
         case "wedding-photography":
           await click("Next story");
           await text("In bloom.");
+          await click("Next photograph");
+          await text("02 / 12");
+          await page.locator(".albumWheel").focus();
+          await page.keyboard.press("Enter");
+          await page.locator("dialog .lightbox").waitFor();
+          await page.keyboard.press("ArrowRight");
+          assert.match(
+            await page.locator("dialog .lightbox").innerText(),
+            /3 \/ 12/,
+          );
+          await esc();
           await click("Coast");
           await text("Wide landscapes");
+          await click("Frame 2, The rings");
+          await click("Enlarge frame");
+          await page.keyboard.press("ArrowRight");
+          assert.equal(
+            await page.locator("#dialog-title").innerText(),
+            "A moment together",
+          );
+          await esc();
           break;
       }
       await page.goto(base + "/" + id + "/contact");

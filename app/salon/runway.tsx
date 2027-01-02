@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages -- campaign art and static document navigation */
+import "@fontsource-variable/fraunces/full-italic.css";
 import fallback from "./fallback.json";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -201,17 +202,10 @@ export function Runway({ g }: { g: Edition }) {
             />
           ))}
           <div className="lookCopy">
-            <small>Hair　/　Beauty　/　Skin　/　Nails</small>
-            <h1>
-              Style
-              <br />
-              Care
-              <img
-                alt="Transform."
-                width="840"
-                height="270"
-                src="/art/cp-script840.webp"
-              />
+            <small>The cut edit　 /　 0{active + 1} of 03</small>
+            <h1 key={active}>
+              {looks[active][1].split(" ")[0]}{" "}
+              <em>{looks[active][1].split(" ")[1]}</em>
             </h1>
             <p aria-live="polite">
               <span key={active}>{looks[active][2]}</span>

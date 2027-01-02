@@ -9,11 +9,17 @@ try {
     viewport: { width: 1440, height: 960 },
     reducedMotion: "reduce",
   });
-  for (const key of process.argv.includes("--campaign")
-    ? ["gym", "salon"]
-    : process.argv.includes("--dental")
-      ? ["dentist"]
-      : [...slugs, "index"]) {
+  for (const key of process.argv.includes("--wedding")
+    ? ["wedding-photography"]
+    : process.argv.includes("--restaurant")
+      ? ["restaurant"]
+      : process.argv.includes("--campaign")
+        ? ["gym", "salon"]
+        : process.argv.includes("--dental")
+          ? ["dentist"]
+          : process.argv.includes("--samples")
+            ? slugs
+            : [...slugs, "index"]) {
     await p.goto(
       (process.env.QA_BASE_URL || "http://localhost:3000") +
         "/" +
@@ -21,15 +27,17 @@ try {
     );
     await p.waitForTimeout(450);
     await p.evaluate(async () => {
+      document.querySelector(".portfolioDock")?.remove();
       await document.fonts.ready;
       await Promise.all(
         [...document.images]
           .filter((i) => i.getBoundingClientRect().top < 960)
-          .map((i) =>
-            i.decode().catch(() => {
+          .map((i) => {
+            i.loading = "eager";
+            return i.decode().catch(() => {
               throw new Error(i.currentSrc || i.src);
-            }),
-          ),
+            });
+          }),
       );
     });
     await p.waitForTimeout(350);

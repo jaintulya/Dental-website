@@ -19,8 +19,8 @@ export const sites = {
   ],
   restaurant: [
     "Restaurant",
-    "The Restaurant",
-    "Explore a searchable seasonal menu",
+    "Supper",
+    "Browse a vegetarian Indian menu and a feast for two",
     "dish photography and a searchable menu",
   ],
   "real-estate": [

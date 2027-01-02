@@ -63,7 +63,7 @@ export const config = {
   stories: {
     rooms: "Breakfast and pool access are included in every stay.",
     dining:
-      "Breakfast runs from seven to ten. The evening kitchen serves coconut rice, fish curry and garden vegetables.",
+      "Breakfast runs from seven to ten thirty. The evening kitchen serves coconut rice, fish curry and garden vegetables.",
     experiences:
       "Meet at the jetty for guided paddles. Sunset walks begin beside the palm garden.",
     gallery:
@@ -85,8 +85,8 @@ export const config = {
       "Breakfast, pool towels, Wi-Fi and garden access are included for registered guests. Guided paddles and evening meals are separate.",
     ],
     [
-      "What is included?",
-      "Breakfast, pool access and taxes. A ₹600 service fee applies once per stay.",
+      "Are taxes and fees included?",
+      "Nightly prices include taxes. A ₹600 service fee applies once per stay.",
     ],
     [
       "What are the cancellation terms?",

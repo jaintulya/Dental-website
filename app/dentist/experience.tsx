@@ -18,6 +18,8 @@ import { entries } from "./data";
 import { pages } from "./sections";
 import "@fontsource-variable/manrope";
 import "./brand.css";
+import { Scene } from "@/studio/scroll-study";
+import "./direction.css";
 const g: Guide = {
   id: "dentist",
   theme: "mint",
@@ -109,7 +111,7 @@ function Care() {
   return (
     <section className="care wrap" id="care">
       <div>
-        <small>01 / TREATMENTS</small>
+        <small>Treatments</small>
         <h2>Care for your smile.</h2>
         <a href="/dentist/treatments">All treatments ↗</a>
       </div>
@@ -128,7 +130,6 @@ function Explorer() {
     groups = ["All", "Routine care", "Appearance", "Repair", "Urgent"];
   return (
     <section className="wrap stack discover">
-      <small>THE CARE GUIDE</small>
       <h2>What brings you in?</h2>
       <p>
         Consultation fees cover the visit only. Ask about the treating dentist’s
@@ -159,7 +160,7 @@ function Walk() {
   return (
     <section className="wrap duo walk">
       <div className="stack">
-        <small>YOUR FIRST HALF HOUR</small>
+        <small>Your first half hour</small>
         <h2>One step at a time.</h2>
         {[
           "Say hello · 5 min",
@@ -221,6 +222,82 @@ function Tooth() {
     </section>
   );
 }
+function VisitCard() {
+  const [selected, save] = useState<number[]>([]);
+  const [step, setStep] = useState(0);
+  const topics = [
+    [
+      "Comfort",
+      "How will we pause?",
+      "Agree on a hand signal before you start. Ask whether you can bring headphones or have a friend sit in.",
+    ],
+    [
+      "Options",
+      "Can we take it in stages?",
+      "Ask the dentist to sketch the options and mark which decisions can wait. Take a copy away to read in your own time.",
+    ],
+    [
+      "Costs",
+      "What does the estimate cover?",
+      "Ask for an itemised plan that separates the visit, any scans and follow-up appointments.",
+    ],
+  ];
+  return (
+    <section className="visitSlip wrap duo">
+      <div className="stack">
+        <small>First visit companion</small>
+        <h2>Questions to bring.</h2>
+        <Picks
+          label="Visit questions"
+          items={topics.map((t) => t[0])}
+          value={step}
+          change={setStep}
+        />
+      </div>
+      <div aria-live="polite">
+        <article key={step}>
+          <small>Dental Studio　/　0{step + 1}</small>
+          <h3>{topics[step][1]}</h3>
+          <p>{topics[step][2]}</p>
+          <label className="keepQuestion">
+            <input
+              type="checkbox"
+              checked={selected.includes(step)}
+              onChange={(e) =>
+                save(
+                  e.target.checked
+                    ? [...selected, step]
+                    : selected.filter((n) => n !== step),
+                )
+              }
+            />
+            Add to my visit list
+          </label>
+        </article>
+      </div>
+      {selected.length > 0 && (
+        <div className="visitList" aria-live="polite">
+          <h3>My visit list</h3>
+          <ul>
+            {selected.map((n) => (
+              <li key={n}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked
+                    onChange={() => save(selected.filter((j) => j !== n))}
+                  />
+                  {topics[n][1]}
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function Page({ section = "", detail = -1 }: Props) {
   const t = entries[detail];
   const intro = (
@@ -259,6 +336,7 @@ export default function Page({ section = "", detail = -1 }: Props) {
             )}
           </section>
           <Walk />
+          <VisitCard />
           <Questions g={g} />
         </>
       ) : section === "treatments" ? (
@@ -269,6 +347,7 @@ export default function Page({ section = "", detail = -1 }: Props) {
       ) : section === "patients" ? (
         <>
           <Walk />
+          <VisitCard />
           <Notes
             title="Before you arrive"
             rows={[
@@ -322,40 +401,54 @@ export default function Page({ section = "", detail = -1 }: Props) {
         </>
       ) : !section ? (
         <>
-          <section className="dentalhero">
-            <div className="dsCopy">
-              <small>FAMILY & COSMETIC DENTISTRY</small>
-              <h1>
-                A better <br />
-                reason <br />
-                to smile<span>.</span>
-              </h1>
-              <p>
-                Gentle dental care for the whole family, from your first
-                check-up to a smile you feel at home in.
-              </p>
-              <div className="row">
-                <a className="btn" href="/dentist/contact">
-                  Book a visit ↗
-                </a>
-                <a href="#care">Our treatments ↓</a>
+          <Scene name="porcelain" travel={80}>
+            <section className="dentalhero">
+              <div className="dsCopy">
+                <small>Family & cosmetic dentistry</small>
+                <h1>
+                  A better <br />
+                  reason <br />
+                  to smile<span>.</span>
+                </h1>
+                <p>
+                  Gentle dental care for the whole family, from your first
+                  check-up to a smile you feel at home in.
+                </p>
+                <div className="row">
+                  <a className="btn" href="/dentist/contact">
+                    Book a visit ↗
+                  </a>
+                  <a href="#care">Our treatments ↓</a>
+                </div>
               </div>
-            </div>
-            <figure>
-              <Art
-                name="dsface"
-                alt="Smiling patient in the sunlit studio"
-                hero
-              />
-              <a
-                href="#anatomy"
-                aria-label="Explore a tooth in 3D"
-                className="pedestal"
-              >
-                <Art name="dsmodel" hero />
-              </a>
-            </figure>
-          </section>
+              <figure>
+                <div className="careOrbit" aria-hidden="true">
+                  {[0, 1, 2, 3].map((n) => (
+                    <span key={n}>
+                      <Art name={"dsart" + n} />
+                    </span>
+                  ))}
+                  <b>
+                    Smile
+                    <br />
+                    studio
+                  </b>
+                </div>
+                <Art
+                  name="dsface"
+                  alt="Smiling patient in the sunlit studio"
+                  hero
+                />
+                <a
+                  href="#anatomy"
+                  aria-label="Explore a tooth in 3D"
+                  className="pedestal"
+                >
+                  <Art name="dsmodel" hero />
+                </a>
+              </figure>
+            </section>
+          </Scene>
           <nav className="dsStrip" aria-label="Visit information">
             <a href="/dentist/patients">First visit · ₹600 ↗</a>
             <span>Daily · 9 am – 6 pm</span>

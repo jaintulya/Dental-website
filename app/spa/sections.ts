@@ -2,7 +2,7 @@ export const pages = {
   about: [
     "About",
     "Behind the bamboo blinds are two linen beds and a shelf of oils.",
-    "water2",
+    "scene-spa",
   ],
   treatments: [
     "Treatments",

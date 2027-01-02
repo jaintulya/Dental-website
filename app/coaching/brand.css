@@ -187,3 +187,136 @@
     grid-column: 2;
   }
 }
+
+.proof .solidLab {
+  background: #321978;
+  color: white;
+}
+.solidLab .lineLink {
+  color: #fff15f;
+}
+.solidLab .outline[aria-pressed="true"] {
+  background: #fff15f;
+  color: #321978;
+}
+.solidLab h2 {
+  font-size: clamp(42px, 6vw, 112px);
+}
+.labBench {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 920px;
+  --half: min(10vw, 180px);
+  min-height: calc(var(--half) * 3.8 + 48px);
+  padding-bottom: 42px;
+}
+.labBench b {
+  position: absolute;
+  bottom: 0;
+  border-bottom: 2px dashed;
+  padding: 8px;
+}
+.cubeSolid {
+  position: relative;
+  transform-style: preserve-3d;
+  width: calc(2 * var(--half));
+  aspect-ratio: 1;
+  transition: transform 0.78s cubic-bezier(0.23, 0.74, 0.3, 1);
+}
+.cubeSolid span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  background-color: #bda8ff;
+  background-image:
+    linear-gradient(#321978 2px, transparent 2px),
+    linear-gradient(90deg, #321978 2px, transparent 2px);
+  outline: 2px solid #321978;
+  color: #321978;
+  font-weight: 800;
+  font-size: clamp(24px, 4vw, 70px);
+  text-shadow: 0 0 10px #fff;
+  background-position: top left;
+}
+.cubeSolid span:nth-child(4) {
+  background-color: #ffed59;
+}
+.cubeSolid span:nth-child(5) {
+  background-color: #faf7ff;
+}
+.proof.publication .chapter {
+  background: #ffef75;
+  padding-block: 5vw;
+}
+.proof .chapter .pic,
+.proof .item > .pic {
+  border: 3px solid;
+  border-radius: 12px;
+  box-shadow: 7px 8px #361a88;
+  rotate: 2deg;
+  aspect-ratio: 1.45;
+}
+.proof .chapter h1 {
+  color: #42109f;
+}
+.proof .fieldnote {
+  background-color: #e7e1ff;
+}
+.proof #Lesson .stack > small {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.proof #Lesson .stack > p {
+  max-width: 31ch;
+}
+.proof #Lesson h1:after {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 0.85em;
+  background: linear-gradient(
+      130deg,
+      transparent 42%,
+      #5e28de 43% 48%,
+      transparent 49%
+    )
+    0 0/32% 88% repeat-x;
+  transform: rotate(-10deg) scale(0.64);
+}
+@media (max-width: 700px) {
+  .labBench {
+    --half: 18vw;
+  }
+  .proof.publication .chapter {
+    padding-block: 36px;
+  }
+  .proof #Lesson h1 {
+    font-size: 17vw;
+  }
+}
+
+.proof .exercise {
+  background: #ece7ff;
+  color: #241358;
+}
+.proof .exercise h2 {
+  font-size: clamp(36px, 4.8vw, 100px);
+  overflow-wrap: anywhere;
+}
+.proof .exercise > div + div {
+  background: #fff;
+  box-shadow: 6px 6px #361a88;
+  border: 2px solid;
+  padding: clamp(18px, 3vw, 52px);
+  transform: rotate(-1deg);
+  margin: 4px 8px;
+}
+.proof .exercise p {
+  font-size: clamp(18px, 1.4vw, 30px);
+}
+.proof .exercise .row {
+  flex-wrap: wrap;
+}
